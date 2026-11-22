@@ -108,5 +108,16 @@ export const LEGAL: LegalDoc[] = [
       ["Managing cookies", ["You can clear or block cookies and local storage in your browser settings. Blocking essential cookies will stop the web app from working."]],
       ["Contact", ["For questions about this policy, write to support@flexlore.com."]],
     ] },
+  // Linked from Google Play's Data safety form and App Review notes. The CMS copy (slug delete-account) wins when published.
+  { slug: "delete-account", title: "Delete your Flexlore account", nav: "Delete account", updated: "22 November 2026", draft: false,
+    desc: "How to delete your Flexlore account and what happens to your data.",
+    intro: "You can delete your Flexlore account at any time, from the app or by asking us.",
+    sections: [
+      ["In the app", ["Open Flexlore and sign in, go to Settings > Account details, then tap Delete account and confirm. Your account is closed at once."]],
+      ["Without the app", ["Email support@flexlore.com from the address on your account, or include your phone number, and write \"Delete my account\". We confirm it is you and delete the account within 30 days."]],
+      ["What is deleted", ["Your profile (name, email, phone number, photo) and your sign-in methods are removed, and you are signed out on every device. Your personal data is anonymised within 90 days. Some records, such as invoices, are kept only as long as the law requires."]],
+      ["What stays with your team", ["Trainings, steps and notices you created inside a team belong to that team, so they stay for its other members. Ask a team owner if you want them removed."]],
+      ["Subscriptions", ["Deleting your account does not cancel a subscription bought through the App Store or Google Play. Cancel it in your Apple or Google account settings."]],
+    ] },
 ];
 export const legalBySlug = (s: string) => LEGAL.find((d) => d.slug === s);
