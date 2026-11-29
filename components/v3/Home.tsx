@@ -30,7 +30,7 @@ import { Drum, type DrumItem, BottomPillNav, GlyphIcon } from "../krea/parts";
 /** Section heading: words rise in one after another when the heading enters view (static under reduced motion).
  *  Two tones everywhere: a heading with two sentences splits after the first; otherwise the last third is the result.
  *  Payoff words (the `b` part, or the last third of `a`) carry the brand orange (.t-accent, globals.css). */
-function H2({ id, a, b, className = "" }: { id: string; a: string; b?: string; className?: string }) {
+export function H2({ id, a, b, className = "" }: { id: string; a: string; b?: string; className?: string }) {
   const reduce = useReducedMotion();
   if (!b) { const m = a.match(/^(.+?\.)\s+(.+)$/); if (m) { a = m[1]; b = m[2]; } }
   const aw = a.split(" "); const nA = b ? aw.length : aw.length - Math.ceil(aw.length / 3);
@@ -55,10 +55,10 @@ function RowCount({ row, n, className = "" }: { row: React.RefObject<HTMLElement
   return <p aria-hidden="true" className={`mt-3 text-center text-[12px] tabular-nums text-ink-faint ${className}`}>{i + 1} / {n}</p>;
 }
 /** Chapter marker: the home page reads as one story, numbered 01 to 06. */
-const Ch = ({ n, children }: { n: string; children: React.ReactNode }) => (
+export const Ch = ({ n, children }: { n: string; children: React.ReactNode }) => (
   <div className="flex items-center gap-2" data-n={n}><span aria-hidden="true" className="kick-line" /><p className="ch-label">{children}</p></div>);
 /** Chapter head: number and heading on the left, the lead on the right (03 and 04 share it, so they read as a pair). */
-const Head = ({ n, k, id, h, h2, p, w = "max-w-[24ch]", extra }: { n: string; k: string; id: string; h: string; h2?: string; p: string; w?: string; extra?: React.ReactNode }) => (
+export const Head = ({ n, k, id, h, h2, p, w = "max-w-[24ch]", extra }: { n: string; k: string; id: string; h: string; h2?: string; p: string; w?: string; extra?: React.ReactNode }) => (
   <div className="grid-12 items-end gap-y-4">
     <div className="col-span-12 lg:col-span-7"><div className="flex flex-wrap items-center gap-3"><Ch n={n}>{k}</Ch>{extra}</div><H2 id={id} a={h} b={h2} className={w} /></div>
     <p className="rv intro col-span-12 max-w-[30rem] lg:col-span-5 lg:justify-self-end">{p}</p>
