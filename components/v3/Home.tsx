@@ -587,7 +587,7 @@ const Arrows = ({ i, n, go }: { i: number; n: number; go: (k: number) => void })
     <button type="button" onClick={() => go(i + 1)} disabled={i === n - 1} aria-label={next} className="grid h-11 w-11 place-items-center rounded-full bg-[var(--card)] transition-opacity hover:bg-[var(--card-2)] disabled:opacity-30"><Chev dir="end" className="h-2.5 w-3.5" /></button>
   </div>); };
 
-function CasesCarousel({ n = "06" }: { n?: string }) {
+function CasesCarousel({ n = "06", soon = true }: { n?: string; soon?: boolean }) {
   const { locale } = useLocale(); const t = HOME4[locale].cases; const reduce = useReducedMotion();
   const list = CASES; const track = useRef<HTMLDivElement>(null); const pin = useRef<HTMLDivElement>(null); const [i, setI] = useState(0);
   const secs = [...new Set(list.map((c) => c.sec))];
@@ -620,7 +620,7 @@ function CasesCarousel({ n = "06" }: { n?: string }) {
       <div className={pinned ? "sticky top-[var(--header-h)] flex h-[calc(100svh-var(--header-h))] flex-col justify-center" : ""}>
       <div className="container-x">
         <Ch n={n}>{t.k}</Ch><H2 id="cases-h" a={t.h} b={t.h2} className="max-w-[32ch]" />
-        <p className="intro mt-4">{t.soon}</p>
+        {soon && <p className="intro mt-4">{t.soon}</p>}
         <div className="mt-6 hidden items-center justify-between gap-4 border-b border-line md:flex">
           <CaseTabs t={t} secs={secs} cur={list[i]?.sec} go={go} list={list} />
           <Arrows i={i} n={list.length} go={go} />
@@ -638,8 +638,8 @@ function CasesCarousel({ n = "06" }: { n?: string }) {
       </div></div>
     </section>);
 }
-export function CasesV3({ n }: { n?: string } = {}) {
-  return <CasesCarousel n={n} />;
+export function CasesV3({ n, soon }: { n?: string; soon?: boolean } = {}) {
+  return <CasesCarousel n={n} soon={soon} />;
 }
 /* ---------- Closing call to action: the approved card with the phone and tablet on one stand ---------- */
 const CtaDuoInner = dynamic(() => import("../home/CtaDuo").then((x) => x.CtaDuo), { ssr: false, loading: () => <div className="aspect-[2752/1536] w-full" /> });

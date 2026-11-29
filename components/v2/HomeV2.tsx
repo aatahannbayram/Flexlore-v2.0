@@ -4,7 +4,7 @@
  * softened real scene and the device standing in front of it, advancing every 6 s with a progress pill inside the stage.
  * Every screen is a real Flexlore screenshot (public/v2); each stage photo is the same kind of place as its screen. */
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, m, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useLocale } from "../i18n/LocaleProvider";
 import { HOME2 } from "../i18n/home2";
 import { Device } from "../AppScreens";
@@ -119,8 +119,8 @@ export function QrV2() {
 /* ---------- Every language: the same housekeeping step, captioned in three languages ----------
  * The screens are the same step of "Make the bed" with the app's auto-translated captions (store set, real UI). */
 const LANG = {
-  en: { k: "Every language", h: "One standard.", h2: "Every language.", note: "Captions, step names and words follow each person's app language. Translation is automatic.", auto: "Auto-translated from English" },
-  tr: { k: "Her dil", h: "Tek standart.", h2: "Her dilde.", note: "Altyazılar, adım adları ve açıklamalar herkesin uygulama dilinde gelir. Çeviri otomatik yapılır.", auto: "İngilizceden otomatik çevrildi" },
+  en: { k: "Every language", h: "One standard.", h2: "Every language.", note: "Captions, step names and words follow each person's app language. Translation is automatic.", auto: "auto-translated" },
+  tr: { k: "Her dil", h: "Tek standart.", h2: "Her dilde.", note: "Altyazılar, adım adları ve açıklamalar herkesin uygulama dilinde gelir. Çeviri otomatik yapılır.", auto: "otomatik çeviri" },
 };
 const LANG_ROWS: { code: "en" | "es" | "tr"; flag: string; name: string; line: string }[] = [
   { code: "en", flag: "us", name: "English", line: "Fold the duvet corner and tuck it in." },
@@ -128,11 +128,27 @@ const LANG_ROWS: { code: "en" | "es" | "tr"; flag: string; name: string; line: s
   { code: "tr", flag: "tr", name: "Türkçe", line: "Nevresimin köşesini katlayıp şilteye sıkıca yerleştirin." },
 ];
 export function LangV2() {
-  const { lang } = useLocale(); const c = LANG[lang];
-  const rows: Row[] = LANG_ROWS.map((r, x) => ({ h: r.name, p: `“${r.line}”`, chip: x === 0 ? r.name : `${c.auto} · ${r.name}`, tag: r.code.toUpperCase(),
-    mark: <img src={`/flags/${r.flag}.svg`} alt="" width={24} height={24} className="h-full w-full object-cover" /> }));
-  return <StageSection id="languages" n="08" k={c.k} h={c.h} h2={c.h2} note={c.note} stages={["how-otel", "stage-otel", "how-otel"]} rows={rows}
-    device={(i) => <Phone label={LANG_ROWS[i].name}><Shot name={`lang-${LANG_ROWS[i].code}`} eager /></Phone>} />;
+  const { lang } = useLocale(); const c = LANG[lang]; const reduce = useReducedMotion();
+  return (
+    <section id="languages" aria-labelledby="languages-h" className="section-y pt-0">
+      <div className="container-x">
+        <Ch n="08">{c.k}</Ch><H2 id="languages-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
+        <ol className="no-sb -mx-[var(--pad-x)] mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--pad-x)] pb-2 sm:mx-0 sm:mt-14 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 lg:gap-10">
+          {LANG_ROWS.map((r, x) => (
+            <m.li key={r.code} {...rise(reduce, x)} className="w-[74%] min-w-0 shrink-0 snap-center sm:w-auto">
+              <div className="relative mx-auto aspect-[440/956] w-full max-w-[min(230px,calc((100svh-260px)*0.46))]" dir="ltr"><Device max label={r.name}><Shot name={`lang-${r.code}`} /></Device></div>
+              <div className="mx-auto mt-6 flex max-w-[280px] items-start gap-3">
+                <img src={`/flags/${r.flag}.svg`} alt="" width={24} height={24} className="mt-0.5 h-6 w-6 shrink-0 rounded-full object-cover ring-1 ring-line" />
+                <div className="min-w-0">
+                  <p className="text-[17px] font-medium tracking-[-0.02em] text-ink">{r.name}{x > 0 && <span className="ms-2 text-[12.5px] font-normal text-ink-faint">{c.auto}</span>}</p>
+                  <p className="mt-1 text-[14.5px] leading-[1.55] text-ink-muted">“{r.line}”</p>
+                </div>
+              </div>
+            </m.li>))}
+        </ol>
+        <p className="mt-8 text-[13px] text-ink-faint">{c.note}</p>
+      </div>
+    </section>);
 }
 
 /* ---------- Three steps: the logic at a glance (after Shift's "three screens, one line each") ----------
@@ -154,10 +170,10 @@ export function ThreeStepsV2() {
     <section id="how" aria-labelledby="three-h" className="section-y scroll-mt-[var(--header-h)]">
       <div className="container-x">
         <Ch n="02">{c.k}</Ch><H2 id="three-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
-        <ol className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-6 lg:mt-16 lg:gap-10">
+        <ol className="no-sb -mx-[var(--pad-x)] mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--pad-x)] pb-2 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 lg:mt-16 lg:gap-10">
           {c.cards.map(([shot, h, p], i) => (
-            <m.li key={shot} {...rise(reduce, i)} className="min-w-0">
-              <div className="dark relative mx-auto aspect-[1290/2796] w-full max-w-[min(280px,calc((100svh-200px)*0.4614))] overflow-hidden rounded-[30px] bg-[#111] shadow-[0_40px_80px_-40px_rgb(0_0_0/0.9)] ring-1 ring-white/[.08]">
+            <m.li key={shot} {...rise(reduce, i)} className="w-[74%] min-w-0 shrink-0 snap-center sm:w-auto">
+              <div className="dark relative mx-auto aspect-[1290/2796] w-full max-w-[min(280px,calc((100svh-200px)*0.4614))] max-sm:max-w-[min(260px,calc((100svh-260px)*0.4614))] overflow-hidden rounded-[30px] bg-[#111] shadow-[0_40px_80px_-40px_rgb(0_0_0/0.9)] ring-1 ring-white/[.08]">
                 <Shot name={`${shot}-${lang}`} alt={h} />
               </div>
               <div className="mx-auto mt-6 max-w-[300px]">
@@ -344,11 +360,14 @@ export function PlatformV2() {
   const { lang } = useLocale(); const c = PLAT[lang]; const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null); const near = useInView(ref, { margin: "300px 0px", once: true });
   const [i, setI] = useState(0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const deskY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [24, -24]); const phoneY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [70, -70]);
   const view = (x: number) => x === 0 ? (<>
+      <m.div style={{ y: deskY }} className="absolute inset-0">
       <div className="absolute left-[5%] top-[9%] w-[80%] overflow-hidden rounded-[14px] bg-[#0b0b0b] p-[0.6%] shadow-[0_50px_80px_-30px_rgb(0_0_0/0.8),inset_0_0_0_1px_rgb(255_255_255/0.08)]" style={{ aspectRatio: "1440 / 845" }}>
-        <img src={`/v2/desk/ready-${lang}-1440.webp`} srcSet={`/v2/desk/ready-${lang}-1440.webp 1440w, /v2/desk/ready-${lang}-2880.webp 2880w`} sizes="(min-width:1024px) 900px, 90vw" alt={c.cards[0][0]} loading="lazy" decoding="async" className="h-full w-full rounded-[10px] object-cover object-left-top" /></div>
-      <div className="absolute bottom-[6%] right-[5%] h-[66%] rounded-[13%/6%] shadow-[0_40px_70px_-25px_rgb(0_0_0/0.85)]" style={{ aspectRatio: "440 / 956" }} dir="ltr">
-        <Device max label={c.cards[2][0]}><Shot name={`list-${lang}`} eager /></Device></div></>)
+        <img src={`/v2/desk/ready-${lang}-1440.webp`} srcSet={`/v2/desk/ready-${lang}-1440.webp 1440w, /v2/desk/ready-${lang}-2880.webp 2880w`} sizes="(min-width:1024px) 900px, 90vw" alt={c.cards[0][0]} loading="lazy" decoding="async" className="h-full w-full rounded-[10px] object-cover object-left-top" /></div></m.div>
+      <m.div style={{ y: phoneY, aspectRatio: "440 / 956" }} className="absolute bottom-[6%] right-[5%] h-[66%] rounded-[13%/6%] shadow-[0_40px_70px_-25px_rgb(0_0_0/0.85)]" dir="ltr">
+        <Device max label={c.cards[2][0]}><Shot name={`list-${lang}`} eager /></Device></m.div></>)
     : x === 1 ? <Slate src="/v2/tablet-en-820.webp" w={1640} h={2360} alt={c.cards[1][0]} />
     : x === 2 ? <Phone label={c.cards[2][0]}><Shot name={`learn-${lang}`} eager /></Phone>
     : <Phone label={c.cards[3][0]}><Shot name={`qr-${lang}`} eager /></Phone>;
@@ -392,12 +411,15 @@ const CREATE = {
       ["describe", "Anlatarak", "İşi birkaç cümleyle yazın. Her adımın ayrıntısı doldurulmuş bir taslak çıkar; gözden geçirip eğitime eklersiniz."]] },
 };
 const CREATE_ICON = [Scissors, FilePdf, PencilSimple];
+/** Where each screen's point is (the cut timeline, the PDF's steps, the written steps): the slow zoom leans toward it. */
+const CREATE_FOCUS = ["58% 88%", "50% 40%", "50% 35%"];
 export function CreateV2() {
   const { lang } = useLocale(); const c = CREATE[lang]; const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null); const on = useInView(ref, { amount: 0.4 }); const near = useInView(ref, { margin: "300px 0px", once: true });
   const [i, setI] = useState(0); const [held, setHeld] = useState(false);
   // Moves on by itself every 7 s while on screen, until someone picks a tab.
-  useEffect(() => { if (!on || held || reduce) return; const t = window.setTimeout(() => setI((x) => (x + 1) % 3), 7000); return () => window.clearTimeout(t); }, [on, held, reduce, i]);
+  const run = on && !held && !reduce;
+  useEffect(() => { if (!run) return; const t = window.setTimeout(() => setI((x) => (x + 1) % 3), 7000); return () => window.clearTimeout(t); }, [run, i]);
   const shot = c.tabs[i][0];
   return (
     <section id="create" aria-labelledby="create-h" className="section-y pt-0">
@@ -413,17 +435,21 @@ export function CreateV2() {
                   <span className={`text-[18px] font-medium tracking-[-0.02em] ${act ? "text-ink" : "text-ink-faint"}`}>{h}</span>
                 </span>
                 <span className={`grid transition-[grid-template-rows,opacity] duration-500 ${act ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                  <span className="overflow-hidden"><span className="block ps-8 pt-1.5 text-[14.5px] leading-[1.6] text-ink-muted">{p}</span></span>
+                  <span className="overflow-hidden"><span className="block ps-8 pt-1.5 text-[14.5px] leading-[1.6] text-ink-muted">{p}</span>
+                    <span aria-hidden="true" className="ms-8 mt-3 block h-[2px] overflow-hidden rounded-full bg-white/10">
+                      {act && <span key={`${i}-${run}`} className="block h-full origin-left rounded-full bg-[#EC6726] rtl:origin-right" style={run ? { animation: "barfill 7s linear both" } : { transform: "none" }} />}</span></span>
                 </span>
               </button>); })}
             <p className="mt-4 ps-4 text-[13px] leading-[1.5] text-ink-faint md:ps-5">{c.note}</p>
           </div>
-          <m.div {...rise(reduce)} className="dark card-pro relative overflow-hidden rounded-[28px] bg-[radial-gradient(120%_90%_at_70%_0%,#262626_0%,#151515_60%)] p-3 sm:p-6 lg:col-span-8 lg:p-8">
-            <div className="relative overflow-hidden rounded-[12px] bg-[#0b0b0b] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.85),inset_0_0_0_1px_rgb(255_255_255/0.08)]" style={{ aspectRatio: "1440 / 845" }}>
+          <m.div {...rise(reduce)} className="dark relative lg:col-span-8">
+            <div className="relative overflow-hidden rounded-[18px] bg-[#0b0b0b] shadow-[0_60px_100px_-40px_rgb(0_0_0/0.9),inset_0_0_0_1px_rgb(255_255_255/0.09)] lg:-me-[6%]" style={{ aspectRatio: "1440 / 845" }}>
               {near && <AnimatePresence initial={false}>
                 <m.img key={`${shot}-${lang}`} src={`/v2/desk/${shot}-${lang}-1440.webp`} srcSet={`/v2/desk/${shot}-${lang}-1440.webp 1440w, /v2/desk/${shot}-${lang}-2880.webp 2880w`}
-                  sizes="(min-width:1024px) 760px, 94vw" alt={c.tabs[i][1]} decoding="async" className="absolute inset-0 h-full w-full object-cover object-top"
-                  initial={{ opacity: 0, scale: reduce ? 1 : 1.015 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.6, ease: EASE }} />
+                  sizes="(min-width:1024px) 900px, 94vw" alt={c.tabs[i][1]} decoding="async" className="absolute inset-0 h-full w-full object-cover object-top"
+                  style={{ transformOrigin: CREATE_FOCUS[i] }}
+                  initial={{ opacity: 0, scale: 1 }} animate={{ opacity: 1, scale: reduce ? 1 : 1.045 }} exit={{ opacity: 0 }}
+                  transition={{ opacity: { duration: reduce ? 0 : 0.6, ease: EASE }, scale: { duration: 7, ease: [0.33, 0, 0.2, 1] } }} />
               </AnimatePresence>}
             </div>
           </m.div>

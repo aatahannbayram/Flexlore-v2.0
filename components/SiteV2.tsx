@@ -16,6 +16,7 @@ const HERO: Record<string, HeroCopy> = {
 import { WhyV3, SectorsV3, CasesV3, EndV3 } from "./v3/Home";
 import { ThreeStepsV2, CreateV2, PlatformV2, ScenariosV2, QrV2, FieldV2, LangV2 } from "./v2/HomeV2";
 import { useLocale } from "./i18n/LocaleProvider";
+import { ChapterRail } from "./v2/ChapterRail";
 import { VideoPause } from "./ui/SmartVideo";
 
 /** /v2 demo (noindex, not in the sitemap): the approved hero, the new story chapters with real screens, then the approved
@@ -36,9 +37,10 @@ export default function SiteV2() {
         <main id="main" lang={locale} className="home-v3">
           <HeroV3 copy={HERO[locale]}><TrustStrip as="div" lang={locale} label={d.trust.programs} /></HeroV3>
           <WhyV3 n="01" /><ThreeStepsV2 /><CreateV2 /><PlatformV2 /><ScenariosV2 /><QrV2 /><FieldV2 /><LangV2 />
-          <SectorsV3 n="09" /><CasesV3 n="10" /><EndV3 />
+          <SectorsV3 n="09" /><CasesV3 n="10" soon={false} /><EndV3 />
         </main>
       </VideoPause.Provider>
+      <ChapterRail />
       <Footer />
     </>);
 }
