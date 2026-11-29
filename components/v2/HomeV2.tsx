@@ -326,7 +326,7 @@ export function ScenariosV2() {
  * The manager works in the browser (library, assignments, readiness); the team learns on phone, iPad and at the QR label.
  * WEB_LIVE: the web workspace is on test (test-app.flexlore.com). Flip to true the day it opens to customers; until then
  * the computer card says "coming soon". Screens: real captures with sample data (Kadıköy Şube). */
-export const WEB_LIVE = false;
+export const WEB_LIVE = true; // Ata 2026-11-30: the web workspace opens with the new site.
 const PLAT = {
   en: { k: "One platform", h: "Run it from the desk.", h2: "Learn it on the floor.", soon: "Coming soon",
     cards: [["Computer", "Build the library, assign trainings, see who is ready. The whole workspace in the browser.", "At the desk"],

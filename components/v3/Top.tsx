@@ -98,8 +98,10 @@ function Focus({ text, cls, start, hl, hlCls = "hero-ember" }: { text: string; c
 /* The one word in the promise that carries the ember (Krea-style headline, 2026-11-15). */
 const HL: Record<string, string> = { en: "Minutes", tr: "dakikalar", de: "Minuten", nl: "minuten", fr: "minutes", es: "minutos", pt: "minutos", pl: "minut", ar: "دقائق" };
 const STEP_DONE: Record<string, string> = { en: "Step complete", tr: "Adım tamamlandı", de: "Schritt erledigt", ar: "اكتملت الخطوة", es: "Paso completado", pt: "Etapa concluída", nl: "Stap voltooid", fr: "Étape terminée", pl: "Krok ukończony" };
-export function HeroV3({ children }: { children?: React.ReactNode }) {
-  const { d, lang, locale } = useLocale(); const h = d.hero; const [demo, setDemo] = useState(false); const reduce = useReducedMotion();
+/** `copy` replaces the headline and the line under it (the /v2 demo tries its own); the live home passes nothing. */
+export type HeroCopy = { h1a: string; h1b: string; sub: string; hl: string };
+export function HeroV3({ children, copy }: { children?: React.ReactNode; copy?: HeroCopy }) {
+  const { d, lang, locale } = useLocale(); const h = copy ? { ...d.hero, ...copy } : d.hero; const [demo, setDemo] = useState(false); const reduce = useReducedMotion();
   const [k, setK] = useState(0); const [ticks, setTicks] = useState(0); const [note, setNote] = useState(false);
   const onStep = useCallback((step: number, done: number) => { setK(step); setTicks((t) => { if (done > t) { setNote(true); } return done; }); }, []);
   useEffect(() => { if (!note) return; const id = window.setTimeout(() => setNote(false), 2200); return () => window.clearTimeout(id); }, [note, ticks]);
@@ -122,7 +124,7 @@ export function HeroV3({ children }: { children?: React.ReactNode }) {
                 second line in the ember gradient. Screen readers get the plain sentence once. */}
             <h1 id="hero-h" className="kh kh-xl mt-6 [text-wrap:balance]">
               <span className="sr-only">{`${bare(h.h1a)} ${bare(h.h1b)}`}</span>
-              <span aria-hidden="true" className="block"><Focus text={bare(h.h1a)} cls="hero-cream" start={180} hl={HL[locale]} /></span>
+              <span aria-hidden="true" className="block"><Focus text={bare(h.h1a)} cls="hero-cream" start={180} hl={copy ? copy.hl : HL[locale]} /></span>
               <span aria-hidden="true" className="block"><Focus text={bare(h.h1b)} cls="hero-mute" start={180 + [...bare(h.h1a)].length * 26 + 120} /></span>
             </h1>
             <p className="hs-in mx-auto mt-6 hidden max-w-[36rem] text-[17px] leading-[1.6] text-white/70 md:block md:text-[19px]" style={{ animationDelay: "150ms" }}>{h.sub}</p>
