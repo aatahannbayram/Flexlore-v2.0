@@ -131,7 +131,7 @@ export function LangV2() {
   const { lang } = useLocale(); const c = LANG[lang];
   const rows: Row[] = LANG_ROWS.map((r, x) => ({ h: r.name, p: `“${r.line}”`, chip: x === 0 ? r.name : `${c.auto} · ${r.name}`, tag: r.code.toUpperCase(),
     mark: <img src={`/flags/${r.flag}.svg`} alt="" width={24} height={24} className="h-full w-full object-cover" /> }));
-  return <StageSection id="languages" n="03" k={c.k} h={c.h} h2={c.h2} note={c.note} stages={["how-otel", "stage-otel", "how-otel"]} rows={rows}
+  return <StageSection id="languages" n="04" k={c.k} h={c.h} h2={c.h2} note={c.note} stages={["how-otel", "stage-otel", "how-otel"]} rows={rows}
     device={(i) => <Phone label={LANG_ROWS[i].name}><Shot name={`lang-${LANG_ROWS[i].code}`} eager /></Phone>} />;
 }
 
@@ -157,4 +157,98 @@ export function EverywhereV2() {
     : i === 2 ? <Phone label={c.rows[2][0]}><Shot name={`qr-${lang}`} eager /></Phone>
     : <Slate src="/v2/desk-en-1440.webp" w={2880} h={1800} alt={c.rows[3][0]} wide />;
   return <StageSection id="everywhere" n="04" k={c.k} h={c.h} h2={c.h2} stages={["how-firin", "how-restoran", "stage-uretim", "how-franchise"]} rows={rows} device={device} />;
+}
+
+/* ---------- Three steps: the logic at a glance (after Shift's "three screens, one line each") ----------
+ * No phone frame: each card is the app's own screen, full height, with the real job behind its UI (factory, kitchen,
+ * hotel), so the screen reads as a scene from the floor. One short line under each. */
+const THREE = {
+  en: { k: "How it works", h: "Three steps", h2: "to a ready team.", note: "Real app screens with sample content.",
+    cards: [["film", "Film it", "Your best person does the job; you film it on a phone, right where it happens."],
+      ["steps", "AI splits it into steps", "The video is cut into steps. Names, words and a quiz are drafted for you to approve."],
+      ["learn", "Your team learns", "Everyone watches on their own phone, in their own language, and takes the quiz. You see who is ready."]] },
+  tr: { k: "Nasıl çalışır", h: "Üç adımda", h2: "hazır bir ekip.", note: "Uygulamanın kendi ekranları, örnek içerikle.",
+    cards: [["film", "Çekin", "İşi en iyi yapan kişi yapar, siz işin başında telefonla çekersiniz."],
+      ["steps", "Yapay zekâ adımlara böler", "Video adımlara ayrılır. Adlar, açıklamalar ve quiz siz onaylayın diye taslak olarak hazırlanır."],
+      ["learn", "Ekip öğrenir", "Herkes kendi telefonunda, kendi dilinde izler ve quizi çözer. Kimin hazır olduğunu siz görürsünüz."]] },
+};
+export function ThreeStepsV2() {
+  const { lang } = useLocale(); const c = THREE[lang]; const reduce = useReducedMotion();
+  return (
+    <section id="how" aria-labelledby="three-h" className="section-y scroll-mt-[var(--header-h)]">
+      <div className="container-x">
+        <Ch n="01">{c.k}</Ch><H2 id="three-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
+        <ol className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-6 lg:mt-16 lg:gap-10">
+          {c.cards.map(([shot, h, p], i) => (
+            <m.li key={shot} {...rise(reduce, i)} className="min-w-0">
+              <div className="dark relative mx-auto aspect-[1290/2796] w-full max-w-[min(280px,calc((100svh-200px)*0.4614))] overflow-hidden rounded-[30px] bg-[#111] shadow-[0_40px_80px_-40px_rgb(0_0_0/0.9)] ring-1 ring-white/[.08]">
+                <Shot name={`${shot}-${lang}`} alt={h} />
+              </div>
+              <div className="mx-auto mt-6 max-w-[300px]">
+                <p className="text-[13px] tabular-nums text-ink-faint">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-1 text-[22px] font-medium leading-tight tracking-[-0.025em] text-ink">{h}</h3>
+                <p className="mt-2 text-[15px] leading-[1.6] text-ink-muted">{p}</p>
+              </div>
+            </m.li>))}
+        </ol>
+        <p className="mt-8 text-center text-[13px] text-ink-faint">{c.note}</p>
+      </div>
+    </section>);
+}
+
+/* ---------- From the floor: a sideways row of real-work cards (hands on the job), each with the app's step chip ----------
+ * Pictures: the approved hands set (2.0 store visuals) and stills of the site's own clips. Step names are the sample
+ * trainings' real step names in the app. */
+const FIELD = {
+  en: { k: "From the floor", h: "Kitchens, hotels, factories.", h2: "Every shift.", note: "Steps from sample trainings.", prev: "Previous", next: "Next",
+    sector: { cafe: "Café", plant: "Production", hotel: "Hotel", rest: "Restaurant" } },
+  tr: { k: "Sahadan", h: "Mutfakta, otelde, fabrikada.", h2: "Her vardiyada.", note: "Örnek eğitimlerden adımlar.", prev: "Önceki", next: "Sonraki",
+    sector: { cafe: "Kafe", plant: "Üretim", hotel: "Otel", rest: "Restoran" } },
+};
+type Sector = keyof typeof FIELD.en.sector;
+const FIELD_CARDS: { img: string; big?: boolean; s: Sector; en: [string, string]; tr: [string, string] }[] = [
+  { img: "latte", big: true, s: "cafe", en: ["Step 3 of 5", "Tilt the cup and pour from the centre"], tr: ["Adım 3 / 5", "Fincanı eğip ortadan dökün"] },
+  { img: "guard", big: true, s: "plant", en: ["Step 2 of 4", "Close and lock the guard"], tr: ["Adım 2 / 4", "Koruyucuyu kapatıp kilitleyin"] },
+  { img: "bed", big: true, s: "hotel", en: ["Step 3 of 5", "Fold the duvet corner and tuck it in"], tr: ["Adım 3 / 5", "Nevresimin köşesini katlayın"] },
+  { img: "chop", big: true, s: "rest", en: ["Step 2 of 3", "Chop the parsley"], tr: ["Adım 2 / 3", "Maydanozu doğrayın"] },
+  { img: "line", s: "plant", en: ["Step 3 of 4", "Start the line"], tr: ["Adım 3 / 4", "Hattı çalıştırın"] },
+  { img: "fryer", big: true, s: "rest", en: ["Step 1 of 3", "Check the fryer oil"], tr: ["Adım 1 / 3", "Fritöz yağını kontrol edin"] },
+  { img: "greens", big: true, s: "rest", en: ["Step 2 of 3", "Wash and prep the greens"], tr: ["Adım 2 / 3", "Yeşillikleri yıkayıp hazırlayın"] },
+  { img: "espresso", s: "cafe", en: ["Step 2 of 4", "Lock the portafilter in"], tr: ["Adım 2 / 4", "Portafiltreyi takın"] },
+  { img: "plate", big: true, s: "rest", en: ["Step 3 of 3", "Plate the main course"], tr: ["Adım 3 / 3", "Ana yemeği tabaklayın"] },
+];
+export function FieldV2() {
+  const { lang } = useLocale(); const c = FIELD[lang]; const reduce = useReducedMotion(); const row = useRef<HTMLUListElement>(null);
+  const go = (dir: 1 | -1) => { const el = row.current; if (!el) return; const card = el.firstElementChild as HTMLElement | null;
+    el.scrollBy({ left: dir * ((card?.offsetWidth ?? 300) + 16) * 2, behavior: reduce ? "auto" : "smooth" }); };
+  return (
+    <section id="field" aria-labelledby="field-h" className="section-y pt-0">
+      <div className="container-x">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div><Ch n="03">{c.k}</Ch><H2 id="field-h" a={c.h} b={c.h2} className="max-w-[22ch]" /></div>
+          <div className="hidden gap-2 md:flex">
+            {([[-1, c.prev, "‹"], [1, c.next, "›"]] as const).map(([d, l, g]) => (
+              <button key={l} type="button" onClick={() => go(d)} aria-label={l} className="grid h-11 w-11 place-items-center rounded-full bg-white/[.06] text-[22px] leading-none text-ink-muted ring-1 ring-white/[.08] transition-colors hover:text-ink">{g}</button>))}
+          </div>
+        </div>
+      </div>
+      {/* Full-bleed row: starts at the content edge, runs off the right side; snaps card by card. */}
+      <ul ref={row} className="no-sb mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto lg:mt-14" style={{ paddingInline: "max(var(--pad-x), calc((100% - var(--container)) / 2))", scrollPaddingInline: "max(var(--pad-x), calc((100% - var(--container)) / 2))" }}>
+        {FIELD_CARDS.map((f, i) => { const [n, step] = f[lang]; return (
+          <m.li key={f.img} {...rise(reduce, Math.min(i, 4))} className="w-[72vw] shrink-0 snap-start sm:w-[42vw] md:w-[30vw] lg:w-[22vw] xl:w-[19vw]">
+            <figure className="dark relative aspect-[3/4] overflow-hidden rounded-[24px] bg-[#171717]">
+              <img src={`/v2/field/${f.img}-480.webp`} srcSet={f.big ? `/v2/field/${f.img}-480.webp 480w, /v2/field/${f.img}-960.webp 960w` : undefined} sizes="(min-width:1024px) 22vw, 72vw"
+                alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] hover:scale-[1.04]" />
+              <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(16_16_16/0.35)_0%,rgb(16_16_16/0)_24%,rgb(16_16_16/0)_55%,rgb(16_16_16/0.88)_100%)]" />
+              <span className={`${glass} absolute start-3 top-3 !rounded-full px-3 py-1 text-[12.5px] font-medium text-white`}>{c.sector[f.s]}</span>
+              {/* The app's step caption, as the person watching sees it. */}
+              <figcaption className="absolute inset-x-3 bottom-3 rounded-[16px] bg-[rgb(17_17_17/0.66)] px-3.5 py-2.5 text-white backdrop-blur-md">
+                <span className="block text-[11.5px] text-white/60">{n}</span>
+                <span className="mt-0.5 block text-[14.5px] font-medium leading-snug">{step}</span>
+              </figcaption>
+            </figure>
+          </m.li>); })}
+      </ul>
+      <div className="container-x"><p className="mt-6 text-[13px] text-ink-faint">{c.note}</p></div>
+    </section>);
 }
