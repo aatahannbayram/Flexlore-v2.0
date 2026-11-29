@@ -385,11 +385,11 @@ const CREATE = {
   en: { k: "Create", h: "Whatever you have", h2: "becomes a training.", note: "Every draft enters the training only after you review it.",
     tabs: [["cut", "From a video", "Upload a long video. It is split into steps, each with a suggested name and note. You move the cuts where you want them."],
       ["pdf", "From a PDF", "Upload the procedure or manual you already have. Its pages become a draft of steps, and a page's picture can go on its step."],
-      ["describe", "By describing it", "Write the job in a few sentences. You get a draft of steps to check and add to the training."]] },
+      ["describe", "By describing it", "Write the job in a few sentences. You get a draft of steps, each with the detail filled in, to check and add to the training."]] },
   tr: { k: "Eğitim oluşturma", h: "Elinizde ne varsa,", h2: "eğitime dönüşür.", note: "Her taslak, siz gözden geçirdikten sonra eğitime girer.",
     tabs: [["cut", "Videodan", "Uzun bir videoyu yükleyin. Adımlara bölünür, her adıma ad ve açıklama önerilir. Kesme noktalarını siz kaydırırsınız."],
       ["pdf", "PDF'ten", "Elinizdeki prosedürü ya da kılavuzu yükleyin. Sayfalar adım taslağına dönüşür, sayfanın görselini adıma ekleyebilirsiniz."],
-      ["describe", "Anlatarak", "İşi birkaç cümleyle yazın. Gözden geçirip eğitime ekleyeceğiniz bir adım taslağı çıkar."]] },
+      ["describe", "Anlatarak", "İşi birkaç cümleyle yazın. Her adımın ayrıntısı doldurulmuş bir taslak çıkar; gözden geçirip eğitime eklersiniz."]] },
 };
 const CREATE_ICON = [Scissors, FilePdf, PencilSimple];
 export function CreateV2() {
