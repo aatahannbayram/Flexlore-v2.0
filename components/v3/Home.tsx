@@ -23,6 +23,7 @@ import { CASES } from "./cases";
 import { LOGOS, CaseLogo } from "./logos";
 import { Photo, Kicker, rise, type Media } from "./Top";
 import M from "./media.json";
+import { Shot } from "../v2/Shot";
 import { DesktopV3 } from "./Desktop";
 import { FactsV3, AppGridV3 } from "./Facts";
 import { Drum, type DrumItem, BottomPillNav, GlyphIcon } from "../krea/parts";
@@ -158,7 +159,16 @@ export function StepPlayerScreen({ active, lang }: { active: boolean; lang: "en"
         <span className="rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-[#111]">{L.next}</span></div>
     </div></div>);
 }
-export function StepsV3() {
+/* Real screens (v2 demo): each step shows the app's own screenshot, and the stage behind it is the same kind of place,
+   so screen and room match (factory for filming, a chef for the editor, a café or hotel for watching, the café for the quiz,
+   the hotel for readiness). */
+const REAL_SHOT = ["film", "steps", "learn", "quiz", "ready"] as const;
+const REAL_STAGE = { en: ["how-uretim", "how-restoran", "how-franchise", "stage-franchise", "stage-otel"], tr: ["how-uretim", "how-restoran", "how-otel", "stage-franchise", "stage-otel"] } as const;
+/* Chips over the stage that match the real screens (the v3 chips describe the redrawn screens). */
+const REAL_CHIP = { en: ["Recording at the job · 00:18", "3 steps, named by AI", "Step 3 of 5, in your language", "The result comes to you", "Who is ready, person by person"],
+  tr: ["İşin başında kayıtta · 00:18", "3 adım, adlarını yapay zekâ yazdı", "Adım 3 / 5, kendi dilinde", "Sonuç doğrudan size gelir", "Kim hazır, kişi kişi"] } as const;
+const REAL_NOTE = { en: "Real app screens with sample content.", tr: "Uygulamanın kendi ekranları, örnek içerikle." } as const;
+export function StepsV3({ real = false }: { real?: boolean } = {}) {
   const { d, lang, locale } = useLocale(); const c = d.process; const s = HOME2[locale].steps; const roles = HOME2[locale].roles; const x = EXTRA[locale]; const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null); const on = useInView(ref, { amount: 0.35 }); const near = useInView(ref, { margin: "300px 0px", once: true });
   /* Steps advance on their own every 6 s while the section is on screen; only the pause button stops them. */
@@ -168,7 +178,8 @@ export function StepsV3() {
   const [small, setSmall] = useState(false);
   useEffect(() => { setSmall(matchMedia("(max-width: 767px)").matches); }, []);
   useEffect(() => { if (!run) return; const t = window.setTimeout(() => setI((k) => (k + 1) % 5), 6000); return () => window.clearTimeout(t); }, [run, i]);
-  const screen = i === 0 ? <CameraScreen active={on && !reduce} lang={lang} /> : i === 1 ? <Editor active={on} lang={lang} clip="how-editor" />
+  const stage = real ? REAL_STAGE[lang] : STAGE;
+  const screen = real ? <Shot name={`${REAL_SHOT[i]}-${lang}`} eager /> : i === 0 ? <CameraScreen active={on && !reduce} lang={lang} /> : i === 1 ? <Editor active={on} lang={lang} clip="how-editor" />
     : i === 2 ? <StepPlayerScreen active={on} lang={lang} /> : i === 3 ? <Quiz active={on} lang={lang} q={d.bento.q} a={d.bento.qa} /> : <Ready active={on} lang={lang} />;
   /* Load the story screens as soon as the section is near, so switching steps never waits on code (no pop-in). */
   useEffect(() => { if (near) void import("../AppScreensStory"); }, [near]);
@@ -180,8 +191,8 @@ export function StepsV3() {
           <m.div {...rise(reduce)}
             className="dark card-pro relative aspect-[4/5] overflow-hidden rounded-[28px] bg-[#171717] sm:aspect-[16/11] lg:order-last lg:col-span-7 lg:aspect-auto lg:h-[600px]">
             <AnimatePresence initial={false}>
-              <m.div key={STAGE[i]} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.7, ease: EASE }}>
-                {near && <div className={`absolute inset-0 ${reduce ? "" : "stage-zoom"}`}>{i === 0
+              <m.div key={stage[i]} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.7, ease: EASE }}>
+                {near && <div className={`absolute inset-0 ${reduce ? "" : "stage-zoom"}`}>{i === 0 && !real
                   /* Step 1: the stage is the same bright kitchen clip the phone is filming, softened, so phone and room match (and step 2 continues it).
                      The clip is portrait; on wide stages it is drawn wider and shifted so the cook stands just left of centre, behind the phone.
                      Dimmed, desaturated and darker toward the right so the bright kitchen reads as matte as the other stages. */
@@ -189,7 +200,7 @@ export function StepsV3() {
                     : <video className="absolute inset-y-0 left-0 h-full w-full max-w-none scale-[1.06] object-cover object-[62%_50%] blur-[6px] lg:left-[-21%] lg:w-[130%] lg:object-[50%_20%] brightness-[0.78] saturate-[0.8]" poster="/video/how-editor.webp" muted loop playsInline autoPlay preload="auto" aria-hidden="true">
                         <source src="/video/how-editor.webm" type="video/webm" /><source src="/video/how-editor.mp4" type="video/mp4" /></video>}
                     <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,rgb(17_17_17/0.1)_0%,rgb(17_17_17/0.2)_45%,rgb(17_17_17/0.7)_100%)] rtl:-scale-x-100" /></>
-                  : <StageImg n={STAGE[i]} soft />}</div>}
+                  : <StageImg n={stage[i]} soft />}</div>}
               </m.div>
             </AnimatePresence>
             <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_70%_75%_at_50%_55%,rgb(16_16_16/0.05)_0%,rgb(16_16_16/0.55)_100%)]" />
@@ -206,7 +217,7 @@ export function StepsV3() {
             <AnimatePresence mode="wait" initial={false}>
               <m.div key={i} initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -6 }} transition={{ duration: 0.35, ease: EASE }}
                 className={`${glass} absolute start-3 top-3 flex w-max max-w-[calc(100%-4.5rem)] items-center gap-2 !rounded-full py-1.5 pe-3.5 ps-1.5 text-[13px] font-medium text-white md:start-5 md:top-5`}>
-                <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold ${ROLE[i] ? "bg-[#F4F0EB] text-[#111]" : "bg-white/15"}`}>{roles[ROLE[i]]}</span><span className="truncate">{x.chips[i]}</span>
+                <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold ${ROLE[i] ? "bg-[#F4F0EB] text-[#111]" : "bg-white/15"}`}>{roles[ROLE[i]]}</span><span className="truncate">{real ? REAL_CHIP[lang][i] : x.chips[i]}</span>
               </m.div>
             </AnimatePresence>
           </m.div>
@@ -249,7 +260,7 @@ export function StepsV3() {
           </div>
         </div>
         <div className="mt-5 hidden flex-col gap-2 text-[13px] text-ink-faint sm:flex-row sm:justify-between md:flex">
-          <p className="flex items-start gap-2"><ShieldCheck size={15} aria-hidden="true" className="mt-px shrink-0" />{c.note}</p><p>{c.sample}</p>
+          <p className="flex items-start gap-2"><ShieldCheck size={15} aria-hidden="true" className="mt-px shrink-0" />{c.note}</p><p>{real ? REAL_NOTE[lang] : c.sample}</p>
         </div>
       </div>
     </section>);
