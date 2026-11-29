@@ -11,7 +11,7 @@ import { Device } from "../AppScreens";
 import { Ch, H2 } from "../v3/Home";
 import { rise } from "../v3/Top";
 import { EASE } from "../ui/Reveal";
-import { Check, DeviceMobile, DeviceTablet, Monitor, Pause, Play, QrCode } from "../ui/icons";
+import { Check, DeviceMobile, DeviceTablet, FilePdf, Monitor, Pause, PencilSimple, Play, QrCode, Scissors } from "../ui/icons";
 import { Shot } from "./Shot";
 
 type Lang = "en" | "tr";
@@ -111,7 +111,7 @@ const QR = {
 const QR_SHOT = ["qr", "ppe", "qr"] as const; const QR_ROLE = [0, 1, 0] as const;
 export function QrV2() {
   const { lang, locale } = useLocale(); const c = QR[lang]; const roles = HOME2[locale].roles;
-  return <StageSection id="qr" n="05" k={c.k} h={c.h} h2={c.h2} note={c.note} stages={["stage-uretim", "how-uretim", "stage-uretim"]}
+  return <StageSection id="qr" n="06" k={c.k} h={c.h} h2={c.h2} note={c.note} stages={["stage-uretim", "how-uretim", "stage-uretim"]}
     rows={c.rows.map(([h, p, chip], x) => ({ h, p, chip, tag: roles[QR_ROLE[x]] }))}
     device={(i) => <Phone label={c.rows[i][0]}><Shot name={`${QR_SHOT[i]}-${lang}`} eager /></Phone>} />;
 }
@@ -131,7 +131,7 @@ export function LangV2() {
   const { lang } = useLocale(); const c = LANG[lang];
   const rows: Row[] = LANG_ROWS.map((r, x) => ({ h: r.name, p: `“${r.line}”`, chip: x === 0 ? r.name : `${c.auto} · ${r.name}`, tag: r.code.toUpperCase(),
     mark: <img src={`/flags/${r.flag}.svg`} alt="" width={24} height={24} className="h-full w-full object-cover" /> }));
-  return <StageSection id="languages" n="07" k={c.k} h={c.h} h2={c.h2} note={c.note} stages={["how-otel", "stage-otel", "how-otel"]} rows={rows}
+  return <StageSection id="languages" n="08" k={c.k} h={c.h} h2={c.h2} note={c.note} stages={["how-otel", "stage-otel", "how-otel"]} rows={rows}
     device={(i) => <Phone label={LANG_ROWS[i].name}><Shot name={`lang-${LANG_ROWS[i].code}`} eager /></Phone>} />;
 }
 
@@ -201,7 +201,7 @@ export function FieldV2() {
     <section id="field" aria-labelledby="field-h" className="section-y pt-0">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <div><Ch n="06">{c.k}</Ch><H2 id="field-h" a={c.h} b={c.h2} className="max-w-[22ch]" /></div>
+          <div><Ch n="07">{c.k}</Ch><H2 id="field-h" a={c.h} b={c.h2} className="max-w-[22ch]" /></div>
           <div className="hidden gap-2 md:flex">
             {([[-1, c.prev, "‹"], [1, c.next, "›"]] as const).map(([d, l, g]) => (
               <button key={l} type="button" onClick={() => go(d)} aria-label={l} className="grid h-11 w-11 place-items-center rounded-full bg-white/[.06] text-[22px] leading-none text-ink-muted ring-1 ring-white/[.08] transition-colors hover:text-ink">{g}</button>))}
@@ -279,7 +279,7 @@ export function ScenariosV2() {
   return (
     <section id="scenarios" aria-labelledby="scen-h" className="section-y pt-0">
       <div className="container-x">
-        <Ch n="04">{c.k}</Ch><H2 id="scen-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
+        <Ch n="05">{c.k}</Ch><H2 id="scen-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
         <div role="tablist" aria-label={c.k} className="mt-10 flex gap-7 overflow-x-auto border-b border-line no-sb">
           {c.list.map((x, i) => (
             <button key={x.tab} type="button" role="tab" aria-selected={k === i} onClick={() => setK(i)}
@@ -329,12 +329,12 @@ export function ScenariosV2() {
 export const WEB_LIVE = true; // Ata 2026-11-30: the web workspace opens with the new site.
 const PLAT = {
   en: { k: "One platform", h: "Run it from the desk.", h2: "Learn it on the floor.", soon: "Coming soon",
-    cards: [["Computer", "Build the library, assign trainings, see who is ready. The whole workspace in the browser.", "At the desk"],
+    cards: [["Computer", "Build the library, assign trainings, see who is ready. The whole workspace in the browser.", "Readiness, at the desk"],
       ["iPad", "Full screen at a station or on the device the shift shares.", "At the station"],
       ["Phone", "iPhone and Android. Every training they are given, in their own language.", "In their pocket"],
       ["QR label", "Stuck on the machine. One scan opens the right steps, right there.", "On the job"]] },
   tr: { k: "Tek platform", h: "Masadan yönetin.", h2: "Sahada öğrensinler.", soon: "Yakında",
-    cards: [["Bilgisayar", "Kütüphaneyi kurun, eğitimleri atayın, kimin hazır olduğunu görün. Tüm çalışma alanı tarayıcıda.", "Masada"],
+    cards: [["Bilgisayar", "Kütüphaneyi kurun, eğitimleri atayın, kimin hazır olduğunu görün. Tüm çalışma alanı tarayıcıda.", "Hazırlık, masada"],
       ["iPad", "İstasyonda ya da vardiyanın ortak cihazında tam ekran.", "İstasyonda"],
       ["Telefon", "iPhone ve Android. Kendisine verilen her eğitim, kendi dilinde.", "Cebinde"],
       ["QR etiket", "Makineye yapıştırılır. Tek okutma doğru adımları orada açar.", "İşin başında"]] },
@@ -345,8 +345,8 @@ export function PlatformV2() {
   const ref = useRef<HTMLDivElement>(null); const near = useInView(ref, { margin: "300px 0px", once: true });
   const [i, setI] = useState(0);
   const view = (x: number) => x === 0 ? (<>
-      <div className="absolute left-[5%] top-[9%] w-[80%] overflow-hidden rounded-[14px] bg-[#0b0b0b] p-[0.6%] shadow-[0_50px_80px_-30px_rgb(0_0_0/0.8),inset_0_0_0_1px_rgb(255_255_255/0.08)]" style={{ aspectRatio: "1440 / 900" }}>
-        <img src="/v2/desk-en-1440.webp" srcSet="/v2/desk-en-1440.webp 1440w, /v2/desk-en-2880.webp 2880w" sizes="(min-width:1024px) 900px, 90vw" alt={c.cards[0][0]} loading="lazy" decoding="async" className="h-full w-full rounded-[10px] object-cover object-left-top" /></div>
+      <div className="absolute left-[5%] top-[9%] w-[80%] overflow-hidden rounded-[14px] bg-[#0b0b0b] p-[0.6%] shadow-[0_50px_80px_-30px_rgb(0_0_0/0.8),inset_0_0_0_1px_rgb(255_255_255/0.08)]" style={{ aspectRatio: "1440 / 845" }}>
+        <img src={`/v2/desk/ready-${lang}-1440.webp`} srcSet={`/v2/desk/ready-${lang}-1440.webp 1440w, /v2/desk/ready-${lang}-2880.webp 2880w`} sizes="(min-width:1024px) 900px, 90vw" alt={c.cards[0][0]} loading="lazy" decoding="async" className="h-full w-full rounded-[10px] object-cover object-left-top" /></div>
       <div className="absolute bottom-[6%] right-[5%] h-[66%] rounded-[13%/6%] shadow-[0_40px_70px_-25px_rgb(0_0_0/0.85)]" style={{ aspectRatio: "440 / 956" }} dir="ltr">
         <Device max label={c.cards[2][0]}><Shot name={`list-${lang}`} eager /></Device></div></>)
     : x === 1 ? <Slate src="/v2/tablet-en-820.webp" w={1640} h={2360} alt={c.cards[1][0]} />
@@ -355,7 +355,7 @@ export function PlatformV2() {
   return (
     <section id="platform" aria-labelledby="plat-h" className="section-y pt-0">
       <div className="container-x" ref={ref}>
-        <Ch n="03">{c.k}</Ch><H2 id="plat-h" a={c.h} b={c.h2} className="max-w-[26ch]" />
+        <Ch n="04">{c.k}</Ch><H2 id="plat-h" a={c.h} b={c.h2} className="max-w-[26ch]" />
         <m.div {...rise(reduce)} className="dark card-pro relative mt-8 aspect-[4/3] overflow-hidden rounded-[28px] bg-[#171717] md:mt-12 lg:aspect-[16/9]">
           {near && <div className={`absolute inset-0 ${reduce ? "" : "stage-zoom"}`}><StagePhoto n="how-franchise" /></div>}
           <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_70%_75%_at_50%_55%,rgb(16_16_16/0.15)_0%,rgb(16_16_16/0.65)_100%)]" />
@@ -373,6 +373,60 @@ export function PlatformV2() {
               <span className={`mt-4 block text-[17px] font-medium tracking-[-0.02em] md:text-[18px] ${act ? "text-ink" : "text-ink-muted"}`}>{h}</span>
               <span className="mt-1 hidden text-[14px] leading-[1.55] text-ink-muted sm:block">{p}</span>
             </button>); })}
+        </div>
+      </div>
+    </section>);
+}
+
+/* ---------- Whatever you have becomes a training: video, PDF or a few sentences (web workspace) ----------
+ * Truth (web app on test, 2026-11-30): each path gives a draft of steps; nothing enters the training until the manager
+ * reviews it ("I reviewed" tick). Screens: real captures with sample data, cropped above the sidebar's sample account. */
+const CREATE = {
+  en: { k: "Create", h: "Whatever you have", h2: "becomes a training.", note: "Every draft enters the training only after you review it.",
+    tabs: [["cut", "From a video", "Upload a long video. It is split into steps, each with a suggested name and note. You move the cuts where you want them."],
+      ["pdf", "From a PDF", "Upload the procedure or manual you already have. Its pages become a draft of steps, and a page's picture can go on its step."],
+      ["describe", "By describing it", "Write the job in a few sentences. You get a draft of steps to check and add to the training."]] },
+  tr: { k: "Eğitim oluşturma", h: "Elinizde ne varsa,", h2: "eğitime dönüşür.", note: "Her taslak, siz gözden geçirdikten sonra eğitime girer.",
+    tabs: [["cut", "Videodan", "Uzun bir videoyu yükleyin. Adımlara bölünür, her adıma ad ve açıklama önerilir. Kesme noktalarını siz kaydırırsınız."],
+      ["pdf", "PDF'ten", "Elinizdeki prosedürü ya da kılavuzu yükleyin. Sayfalar adım taslağına dönüşür, sayfanın görselini adıma ekleyebilirsiniz."],
+      ["describe", "Anlatarak", "İşi birkaç cümleyle yazın. Gözden geçirip eğitime ekleyeceğiniz bir adım taslağı çıkar."]] },
+};
+const CREATE_ICON = [Scissors, FilePdf, PencilSimple];
+export function CreateV2() {
+  const { lang } = useLocale(); const c = CREATE[lang]; const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null); const on = useInView(ref, { amount: 0.4 }); const near = useInView(ref, { margin: "300px 0px", once: true });
+  const [i, setI] = useState(0); const [held, setHeld] = useState(false);
+  // Moves on by itself every 7 s while on screen, until someone picks a tab.
+  useEffect(() => { if (!on || held || reduce) return; const t = window.setTimeout(() => setI((x) => (x + 1) % 3), 7000); return () => window.clearTimeout(t); }, [on, held, reduce, i]);
+  const shot = c.tabs[i][0];
+  return (
+    <section id="create" aria-labelledby="create-h" className="section-y pt-0">
+      <div className="container-x" ref={ref}>
+        <Ch n="03">{c.k}</Ch><H2 id="create-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
+        <div className="mt-8 grid gap-5 md:mt-12 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <div role="tablist" aria-label={c.k} className="flex flex-col gap-1 lg:col-span-4">
+            {c.tabs.map(([key, h, p], x) => { const Icon = CREATE_ICON[x]; const act = i === x; return (
+              <button key={key} type="button" role="tab" aria-selected={act} onClick={() => { setI(x); setHeld(true); }}
+                className={`rounded-[18px] px-4 py-3.5 text-start transition-colors duration-300 md:px-5 ${act ? "bg-[var(--card)]" : "hover:bg-white/[.03]"}`}>
+                <span className="flex items-center gap-3">
+                  <Icon size={20} aria-hidden="true" className={act ? "text-ink" : "text-ink-faint"} />
+                  <span className={`text-[18px] font-medium tracking-[-0.02em] ${act ? "text-ink" : "text-ink-faint"}`}>{h}</span>
+                </span>
+                <span className={`grid transition-[grid-template-rows,opacity] duration-500 ${act ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                  <span className="overflow-hidden"><span className="block ps-8 pt-1.5 text-[14.5px] leading-[1.6] text-ink-muted">{p}</span></span>
+                </span>
+              </button>); })}
+            <p className="mt-4 ps-4 text-[13px] leading-[1.5] text-ink-faint md:ps-5">{c.note}</p>
+          </div>
+          <m.div {...rise(reduce)} className="dark card-pro relative overflow-hidden rounded-[28px] bg-[radial-gradient(120%_90%_at_70%_0%,#262626_0%,#151515_60%)] p-3 sm:p-6 lg:col-span-8 lg:p-8">
+            <div className="relative overflow-hidden rounded-[12px] bg-[#0b0b0b] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.85),inset_0_0_0_1px_rgb(255_255_255/0.08)]" style={{ aspectRatio: "1440 / 845" }}>
+              {near && <AnimatePresence initial={false}>
+                <m.img key={`${shot}-${lang}`} src={`/v2/desk/${shot}-${lang}-1440.webp`} srcSet={`/v2/desk/${shot}-${lang}-1440.webp 1440w, /v2/desk/${shot}-${lang}-2880.webp 2880w`}
+                  sizes="(min-width:1024px) 760px, 94vw" alt={c.tabs[i][1]} decoding="async" className="absolute inset-0 h-full w-full object-cover object-top"
+                  initial={{ opacity: 0, scale: reduce ? 1 : 1.015 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.6, ease: EASE }} />
+              </AnimatePresence>}
+            </div>
+          </m.div>
         </div>
       </div>
     </section>);
