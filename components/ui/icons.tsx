@@ -52,7 +52,6 @@ export { ListChecks } from "./icons/ListChecks";
 export { LockSimple } from "./icons/LockSimple";
 export { MagnifyingGlass } from "./icons/MagnifyingGlass";
 export { MapPin } from "./icons/MapPin";
-export { Microphone } from "./icons/Microphone";
 export { Monitor } from "./icons/Monitor";
 export { MonitorPlay } from "./icons/MonitorPlay";
 export { Moon } from "./icons/Moon";

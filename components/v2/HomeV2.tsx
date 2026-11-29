@@ -11,7 +11,7 @@ import { Device } from "../AppScreens";
 import { Ch, H2 } from "../v3/Home";
 import { rise } from "../v3/Top";
 import { EASE } from "../ui/Reveal";
-import { Check, Pause, Play } from "../ui/icons";
+import { Check, DeviceMobile, DeviceTablet, Monitor, Pause, Play, QrCode } from "../ui/icons";
 import { Shot } from "./Shot";
 
 type Lang = "en" | "tr";
@@ -111,7 +111,7 @@ const QR = {
 const QR_SHOT = ["qr", "ppe", "qr"] as const; const QR_ROLE = [0, 1, 0] as const;
 export function QrV2() {
   const { lang, locale } = useLocale(); const c = QR[lang]; const roles = HOME2[locale].roles;
-  return <StageSection id="qr" n="03" k={c.k} h={c.h} h2={c.h2} note={c.note} stages={["stage-uretim", "how-uretim", "stage-uretim"]}
+  return <StageSection id="qr" n="04" k={c.k} h={c.h} h2={c.h2} note={c.note} stages={["stage-uretim", "how-uretim", "stage-uretim"]}
     rows={c.rows.map(([h, p, chip], x) => ({ h, p, chip, tag: roles[QR_ROLE[x]] }))}
     device={(i) => <Phone label={c.rows[i][0]}><Shot name={`${QR_SHOT[i]}-${lang}`} eager /></Phone>} />;
 }
@@ -131,32 +131,8 @@ export function LangV2() {
   const { lang } = useLocale(); const c = LANG[lang];
   const rows: Row[] = LANG_ROWS.map((r, x) => ({ h: r.name, p: `“${r.line}”`, chip: x === 0 ? r.name : `${c.auto} · ${r.name}`, tag: r.code.toUpperCase(),
     mark: <img src={`/flags/${r.flag}.svg`} alt="" width={24} height={24} className="h-full w-full object-cover" /> }));
-  return <StageSection id="languages" n="05" k={c.k} h={c.h} h2={c.h2} note={c.note} stages={["how-otel", "stage-otel", "how-otel"]} rows={rows}
+  return <StageSection id="languages" n="06" k={c.k} h={c.h} h2={c.h2} note={c.note} stages={["how-otel", "stage-otel", "how-otel"]} rows={rows}
     device={(i) => <Phone label={LANG_ROWS[i].name}><Shot name={`lang-${LANG_ROWS[i].code}`} eager /></Phone>} />;
-}
-
-/* ---------- Every screen: one training on the phone, the tablet, the label and the computer ----------
- * Status is honest: the phone and iPad apps and QR labels are live; the web workspace is on test (coming soon). */
-const EVERY = {
-  en: { k: "Every screen", h: "One training.", h2: "Every screen.", live: "Available", soon: "Coming soon",
-    rows: [["Phone", "iPhone and Android. The app your team carries, with every training they are given.", "In their pocket"],
-      ["Tablet", "Full screen on iPad, for a station or a device the shift shares.", "At the station"],
-      ["QR on the job", "The printed label opens the right training at the machine, in a second.", "On the machine"],
-      ["Computer", "The full workspace in the browser: build the library, assign, see who is ready.", "At the desk"]] },
-  tr: { k: "Her ekranda", h: "Bir eğitim.", h2: "Her ekranda.", live: "Kullanımda", soon: "Yakında",
-    rows: [["Telefon", "iPhone ve Android. Ekibinizin cebindeki uygulama, kendisine verilen her eğitimle.", "Cebinde"],
-      ["Tablet", "iPad'de tam ekran, istasyon ya da vardiyanın ortak cihazı için.", "İstasyonda"],
-      ["İşin başında QR", "Basılı etiket, makinenin başında doğru eğitimi bir saniyede açar.", "Makinede"],
-      ["Bilgisayar", "Tarayıcıda tüm çalışma alanı: kütüphaneyi kurun, atayın, kimin hazır olduğunu görün.", "Masada"]] },
-};
-export function EverywhereV2() {
-  const { lang } = useLocale(); const c = EVERY[lang];
-  const rows: Row[] = c.rows.map(([h, p, chip], x) => ({ h, p, chip, tag: x === 3 ? c.soon : c.live }));
-  const device = (i: number) => i === 0 ? <Phone label={c.rows[0][0]}><Shot name={lang === "tr" ? "list-tr" : "home-en"} eager /></Phone>
-    : i === 1 ? <Slate src="/v2/tablet-en-820.webp" w={1640} h={2360} alt={c.rows[1][0]} />
-    : i === 2 ? <Phone label={c.rows[2][0]}><Shot name={`qr-${lang}`} eager /></Phone>
-    : <Slate src="/v2/desk-en-1440.webp" w={2880} h={1800} alt={c.rows[3][0]} wide />;
-  return <StageSection id="everywhere" n="04" k={c.k} h={c.h} h2={c.h2} stages={["how-firin", "how-restoran", "stage-uretim", "how-franchise"]} rows={rows} device={device} />;
 }
 
 /* ---------- Three steps: the logic at a glance (after Shift's "three screens, one line each") ----------
@@ -225,7 +201,7 @@ export function FieldV2() {
     <section id="field" aria-labelledby="field-h" className="section-y pt-0">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <div><Ch n="04">{c.k}</Ch><H2 id="field-h" a={c.h} b={c.h2} className="max-w-[22ch]" /></div>
+          <div><Ch n="05">{c.k}</Ch><H2 id="field-h" a={c.h} b={c.h2} className="max-w-[22ch]" /></div>
           <div className="hidden gap-2 md:flex">
             {([[-1, c.prev, "‹"], [1, c.next, "›"]] as const).map(([d, l, g]) => (
               <button key={l} type="button" onClick={() => go(d)} aria-label={l} className="grid h-11 w-11 place-items-center rounded-full bg-white/[.06] text-[22px] leading-none text-ink-muted ring-1 ring-white/[.08] transition-colors hover:text-ink">{g}</button>))}
@@ -303,7 +279,7 @@ export function ScenariosV2() {
   return (
     <section id="scenarios" aria-labelledby="scen-h" className="section-y pt-0">
       <div className="container-x">
-        <Ch n="02">{c.k}</Ch><H2 id="scen-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
+        <Ch n="03">{c.k}</Ch><H2 id="scen-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
         <div role="tablist" aria-label={c.k} className="mt-10 flex gap-7 overflow-x-auto border-b border-line no-sb">
           {c.list.map((x, i) => (
             <button key={x.tab} type="button" role="tab" aria-selected={k === i} onClick={() => setK(i)}
@@ -342,6 +318,65 @@ export function ScenariosV2() {
             </ol>
           </m.div>
         </AnimatePresence>
+      </div>
+    </section>);
+}
+
+/* ---------- From the desk to the floor: the platform, not only an app ----------
+ * The manager works in the browser (library, assignments, readiness); the team learns on phone, iPad and at the QR label.
+ * WEB_LIVE: the web workspace is on test (test-app.flexlore.com). Flip to true the day it opens to customers; until then
+ * the computer card says "coming soon". Screens: real captures with sample data (Kadıköy Şube). */
+export const WEB_LIVE = false;
+const PLAT = {
+  en: { k: "One platform", h: "Run it from the desk.", h2: "Learn it on the floor.", live: "Available", soon: "Coming soon",
+    note: "Real screens with sample content.",
+    cards: [["Computer", "Build the library, assign trainings, see who is ready. The whole workspace in the browser.", "At the desk"],
+      ["iPad", "Full screen at a station or on the device the shift shares.", "At the station"],
+      ["Phone", "iPhone and Android. Every training they are given, in their own language.", "In their pocket"],
+      ["QR label", "Stuck on the machine. One scan opens the right steps, right there.", "On the job"]] },
+  tr: { k: "Tek platform", h: "Masadan yönetin.", h2: "Sahada öğrensinler.", live: "Kullanımda", soon: "Yakında",
+    note: "Gerçek ekranlar, örnek içerikle.",
+    cards: [["Bilgisayar", "Kütüphaneyi kurun, eğitimleri atayın, kimin hazır olduğunu görün. Tüm çalışma alanı tarayıcıda.", "Masada"],
+      ["iPad", "İstasyonda ya da vardiyanın ortak cihazında tam ekran.", "İstasyonda"],
+      ["Telefon", "iPhone ve Android. Kendisine verilen her eğitim, kendi dilinde.", "Cebinde"],
+      ["QR etiket", "Makineye yapıştırılır. Tek okutma doğru adımları orada açar.", "İşin başında"]] },
+};
+const PLAT_ICON = [Monitor, DeviceTablet, DeviceMobile, QrCode];
+export function PlatformV2() {
+  const { lang } = useLocale(); const c = PLAT[lang]; const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null); const near = useInView(ref, { margin: "300px 0px", once: true });
+  const [i, setI] = useState(0);
+  const view = (x: number) => x === 0 ? (<>
+      <div className="absolute left-[5%] top-[9%] w-[80%] overflow-hidden rounded-[14px] bg-[#0b0b0b] p-[0.6%] shadow-[0_50px_80px_-30px_rgb(0_0_0/0.8),inset_0_0_0_1px_rgb(255_255_255/0.08)]" style={{ aspectRatio: "1440 / 900" }}>
+        <img src="/v2/desk-en-1440.webp" srcSet="/v2/desk-en-1440.webp 1440w, /v2/desk-en-2880.webp 2880w" sizes="(min-width:1024px) 900px, 90vw" alt={c.cards[0][0]} loading="lazy" decoding="async" className="h-full w-full rounded-[10px] object-cover object-left-top" /></div>
+      <div className="absolute bottom-[6%] right-[5%] h-[66%] rounded-[13%/6%] shadow-[0_40px_70px_-25px_rgb(0_0_0/0.85)]" style={{ aspectRatio: "440 / 956" }} dir="ltr">
+        <Device max label={c.cards[2][0]}><Shot name={`list-${lang}`} eager /></Device></div></>)
+    : x === 1 ? <Slate src="/v2/tablet-en-820.webp" w={1640} h={2360} alt={c.cards[1][0]} />
+    : x === 2 ? <Phone label={c.cards[2][0]}><Shot name={`learn-${lang}`} eager /></Phone>
+    : <Phone label={c.cards[3][0]}><Shot name={`qr-${lang}`} eager /></Phone>;
+  return (
+    <section id="platform" aria-labelledby="plat-h" className="section-y pt-0">
+      <div className="container-x" ref={ref}>
+        <Ch n="02">{c.k}</Ch><H2 id="plat-h" a={c.h} b={c.h2} className="max-w-[26ch]" />
+        <m.div {...rise(reduce)} className="dark card-pro relative mt-8 aspect-[4/3] overflow-hidden rounded-[28px] bg-[#171717] md:mt-12 lg:aspect-[16/9]">
+          {near && <div className={`absolute inset-0 ${reduce ? "" : "stage-zoom"}`}><StagePhoto n="how-franchise" /></div>}
+          <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_70%_75%_at_50%_55%,rgb(16_16_16/0.15)_0%,rgb(16_16_16/0.65)_100%)]" />
+          {near && <AnimatePresence initial={false}><m.div key={i} className="absolute inset-0" initial={{ opacity: 0, y: reduce ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.55, ease: EASE }}>{view(i)}</m.div></AnimatePresence>}
+          <div className={`${glass} absolute start-3 top-3 z-10 !rounded-full px-3.5 py-1.5 text-[13px] font-medium text-white md:start-5 md:top-5`}>{c.cards[i][2]}</div>
+        </m.div>
+        <div role="tablist" aria-label={c.k} className="mt-4 grid grid-cols-2 gap-2 md:mt-5 lg:grid-cols-4 lg:gap-3">
+          {c.cards.map(([h, p], x) => { const Icon = PLAT_ICON[x]; const act = i === x; const live = x !== 0 || WEB_LIVE; return (
+            <button key={h} type="button" role="tab" aria-selected={act} onClick={() => setI(x)}
+              className={`group relative flex flex-col justify-start rounded-[18px] p-4 text-start ring-1 transition-colors duration-300 md:p-5 ${act ? "bg-[var(--card)] ring-line-strong" : "ring-line hover:bg-white/[.03]"}`}>
+              <span className="flex items-center justify-between gap-2">
+                <Icon size={20} aria-hidden="true" className={act ? "text-ink" : "text-ink-faint"} />
+                <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium ${live ? "text-ink-faint" : "bg-white/[.08] text-ink-muted"}`}>{live ? c.live : c.soon}</span>
+              </span>
+              <span className={`mt-4 block text-[17px] font-medium tracking-[-0.02em] md:text-[18px] ${act ? "text-ink" : "text-ink-muted"}`}>{h}</span>
+              <span className="mt-1 hidden text-[14px] leading-[1.55] text-ink-muted sm:block">{p}</span>
+            </button>); })}
+        </div>
+        <p className="mt-5 text-[13px] text-ink-faint">{c.note}</p>
       </div>
     </section>);
 }
