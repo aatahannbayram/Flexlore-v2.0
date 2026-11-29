@@ -282,7 +282,7 @@ const DRUM_CHIPS: Record<string, [typeof Sparkle, string][]> = {
   pl: [[Sparkle, "AI przygotowuje kroki i quiz"], [Article, "Zacznij od gotowych szablonów"]],
   ar: [[Sparkle, "الذكاء الاصطناعي يعدّ الخطوات والاختبار"], [Article, "ابدأ من قوالب جاهزة"]],
 };
-export function WhyV3() {
+export function WhyV3({ n = "02" }: { n?: string } = {}) {
   /* Krea-style (2026-11-15): the statement, then the curved drum of real jobs (kitchen, production, site); the centre
      card compares the paper manual with the filmed job; the caption cycles the three reasons. */
   const { locale, d } = useLocale(); const c = HOME2[locale].why; const w = HOME4[locale].ws; const [prev, next] = ARROWS[locale] ?? ARROWS.en;
@@ -293,7 +293,7 @@ export function WhyV3() {
     <section aria-labelledby="why-h" className="section-y pt-0">
       <div className="container-x">
         <div className="mx-auto max-w-[52rem] pt-6 text-center md:pt-10">
-          <div className="flex justify-center"><Ch n="02">{c.k}</Ch></div>
+          <div className="flex justify-center"><Ch n={n}>{c.k}</Ch></div>
           <h2 id="why-h" className="rv v4-h2 mt-3"><Words text={c.h} /> <span className="text-ink-faint"><Words text={c.h2 ?? ""} from={c.h.split(" ").length} /></span></h2>
           <p className="rv intro mx-auto mt-4 max-w-[40rem]">{c.lead}</p>
         </div>
@@ -587,7 +587,7 @@ const Arrows = ({ i, n, go }: { i: number; n: number; go: (k: number) => void })
     <button type="button" onClick={() => go(i + 1)} disabled={i === n - 1} aria-label={next} className="grid h-11 w-11 place-items-center rounded-full bg-[var(--card)] transition-opacity hover:bg-[var(--card-2)] disabled:opacity-30"><Chev dir="end" className="h-2.5 w-3.5" /></button>
   </div>); };
 
-function CasesCarousel() {
+function CasesCarousel({ n = "06" }: { n?: string }) {
   const { locale } = useLocale(); const t = HOME4[locale].cases; const reduce = useReducedMotion();
   const list = CASES; const track = useRef<HTMLDivElement>(null); const pin = useRef<HTMLDivElement>(null); const [i, setI] = useState(0);
   const secs = [...new Set(list.map((c) => c.sec))];
@@ -619,7 +619,7 @@ function CasesCarousel() {
       <div ref={pin} style={pinned ? { height: `calc(100svh + ${(list.length - 1) * 60}svh)` } : undefined}>
       <div className={pinned ? "sticky top-[var(--header-h)] flex h-[calc(100svh-var(--header-h))] flex-col justify-center" : ""}>
       <div className="container-x">
-        <Ch n="06">{t.k}</Ch><H2 id="cases-h" a={t.h} b={t.h2} className="max-w-[32ch]" />
+        <Ch n={n}>{t.k}</Ch><H2 id="cases-h" a={t.h} b={t.h2} className="max-w-[32ch]" />
         <p className="intro mt-4">{t.soon}</p>
         <div className="mt-6 hidden items-center justify-between gap-4 border-b border-line md:flex">
           <CaseTabs t={t} secs={secs} cur={list[i]?.sec} go={go} list={list} />
@@ -638,8 +638,8 @@ function CasesCarousel() {
       </div></div>
     </section>);
 }
-export function CasesV3() {
-  return <CasesCarousel />;
+export function CasesV3({ n }: { n?: string } = {}) {
+  return <CasesCarousel n={n} />;
 }
 /* ---------- Closing call to action: the approved card with the phone and tablet on one stand ---------- */
 const CtaDuoInner = dynamic(() => import("../home/CtaDuo").then((x) => x.CtaDuo), { ssr: false, loading: () => <div className="aspect-[2752/1536] w-full" /> });
@@ -670,7 +670,7 @@ export function EndV3() {
 const IND: [string, string, typeof Factory, string][] = [["/industries/restaurants/", "sec-restoran", ForkKnife, "62% 40%"], ["/industries/manufacturing/", "sec-uretim", Factory, "55% 40%"],
   ["/industries/hotels/", "sec-otel", Bed, "82% 30%"], ["/industries/franchises/", "sec-franchise", Storefront, "30% 40%"]];
 const AREA_IC = [FirstAid, GraduationCap, ChalkboardTeacher, Barbell, FilmSlate, DotsThreeCircle];
-export function SectorsV3() {
+export function SectorsV3({ n = "05" }: { n?: string } = {}) {
   const { d, locale, setLocale } = useLocale(); const c = d.ind; const tabs = HOME2[locale].tabs; const reduce = useReducedMotion(); const row = useRef<HTMLUListElement>(null);
   const [act, setAct] = useState(0);
   const pic = (img: string, sizes: string, cls: string, pos: string) => (
@@ -680,7 +680,7 @@ export function SectorsV3() {
     <section id="industries" aria-labelledby="ind-h" className="section-y scroll-mt-[var(--header-h)] pt-0">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <div><Ch n="05">{c.k}</Ch><H2 id="ind-h" a={c.h} className="max-w-[26ch]" /></div>
+          <div><Ch n={n}>{c.k}</Ch><H2 id="ind-h" a={c.h} className="max-w-[26ch]" /></div>
           <Link href="/see-it/" className="hidden min-h-11 place-items-center md:inline-grid"><span className="btn btn-glass-2 btn-38">{c.more}<ArrowRight size={13} aria-hidden="true" className="rtl:-scale-x-100" /></span></Link>
         </div>
         {/* Large screens: four panels in a row; the one under the pointer (or keyboard focus) opens wide and tells its story,

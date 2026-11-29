@@ -5,7 +5,7 @@ import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { TrustStrip } from "./home/TrustStrip";
 import { HeroV3 } from "./v3/Top";
-import { SectorsV3, CasesV3, EndV3 } from "./v3/Home";
+import { WhyV3, SectorsV3, CasesV3, EndV3 } from "./v3/Home";
 import { ThreeStepsV2, PlatformV2, ScenariosV2, QrV2, FieldV2, LangV2 } from "./v2/HomeV2";
 import { useLocale } from "./i18n/LocaleProvider";
 import { VideoPause } from "./ui/SmartVideo";
@@ -27,8 +27,8 @@ export default function SiteV2() {
       <VideoPause.Provider value={paused}>
         <main id="main" lang={locale} className="home-v3">
           <HeroV3><TrustStrip as="div" lang={locale} label={d.trust.programs} /></HeroV3>
-          <ThreeStepsV2 /><PlatformV2 /><ScenariosV2 /><QrV2 /><FieldV2 /><LangV2 />
-          <SectorsV3 /><CasesV3 /><EndV3 />
+          <WhyV3 n="01" /><ThreeStepsV2 /><PlatformV2 /><ScenariosV2 /><QrV2 /><FieldV2 /><LangV2 />
+          <SectorsV3 n="08" /><CasesV3 n="09" /><EndV3 />
         </main>
       </VideoPause.Provider>
       <Footer />

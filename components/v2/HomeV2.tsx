@@ -99,11 +99,11 @@ function StageSection({ id, n, k, h, h2, rows, stages, device, note }: { id: str
  * printed as a PDF label that keeps working when the steps change); scanning opens the steps in the person's language;
  * checkpoints are picked by the manager per step (no AI suggestion exists). AI writes the steps behind the code. */
 const QR = {
-  en: { k: "QR labels", h: "Stick it on the machine.", h2: "Scan to learn.", note: "AI writes the steps behind the code. You decide where the checkpoints go.",
+  en: { k: "QR labels", h: "Stick it on the machine.", h2: "Scan to learn.", note: "Flexlore prepares the steps behind the code. You decide where the checkpoints go.",
     rows: [["The code is ready", "Every training has its own QR code. Print the label and stick it where the job is done. It keeps working when you change the steps.", "Print the label"],
       ["Scan, watch, do", "Anyone on the team scans it at the machine and the steps open in their own language. No searching, no asking around.", "Scanned at the machine"],
       ["Checkpoints you choose", "Pick the steps that must be done on site, like the top of a ladder. The next step opens only after that code is scanned there.", "Done on site"]] },
-  tr: { k: "QR etiketleri", h: "Makineye yapıştırın.", h2: "Okutan öğrensin.", note: "Kodun arkasındaki adımları yapay zekâ yazar. Kontrol noktalarının yerine siz karar verirsiniz.",
+  tr: { k: "QR etiketleri", h: "Makineye yapıştırın.", h2: "Okutan öğrensin.", note: "Kodun arkasındaki adımları Flexlore hazırlar. Kontrol noktalarının yerine siz karar verirsiniz.",
     rows: [["Kod hazır", "Her eğitimin kendi QR kodu vardır. Etiketi yazdırın, işin yapıldığı yere yapıştırın. Adımları değiştirseniz de çalışmaya devam eder.", "Etiketi yazdırın"],
       ["Okut, izle, yap", "Ekipten biri kodu makinenin başında okutur, adımlar kendi dilinde açılır. Aramak da sormak da gerekmez.", "Makinede okutuldu"],
       ["Kontrol noktalarını siz seçersiniz", "Yerinde yapılması gereken adımları seçin, örneğin merdivenin tepesi. Sonraki adım ancak o kod orada okutulunca açılır.", "Yerinde yapıldı"]] },
@@ -111,7 +111,7 @@ const QR = {
 const QR_SHOT = ["qr", "ppe", "qr"] as const; const QR_ROLE = [0, 1, 0] as const;
 export function QrV2() {
   const { lang, locale } = useLocale(); const c = QR[lang]; const roles = HOME2[locale].roles;
-  return <StageSection id="qr" n="04" k={c.k} h={c.h} h2={c.h2} note={c.note} stages={["stage-uretim", "how-uretim", "stage-uretim"]}
+  return <StageSection id="qr" n="05" k={c.k} h={c.h} h2={c.h2} note={c.note} stages={["stage-uretim", "how-uretim", "stage-uretim"]}
     rows={c.rows.map(([h, p, chip], x) => ({ h, p, chip, tag: roles[QR_ROLE[x]] }))}
     device={(i) => <Phone label={c.rows[i][0]}><Shot name={`${QR_SHOT[i]}-${lang}`} eager /></Phone>} />;
 }
@@ -119,8 +119,8 @@ export function QrV2() {
 /* ---------- Every language: the same housekeeping step, captioned in three languages ----------
  * The screens are the same step of "Make the bed" with the app's auto-translated captions (store set, real UI). */
 const LANG = {
-  en: { k: "Every language", h: "One standard.", h2: "Every language.", note: "Captions, step names and words follow each person's app language. Translated by AI.", auto: "Auto-translated from English" },
-  tr: { k: "Her dil", h: "Tek standart.", h2: "Her dilde.", note: "Altyazılar, adım adları ve açıklamalar herkesin uygulama dilinde gelir. Çeviriyi yapay zekâ yapar.", auto: "İngilizceden otomatik çevrildi" },
+  en: { k: "Every language", h: "One standard.", h2: "Every language.", note: "Captions, step names and words follow each person's app language. Translation is automatic.", auto: "Auto-translated from English" },
+  tr: { k: "Her dil", h: "Tek standart.", h2: "Her dilde.", note: "Altyazılar, adım adları ve açıklamalar herkesin uygulama dilinde gelir. Çeviri otomatik yapılır.", auto: "İngilizceden otomatik çevrildi" },
 };
 const LANG_ROWS: { code: "en" | "es" | "tr"; flag: string; name: string; line: string }[] = [
   { code: "en", flag: "us", name: "English", line: "Fold the duvet corner and tuck it in." },
@@ -131,7 +131,7 @@ export function LangV2() {
   const { lang } = useLocale(); const c = LANG[lang];
   const rows: Row[] = LANG_ROWS.map((r, x) => ({ h: r.name, p: `“${r.line}”`, chip: x === 0 ? r.name : `${c.auto} · ${r.name}`, tag: r.code.toUpperCase(),
     mark: <img src={`/flags/${r.flag}.svg`} alt="" width={24} height={24} className="h-full w-full object-cover" /> }));
-  return <StageSection id="languages" n="06" k={c.k} h={c.h} h2={c.h2} note={c.note} stages={["how-otel", "stage-otel", "how-otel"]} rows={rows}
+  return <StageSection id="languages" n="07" k={c.k} h={c.h} h2={c.h2} note={c.note} stages={["how-otel", "stage-otel", "how-otel"]} rows={rows}
     device={(i) => <Phone label={LANG_ROWS[i].name}><Shot name={`lang-${LANG_ROWS[i].code}`} eager /></Phone>} />;
 }
 
@@ -141,11 +141,11 @@ export function LangV2() {
 const THREE = {
   en: { k: "How it works", h: "Three steps", h2: "to a ready team.", note: "Real app screens with sample content.",
     cards: [["film", "Film it", "Your best person does the job; you film it on a phone, right where it happens."],
-      ["steps", "AI splits it into steps", "The video is cut into steps. Names, words and a quiz are drafted for you to approve."],
+      ["steps", "It becomes a training", "The video is cut into steps. Step names, short notes and a quiz come back as a draft for you to approve."],
       ["learn", "Your team learns", "Everyone watches on their own phone, in their own language, and takes the quiz. You see who is ready."]] },
   tr: { k: "Nasıl çalışır", h: "Üç adımda", h2: "hazır bir ekip.", note: "Uygulamanın kendi ekranları, örnek içerikle.",
     cards: [["film", "Çekin", "İşi en iyi yapan kişi yapar, siz işin başında telefonla çekersiniz."],
-      ["steps", "Yapay zekâ adımlara böler", "Video adımlara ayrılır. Adlar, açıklamalar ve quiz siz onaylayın diye taslak olarak hazırlanır."],
+      ["steps", "Eğitime dönüşür", "Video adımlara ayrılır. Adım adları, kısa notlar ve quiz onayınıza taslak olarak gelir."],
       ["learn", "Ekip öğrenir", "Herkes kendi telefonunda, kendi dilinde izler ve quizi çözer. Kimin hazır olduğunu siz görürsünüz."]] },
 };
 export function ThreeStepsV2() {
@@ -153,7 +153,7 @@ export function ThreeStepsV2() {
   return (
     <section id="how" aria-labelledby="three-h" className="section-y scroll-mt-[var(--header-h)]">
       <div className="container-x">
-        <Ch n="01">{c.k}</Ch><H2 id="three-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
+        <Ch n="02">{c.k}</Ch><H2 id="three-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
         <ol className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-6 lg:mt-16 lg:gap-10">
           {c.cards.map(([shot, h, p], i) => (
             <m.li key={shot} {...rise(reduce, i)} className="min-w-0">
@@ -201,7 +201,7 @@ export function FieldV2() {
     <section id="field" aria-labelledby="field-h" className="section-y pt-0">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <div><Ch n="05">{c.k}</Ch><H2 id="field-h" a={c.h} b={c.h2} className="max-w-[22ch]" /></div>
+          <div><Ch n="06">{c.k}</Ch><H2 id="field-h" a={c.h} b={c.h2} className="max-w-[22ch]" /></div>
           <div className="hidden gap-2 md:flex">
             {([[-1, c.prev, "‹"], [1, c.next, "›"]] as const).map(([d, l, g]) => (
               <button key={l} type="button" onClick={() => go(d)} aria-label={l} className="grid h-11 w-11 place-items-center rounded-full bg-white/[.06] text-[22px] leading-none text-ink-muted ring-1 ring-white/[.08] transition-colors hover:text-ink">{g}</button>))}
@@ -238,7 +238,7 @@ const SCEN: Record<Lang, { k: string; h: string; h2: string; tag: string; list: 
   en: { k: "In your business", h: "In your business,", h2: "it works like this.", tag: "Example scenario", list: [
     { tab: "Restaurant", photo: "sec-restoran", h: "New menu on Monday, in every branch.", p: "The chef shows the new dish once. Every branch plates it the same way.", beats: [
       { t: "Friday, 3 pm", h: "The chef films it", p: "Plates the new dish during prep with a phone. No studio, no script.", img: "plate" },
-      { t: "Friday, 3:20 pm", h: "AI splits it into steps", p: "Chop, cook, plate: each step named and a short quiz drafted. The chef approves and assigns it to the branches.", shot: "steps" },
+      { t: "Friday, 3:20 pm", h: "Steps and a quiz, ready to approve", p: "Chop, cook, plate: each step named and a short quiz drafted. The chef approves and assigns it to the branches.", shot: "steps" },
       { t: "Monday, 7:30 am", h: "Who is ready, branch by branch", p: "Before opening you see who watched and who passed. Remind the rest with one tap.", shot: "ready" }] },
     { tab: "Hotel", photo: "sec-otel", h: "The season opens. The new team is ready on day one.", p: "The head housekeeper shows the room once. Everyone learns it in their own language.", beats: [
       { t: "A week before", h: "The head housekeeper films it", p: "Bed, bathroom, final check, step by step in a sample room.", img: "bed" },
@@ -256,7 +256,7 @@ const SCEN: Record<Lang, { k: string; h: string; h2: string; tag: string; list: 
   tr: { k: "Kendi işinizde", h: "Kendi işinizde", h2: "böyle çalışır.", tag: "Örnek senaryo", list: [
     { tab: "Restoran", photo: "sec-restoran", h: "Yeni menü pazartesi, bütün şubelerde.", p: "Şef yeni tabağı bir kez gösterir. Her şubede aynı tabak çıkar.", beats: [
       { t: "Cuma 15:00", h: "Şef çeker", p: "Yeni tabağı hazırlık sırasında telefonla çeker. Stüdyo da senaryo da yok.", img: "plate" },
-      { t: "Cuma 15:20", h: "Yapay zekâ adımlara böler", p: "Doğrama, pişirme, tabaklama: her adımın adı ve kısa bir quiz hazır. Şef onaylar, şubelere atar.", shot: "steps" },
+      { t: "Cuma 15:20", h: "Adımlar ve quiz onaya hazır", p: "Doğrama, pişirme, tabaklama: her adımın adı ve kısa bir quiz hazır. Şef onaylar, şubelere atar.", shot: "steps" },
       { t: "Pazartesi 07:30", h: "Kim hazır, şube şube", p: "Açılıştan önce kim izledi, kim geçti görürsünüz. Kalanlara tek dokunuşla hatırlatırsınız.", shot: "ready" }] },
     { tab: "Otel", photo: "sec-otel", h: "Sezon açılıyor. Yeni ekip ilk gün hazır.", p: "Kat şefi odayı bir kez gösterir. Herkes kendi dilinde öğrenir.", beats: [
       { t: "Bir hafta önce", h: "Kat şefi çeker", p: "Örnek odada yatak, banyo, son kontrol; adım adım.", img: "bed" },
@@ -279,7 +279,7 @@ export function ScenariosV2() {
   return (
     <section id="scenarios" aria-labelledby="scen-h" className="section-y pt-0">
       <div className="container-x">
-        <Ch n="03">{c.k}</Ch><H2 id="scen-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
+        <Ch n="04">{c.k}</Ch><H2 id="scen-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
         <div role="tablist" aria-label={c.k} className="mt-10 flex gap-7 overflow-x-auto border-b border-line no-sb">
           {c.list.map((x, i) => (
             <button key={x.tab} type="button" role="tab" aria-selected={k === i} onClick={() => setK(i)}
@@ -328,14 +328,12 @@ export function ScenariosV2() {
  * the computer card says "coming soon". Screens: real captures with sample data (Kadıköy Şube). */
 export const WEB_LIVE = false;
 const PLAT = {
-  en: { k: "One platform", h: "Run it from the desk.", h2: "Learn it on the floor.", live: "Available", soon: "Coming soon",
-    note: "Real screens with sample content.",
+  en: { k: "One platform", h: "Run it from the desk.", h2: "Learn it on the floor.", soon: "Coming soon",
     cards: [["Computer", "Build the library, assign trainings, see who is ready. The whole workspace in the browser.", "At the desk"],
       ["iPad", "Full screen at a station or on the device the shift shares.", "At the station"],
       ["Phone", "iPhone and Android. Every training they are given, in their own language.", "In their pocket"],
       ["QR label", "Stuck on the machine. One scan opens the right steps, right there.", "On the job"]] },
-  tr: { k: "Tek platform", h: "Masadan yönetin.", h2: "Sahada öğrensinler.", live: "Kullanımda", soon: "Yakında",
-    note: "Gerçek ekranlar, örnek içerikle.",
+  tr: { k: "Tek platform", h: "Masadan yönetin.", h2: "Sahada öğrensinler.", soon: "Yakında",
     cards: [["Bilgisayar", "Kütüphaneyi kurun, eğitimleri atayın, kimin hazır olduğunu görün. Tüm çalışma alanı tarayıcıda.", "Masada"],
       ["iPad", "İstasyonda ya da vardiyanın ortak cihazında tam ekran.", "İstasyonda"],
       ["Telefon", "iPhone ve Android. Kendisine verilen her eğitim, kendi dilinde.", "Cebinde"],
@@ -357,7 +355,7 @@ export function PlatformV2() {
   return (
     <section id="platform" aria-labelledby="plat-h" className="section-y pt-0">
       <div className="container-x" ref={ref}>
-        <Ch n="02">{c.k}</Ch><H2 id="plat-h" a={c.h} b={c.h2} className="max-w-[26ch]" />
+        <Ch n="03">{c.k}</Ch><H2 id="plat-h" a={c.h} b={c.h2} className="max-w-[26ch]" />
         <m.div {...rise(reduce)} className="dark card-pro relative mt-8 aspect-[4/3] overflow-hidden rounded-[28px] bg-[#171717] md:mt-12 lg:aspect-[16/9]">
           {near && <div className={`absolute inset-0 ${reduce ? "" : "stage-zoom"}`}><StagePhoto n="how-franchise" /></div>}
           <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_70%_75%_at_50%_55%,rgb(16_16_16/0.15)_0%,rgb(16_16_16/0.65)_100%)]" />
@@ -370,13 +368,12 @@ export function PlatformV2() {
               className={`group relative flex flex-col justify-start rounded-[18px] p-4 text-start ring-1 transition-colors duration-300 md:p-5 ${act ? "bg-[var(--card)] ring-line-strong" : "ring-line hover:bg-white/[.03]"}`}>
               <span className="flex items-center justify-between gap-2">
                 <Icon size={20} aria-hidden="true" className={act ? "text-ink" : "text-ink-faint"} />
-                <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium ${live ? "text-ink-faint" : "bg-white/[.08] text-ink-muted"}`}>{live ? c.live : c.soon}</span>
+                {!live && <span className="rounded-full bg-white/[.08] px-2.5 py-0.5 text-[12px] font-medium text-ink-muted">{c.soon}</span>}
               </span>
               <span className={`mt-4 block text-[17px] font-medium tracking-[-0.02em] md:text-[18px] ${act ? "text-ink" : "text-ink-muted"}`}>{h}</span>
               <span className="mt-1 hidden text-[14px] leading-[1.55] text-ink-muted sm:block">{p}</span>
             </button>); })}
         </div>
-        <p className="mt-5 text-[13px] text-ink-faint">{c.note}</p>
       </div>
     </section>);
 }
