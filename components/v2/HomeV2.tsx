@@ -338,6 +338,44 @@ export function UseV2() {
     </section>);
 }
 
+/* Alternative banner (?banner=saha, Ata 2026-11-30): "sent from the office, opened on the floor". Two real-looking scenes
+ * side by side: the manager assigning "Alerjen yönetimi" on a laptop, a cook watching its first step on a phone. The
+ * notification travels from the office to the floor. Photos: generated over-the-shoulder shots with blank screens, the
+ * real captures set into the screens (scratchpad mock/place.py). */
+const BRIDGE = {
+  en: { office: ["At the office", "Assigned in a minute."], floor: ["On the floor", "Opens on their phone."], note: ["New training: Allergen handling", "Assigned to you."] },
+  tr: { office: ["Ofiste", "Bir dakikada atanır."], floor: ["Sahada", "Telefonunda açılır."], note: ["Yeni eğitim: Alerjen yönetimi", "Size atandı."] },
+};
+function Bridge({ lang, reduce, seen }: { lang: Lang; reduce: boolean | null; seen: boolean }) {
+  const c = BRIDGE[lang]; const [run, setRun] = useState(0);
+  useEffect(() => { if (reduce || !seen) return; const id = window.setInterval(() => setRun((x) => x + 1), 4200); return () => window.clearInterval(id); }, [reduce, seen]);
+  const toast = (
+    <div className="flex items-start gap-3 rounded-[16px] bg-[rgb(36_34_32/0.92)] px-3.5 py-3 shadow-[0_24px_50px_-18px_rgb(0_0_0/0.9)] ring-1 ring-white/[.14] backdrop-blur-md">
+      <img src="/icon.svg" alt="" className="mt-0.5 h-7 w-7 shrink-0 rounded-[8px]" />
+      <span className="min-w-0 flex-1"><span className="block truncate text-[13.5px] font-semibold text-white">{c.note[0]}</span><span className="mt-0.5 block truncate text-[13px] text-white/70">{c.note[1]}</span></span>
+    </div>);
+  const pic = (n: "office" | "floor", alt: string) => { const f = n === "office" ? `office-${lang}` : "field-tr"; return (
+    <div className="dark relative aspect-[4/3] overflow-hidden rounded-[24px] bg-[#171717]">
+      <img src={`/v2/all/${f}-1000.webp`} srcSet={`/v2/all/${f}-1000.webp 1000w, /v2/all/${f}-1536.webp 1536w`} sizes="(min-width:768px) 50vw, 100vw" alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+    </div>); };
+  return (
+    <div className="relative mt-8 md:mt-12">
+      <ul className="grid gap-x-6 gap-y-8 md:grid-cols-2">
+        {([["office", c.office], ["floor", c.floor]] as const).map(([n, [h, p]]) => (
+          <li key={n} className="min-w-0">{pic(n, h)}
+            <p className="mt-5 text-[20px] font-medium leading-snug tracking-[-0.02em] text-ink">{h}</p>
+            <p className="mt-1 text-[16px] text-ink-muted">{p}</p></li>))}
+      </ul>
+      {/* The notification leaves the office and lands on the floor (larger screens: left to right; phones: top to bottom). */}
+      {!reduce && <>
+        <m.div key={`d${run}`} aria-hidden="true" className="pointer-events-none absolute top-[26%] z-10 hidden w-[300px] -translate-x-1/2 md:block"
+          initial={{ opacity: 0, left: "30%" }} animate={{ opacity: [0, 1, 1, 0], left: ["30%", "30%", "76%", "76%"] }} transition={{ duration: 3.6, times: [0, 0.18, 0.7, 1], ease: EASE }}>{toast}</m.div>
+        <m.div key={`m${run}`} aria-hidden="true" className="pointer-events-none absolute left-1/2 z-10 w-[86%] -translate-x-1/2 md:hidden"
+          initial={{ opacity: 0, top: "18%" }} animate={{ opacity: [0, 1, 1, 0], top: ["18%", "18%", "64%", "64%"] }} transition={{ duration: 3.6, times: [0, 0.18, 0.7, 1], ease: EASE }}>{toast}</m.div>
+      </>}
+    </div>);
+}
+
 /* ---------- Every screen, one banner (Ata 2026-11-30: "her yerde bildirim, her yerden ulaşım", like the device-duo photo) ----------
  * One product photograph: computer, tablet and phone on one desk, all on the same training (Alerjen yönetimi): the manager's
  * readiness on the computer, the player on the tablet, the quiz on the phone. The photo is a generated studio shot with
@@ -360,6 +398,8 @@ export function PlatformV2() {
   const ref = useRef<HTMLDivElement>(null); const near = useInView(ref, { margin: "300px 0px", once: true }); const seen = useInView(ref, { amount: 0.35 });
   // Notifications arrive one by one (newest on top), then the stack clears and starts again.
   const [n, setN] = useState(0);
+  const [saha, setSaha] = useState(false); // ?banner=saha shows the office/floor alternative for comparison
+  useEffect(() => { setSaha(new URLSearchParams(window.location.search).get("banner") === "saha"); }, []);
   useEffect(() => { if (reduce || !seen) return; const id = window.setInterval(() => setN((x) => (x + 1) % 5), NOTE_MS); return () => window.clearInterval(id); }, [reduce, seen]);
   const shown = reduce ? 3 : Math.min(n, 3);
   const toasts = (one: boolean) => c.notes.slice(0, shown).map(([t, b], i) => ({ t, b, i })).reverse().filter(({ i }) => (one ? i === shown - 1 : i >= shown - 2)).map(({ t, b, i }) => (
@@ -374,7 +414,7 @@ export function PlatformV2() {
     <section id="platform" aria-labelledby="plat-h" className="section-y pt-0">
       <div className="container-x" ref={ref}>
         <Ch n="05">{c.k}</Ch><H2 id="plat-h" a={c.h} b={c.h2} className="max-w-[26ch]" />
-        <div className="dark mt-8 overflow-hidden rounded-[28px] bg-[#0f0d0b] ring-1 ring-white/[.06] md:mt-12">
+        {saha ? <Bridge lang={lang} reduce={reduce} seen={seen} /> : <div className="dark mt-8 overflow-hidden rounded-[28px] bg-[#0f0d0b] ring-1 ring-white/[.06] md:mt-12">
           <div className="relative aspect-[16/10] overflow-hidden lg:aspect-[16/9]" dir="ltr">
             {/* Zoomed onto the desk so the screens read; the photo is wider than the devices. */}
             {near && <m.img {...(reduce ? {} : { initial: { opacity: 0 }, whileInView: { opacity: 1 }, viewport: { once: true, amount: 0.3 }, transition: { duration: 1.2, ease: EASE } })}
@@ -387,7 +427,7 @@ export function PlatformV2() {
           </div>
           {/* Phones: the latest notification under the photo. */}
           <div aria-hidden="true" className="relative h-[86px] px-3 pb-3 sm:hidden"><AnimatePresence initial={false}>{toasts(true)}</AnimatePresence></div>
-        </div>
+        </div>}
         <ul className="mt-4 grid grid-cols-2 gap-2 md:mt-5 lg:grid-cols-4 lg:gap-3">
           {c.cards.map(([h, p], x) => { const Icon = PLAT_ICON[x]; const live = x !== 0 || WEB_LIVE; return (
             <li key={h} className="rounded-[18px] p-4 ring-1 ring-line md:p-5">
