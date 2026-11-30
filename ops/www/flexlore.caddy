@@ -17,5 +17,13 @@ www.flexlore.com {
 }
 
 flexlore.com {
-	redir https://www.flexlore.com{uri} permanent
+	# App link files must answer on the bare domain too, without a redirect (Android and Apple do not follow it).
+	@applinks path /.well-known/assetlinks.json /.well-known/apple-app-site-association
+	handle @applinks {
+		header X-Content-Type-Options "nosniff"
+		reverse_proxy flexlore-web:80
+	}
+	handle {
+		redir https://www.flexlore.com{uri} permanent
+	}
 }
