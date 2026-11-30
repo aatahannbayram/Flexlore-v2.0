@@ -13,6 +13,11 @@ const HERO: Record<string, HeroCopy> = {
   tr: { h1a: "İşin doğru yapılışı,", h1b: "her vardiyada aynı.", hl: "doğru",
     sub: "İşi en iyi yapan kişinin yöntemini bir kez kaydedin. Flexlore onu adım adım video eğitime dönüştürür, her şubede kimin hazır olduğunu gösterir." },
 };
+/** Sectors on v2: one short line per industry (Ata 2026-11-30: fewer words, more meaning). Order as in SectorsV3. */
+const SECTOR_LINES: Record<string, readonly string[]> = {
+  en: ["The same dish in every branch.", "Your best operator's method, every shift.", "Every room to the same standard.", "Every store, the same experience."],
+  tr: ["Her şubede aynı tabak.", "Ustanın yöntemi, her vardiyada.", "Her oda aynı standartta.", "Her mağazada aynı deneyim."],
+};
 import { WhyV3, SectorsV3, CasesV3, EndV3 } from "./v3/Home";
 import { ThreeStepsV2, CreateV2, PlatformV2, UseV2, QrV2, LangV2 } from "./v2/HomeV2";
 import { useLocale } from "./i18n/LocaleProvider";
@@ -36,7 +41,7 @@ export default function SiteV2() {
         <main id="main" lang={locale} className="home-v3">
           <HeroV3 copy={HERO[locale]} calm><TrustStrip as="div" lang={locale} label={d.trust.programs} /></HeroV3>
           <WhyV3 n="01" /><ThreeStepsV2 /><CreateV2 /><PlatformV2 /><UseV2 /><QrV2 /><LangV2 />
-          <SectorsV3 n="08" /><CasesV3 n="09" soon={false} /><EndV3 />
+          <SectorsV3 n="08" lines={SECTOR_LINES[locale]} /><CasesV3 n="09" soon={false} /><EndV3 />
         </main>
       </VideoPause.Provider>
       <Footer />

@@ -670,7 +670,8 @@ export function EndV3() {
 const IND: [string, string, typeof Factory, string][] = [["/industries/restaurants/", "sec-restoran", ForkKnife, "62% 40%"], ["/industries/manufacturing/", "sec-uretim", Factory, "55% 40%"],
   ["/industries/hotels/", "sec-otel", Bed, "82% 30%"], ["/industries/franchises/", "sec-franchise", Storefront, "30% 40%"]];
 const AREA_IC = [FirstAid, GraduationCap, ChalkboardTeacher, Barbell, FilmSlate, DotsThreeCircle];
-export function SectorsV3({ n = "05" }: { n?: string } = {}) {
+/** `lines`: one short line per industry in place of the sentence and its use chips (the v2 page). */
+export function SectorsV3({ n = "05", lines }: { n?: string; lines?: readonly string[] } = {}) {
   const { d, locale, setLocale } = useLocale(); const c = d.ind; const tabs = HOME2[locale].tabs; const reduce = useReducedMotion(); const row = useRef<HTMLUListElement>(null);
   const [act, setAct] = useState(0);
   const pic = (img: string, sizes: string, cls: string, pos: string) => (
@@ -700,10 +701,10 @@ export function SectorsV3({ n = "05" }: { n?: string } = {}) {
                   <span className={`block font-semibold leading-tight tracking-[-0.03em] transition-[font-size] duration-500 ${on ? "text-[30px]" : "text-[19px] [overflow-wrap:anywhere]"}`}>{c.cards[k]}</span>
                   <span className={`grid transition-[grid-template-rows,opacity] duration-700 ease-[var(--ease-out-expo)] ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                     <span className="overflow-hidden">
-                      <span className="block max-w-[34rem] pt-2.5 text-[15px] leading-[1.5] text-white/80">{tabs[k][0]}</span>
-                      <span className="mt-4 flex flex-wrap gap-2">
+                      <span className={`block max-w-[34rem] pt-2.5 leading-[1.5] text-white/80 ${lines ? "text-[17px]" : "text-[15px]"}`}>{lines?.[k] ?? tabs[k][0]}</span>
+                      {!lines && <span className="mt-4 flex flex-wrap gap-2">
                         {tabs[k][1].map((u) => <span key={u} className="inline-flex items-center gap-1.5 rounded-full bg-[rgb(17_17_17/0.62)] px-3 py-1.5 text-[13px] text-white/90"><Check size={13} aria-hidden="true" className="tick" />{u}</span>)}
-                      </span>
+                      </span>}
                     </span>
                   </span>
                 </span>
@@ -720,7 +721,7 @@ export function SectorsV3({ n = "05" }: { n?: string } = {}) {
                 <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(16_16_16/0.5)_0%,rgb(16_16_16/0)_26%,rgb(16_16_16/0)_42%,rgb(16_16_16/0.94)_100%)]" />
                 <span className="relative mb-auto"><GlyphIcon Icon={Ic} tone={k} size={36} flat /></span>
                 <span className="relative block"><span className="block text-[16px] font-semibold leading-tight tracking-[-0.02em] md:text-[20px]">{c.cards[k]}</span>
-                  <span className="mt-1.5 line-clamp-3 hidden text-[15px] md:block leading-[22px] text-white/70">{tabs[k][0]}</span></span>
+                  <span className="mt-1.5 line-clamp-3 hidden text-[15px] md:block leading-[22px] text-white/70">{lines?.[k] ?? tabs[k][0]}</span></span>
               </Link>
             </m.li>))}
         </ul>
