@@ -221,8 +221,8 @@ function StepsStory({ c, lang, reduce }: { c: (typeof THREE)["en"]; lang: Lang; 
   return (
     <div className="relative hidden lg:mt-4 lg:block">
       {/* The picture layer: sticky, gliding between the two halves with a slight turn. */}
-      <div className="pointer-events-none sticky top-[calc(var(--header-h)+5vh)] z-0 h-[76vh] [perspective:1600px]">
-        <m.div className="absolute inset-y-0 w-[56%]" initial={false}
+      <div className="pointer-events-none sticky top-[var(--header-h)] z-0 flex h-[calc(100svh-var(--header-h))] items-center [perspective:1600px]">
+        <m.div className="absolute h-[min(66svh,600px)] w-[56%]" initial={false}
           animate={reduce ? { left: right ? "44%" : "0%" } : { left: right ? "44%" : "0%", rotateY: [0, right ? -9 : 9, 0] }}
           transition={{ duration: reduce ? 0 : 1, ease: EASE }}>
           <AnimatePresence initial={false}>
@@ -235,7 +235,7 @@ function StepsStory({ c, lang, reduce }: { c: (typeof THREE)["en"]; lang: Lang; 
         </m.div>
       </div>
       {/* The steps scroll over it, each on the side the picture leaves free. */}
-      <ol className="relative z-10 -mt-[76vh]">
+      <ol className="relative z-10 -mt-[calc(100svh-var(--header-h))]">
         {c.cards.map(([shot, h, p], i) => <StoryStep key={shot} i={i} n={n} h={h} p={p} on={i === at} reduce={reduce} side={i === 1 ? "start" : "end"} onSeen={() => setAt(i)} />)}
         <li className="pb-[14vh] ps-[62%] text-[13px] text-ink-faint">{c.note}</li>
       </ol>
@@ -245,13 +245,13 @@ function StoryStep({ i, n, h, p, on, reduce, side, onSeen }: { i: number; n: num
   const ref = useRef<HTMLLIElement>(null); const seen = useInView(ref, { margin: "-45% 0px -45% 0px" });
   useEffect(() => { if (seen) onSeen(); }, [seen, onSeen]);
   return (
-    <li ref={ref} className={`flex min-h-[76vh] flex-col justify-center ${side === "end" ? "ps-[62%]" : "pe-[62%]"}`}>
+    <li ref={ref} className={`flex min-h-[calc(100svh-var(--header-h))] flex-col justify-center ${side === "end" ? "ps-[62%]" : "pe-[62%]"}`}>
       <m.div initial={false} animate={{ opacity: on || reduce ? 1 : 0.22, y: on || reduce ? 0 : 14 }} transition={{ duration: 0.6, ease: EASE }}>
         <p className="flex items-center gap-3 text-[14px] tabular-nums text-ink-faint">
           <span>{String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</span>
           <span aria-hidden="true" className="relative h-[2px] w-20 overflow-hidden rounded-full bg-white/10">
             <span className="absolute inset-y-0 left-0 rounded-full bg-white/80 transition-[width] duration-700 ease-[var(--ease-out-expo)]" style={{ width: on ? `${((i + 1) / n) * 100}%` : "0%" }} /></span></p>
-        <h3 className="mt-4 text-[clamp(34px,3.6vw,52px)] font-medium leading-[1.04] tracking-[-0.035em] text-ink">{h}</h3>
+        <h3 className="mt-4 text-[clamp(32px,min(3.6vw,6svh),52px)] font-medium leading-[1.04] tracking-[-0.035em] text-ink">{h}</h3>
         <p className="mt-4 max-w-[24rem] text-[18px] leading-[1.6] text-ink-muted">{p}</p>
       </m.div>
     </li>);
