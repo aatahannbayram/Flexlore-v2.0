@@ -11,7 +11,7 @@ import { Device } from "../AppScreens";
 import { Ch, H2 } from "../v3/Home";
 import { rise } from "../v3/Top";
 import { EASE } from "../ui/Reveal";
-import { Check, DeviceMobile, DeviceTablet, FilePdf, Monitor, Pause, PencilSimple, Play, QrCode, Scissors } from "../ui/icons";
+import { Check, DeviceMobile, DeviceTablet, FilePdf, ListChecks, Monitor, Pause, PencilSimple, Play, QrCode, Scissors, Translate } from "../ui/icons";
 import { Shot } from "./Shot";
 
 type Lang = "en" | "tr";
@@ -105,7 +105,7 @@ const QR = {
 const QR_SHOT = ["qr", "ppe", "qr"] as const; const QR_ROLE = [0, 1, 0] as const;
 export function QrV2() {
   const { lang, locale } = useLocale(); const c = QR[lang]; const roles = HOME2[locale].roles;
-  return <StageSection id="qr" n="06" k={c.k} h={c.h} h2={c.h2} note={c.note} stages={["stage-uretim", "how-uretim", "stage-uretim"]}
+  return <StageSection id="qr" n="07" k={c.k} h={c.h} h2={c.h2} note={c.note} stages={["stage-uretim", "how-uretim", "stage-uretim"]}
     rows={c.rows.map(([h, p, chip], x) => ({ h, p, chip, tag: roles[QR_ROLE[x]] }))}
     device={(i) => <Phone label={c.rows[i][0]}><Shot name={`${QR_SHOT[i]}-${lang}`} eager /></Phone>} />;
 }
@@ -126,7 +126,7 @@ export function LangV2() {
   return (
     <section id="languages" aria-labelledby="languages-h" className="section-y pt-0">
       <div className="container-x">
-        <Ch n="07">{c.k}</Ch><H2 id="languages-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
+        <Ch n="08">{c.k}</Ch><H2 id="languages-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
         <ol className="mt-10 grid gap-8 sm:mt-14 sm:grid-cols-3 sm:gap-6 lg:gap-10">
           {LANG_ROWS.map((r, x) => (
             <m.li key={r.code} {...rise(reduce, x)} className="grid min-w-0 grid-cols-[40%_1fr] items-center gap-5 sm:block">
@@ -182,6 +182,106 @@ export function ThreeStepsV2() {
     </section>);
 }
 
+/* ---------- AI: what it does for you, shown working (2026-11-30) ----------
+ * One card plays the job the AI does on a real sample training ("Mutfak açılışı"): it watches the video, cuts it into
+ * steps and names them, drafts a quiz question, translates, then waits for your approval. Four short labels above the
+ * card light up with the phase. Steps and frames are the sample training's own; the quiz is drafted from step 1's note.
+ * Plays only while on screen; reduced motion shows the finished state. */
+const AI = {
+  en: { k: "AI", h: "The AI prepares it.", h2: "You approve it.", phases: ["Cuts it into steps", "Writes the quiz", "Translates", "Waits for you"],
+    steps: ["Check the fryer oil", "Wash and prep the greens", "Plate the main course"], video: "Kitchen opening · 2:40",
+    q: "How do you lower the fryer basket?", opts: ["Slowly, letting the oil settle", "All at once, quickly", "While the oil is cold"],
+    tr: [["TR", "Fritöz yağını kontrol edin"], ["EN", "Check the fryer oil"], ["ES", "Revise el aceite de la freidora"]], approve: "Approve", draft: "Draft", note: "Nothing goes live before you approve it." },
+  tr: { k: "Yapay zekâ", h: "Yapay zekâ hazırlar.", h2: "Siz onaylarsınız.", phases: ["Adımlara böler", "Quizi yazar", "Çevirir", "Onayınızı bekler"],
+    steps: ["Fritöz yağını kontrol edin", "Yeşillikleri yıkayıp hazırlayın", "Ana yemeği tabaklayın"], video: "Mutfak açılışı · 2:40",
+    q: "Fritöz sepetini nasıl indirirsiniz?", opts: ["Yavaşça, yağın durulmasını bekleyerek", "Tek seferde, hızlıca", "Yağ soğukken"],
+    tr: [["TR", "Fritöz yağını kontrol edin"], ["EN", "Check the fryer oil"], ["ES", "Revise el aceite de la freidora"]], approve: "Onayla", draft: "Taslak", note: "Onaylamadan hiçbir şey yayına girmez." },
+};
+const AI_ICON = [Scissors, ListChecks, Translate, Check];
+const AI_FRAMES = ["fryer", "greens", "chop", "plate"]; // the film: step 1 | step 2 (two shots) | step 3
+const PHASE_MS = 2600;
+export function AiV2() {
+  const { lang } = useLocale(); const c = AI[lang]; const reduce = useReducedMotion();
+  const box = useRef<HTMLDivElement>(null); const seen = useInView(box, { amount: 0.4 });
+  const [ph, setPh] = useState(0); const [t, setT] = useState(0); // phase 0..3, and sub-ticks for the translation
+  useEffect(() => { if (reduce || !seen) return; const id = window.setInterval(() => setPh((p) => (p + 1) % 4), PHASE_MS); return () => window.clearInterval(id); }, [reduce, seen]);
+  useEffect(() => { if (reduce || !seen || ph !== 2) return; setT(0); const id = window.setInterval(() => setT((x) => Math.min(x + 1, 2)), PHASE_MS / 3); return () => window.clearInterval(id); }, [reduce, seen, ph]);
+  const p = reduce ? 3 : ph; const lt = reduce ? 0 : ph === 2 ? t : ph > 2 ? 2 : 0;
+  const card = "rounded-[20px] bg-white/[.04] ring-1 ring-white/[.07]";
+  return (
+    <section id="ai" aria-labelledby="ai-h" className="section-y pt-0">
+      <div className="container-x">
+        <Ch n="03">{c.k}</Ch><H2 id="ai-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
+        {/* The four jobs, lighting up in turn: a thin bar fills under the one at work. */}
+        <ol className="mt-10 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4 lg:mt-14">
+          {c.phases.map((x, i) => { const Ic = AI_ICON[i]; const on = p === i; const done = p > i; return (
+            <li key={x} className="min-w-0">
+              <p className={`flex items-center gap-2 text-[15px] font-medium transition-colors duration-500 ${on || done || reduce ? "text-ink" : "text-ink-faint"}`}>
+                <Ic size={16} aria-hidden="true" className="shrink-0" />{x}</p>
+              <span className="mt-3 block h-[2px] overflow-hidden rounded-full bg-white/[.08]">
+                <m.span key={`${i}-${on}`} className="block h-full origin-left bg-white/80" initial={{ scaleX: done || reduce ? 1 : 0 }} animate={{ scaleX: on ? 1 : done || reduce ? 1 : 0 }}
+                  transition={on && !reduce ? { duration: PHASE_MS / 1000, ease: "linear" } : { duration: 0.3 }} /></span>
+            </li>); })}
+        </ol>
+        <div ref={box} className="dark mt-8 grid gap-4 rounded-[28px] bg-[#161616] p-4 ring-1 ring-white/[.06] sm:p-6 lg:grid-cols-12 lg:gap-6 lg:p-8">
+          {/* The film and the steps it becomes. */}
+          <div className={`${card} p-4 sm:p-5 lg:col-span-7`}>
+            <p className="flex items-center justify-between text-[13px] text-ink-faint"><span>{c.video}</span><span className="rounded-full bg-white/[.06] px-2.5 py-1 text-[12px]">{c.draft}</span></p>
+            <div className="relative mt-3 grid grid-cols-4 gap-1 overflow-hidden rounded-[12px]">
+              {AI_FRAMES.map((f) => <img key={f} src={`/v2/field/${f}-480.webp`} alt="" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />)}
+              {/* The read head sweeps the film while it is being cut. */}
+              {!reduce && p === 0 && <m.span key={`sweep-${ph}`} aria-hidden="true" className="absolute inset-y-0 w-[2px] bg-white shadow-[0_0_16px_rgb(255_255_255/0.7)]"
+                initial={{ left: "0%" }} animate={{ left: "100%" }} transition={{ duration: PHASE_MS / 1000 - 0.3, ease: "easeInOut" }} />}
+              {/* Cuts between the steps (after shot 1 and shot 3). */}
+              {[25, 75].map((x, i) => (
+                <m.span key={x} aria-hidden="true" className="absolute inset-y-0 w-[3px] -translate-x-1/2 rounded-full bg-white" style={{ left: `${x}%` }}
+                  initial={false} animate={{ opacity: reduce || p > 0 || (p === 0 && !reduce) ? 1 : 0, scaleY: reduce || p > 0 ? 1 : 0 }}
+                  transition={{ duration: 0.4, delay: p === 0 ? 0.7 + i * 0.8 : 0 }} />))}
+            </div>
+            <ol className="mt-4 grid gap-2">
+              {c.steps.map((st, i) => (
+                <m.li key={st} className="flex items-center gap-3 rounded-[12px] bg-white/[.04] px-3 py-2.5" initial={false}
+                  animate={{ opacity: reduce || p > 0 ? 1 : 0.25 }} transition={{ duration: 0.4, delay: reduce ? 0 : 0.15 * i }}>
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white/[.08] text-[12px] tabular-nums text-ink-muted">{i + 1}</span>
+                  <span className="min-w-0 truncate text-[15px] text-ink">{reduce || p > 0 ? st : "…"}</span>
+                </m.li>))}
+            </ol>
+          </div>
+          <div className="grid gap-4 lg:col-span-5">
+            {/* The quiz question it drafts from step 1's note. */}
+            <div className={`${card} p-4 sm:p-5 transition-opacity duration-500 ${reduce || p >= 1 ? "opacity-100" : "opacity-30"}`}>
+              <p className="text-[15.5px] font-medium leading-snug text-ink">{c.q}</p>
+              <ul className="mt-3 grid gap-2">
+                {c.opts.map((o, i) => { const right = i === 0 && (reduce || p >= 1); return (
+                  <m.li key={o} initial={false} animate={{ opacity: reduce || p >= 1 ? 1 : 0, y: reduce || p >= 1 ? 0 : 6 }} transition={{ duration: 0.35, delay: reduce ? 0 : 0.25 + i * 0.2 }}
+                    className={`flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-[14px] ${right ? "bg-white/[.08] text-ink" : "text-ink-muted"}`}>
+                    <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-full ring-1 ${right ? "bg-white ring-white" : "ring-white/30"}`}>{right && <Check size={11} className="text-[#111]" aria-hidden="true" />}</span>{o}
+                  </m.li>); })}
+              </ul>
+            </div>
+            {/* The step name, language by language. */}
+            <div className={`${card} p-4 sm:p-5 transition-opacity duration-500 ${reduce || p >= 2 ? "opacity-100" : "opacity-30"}`}>
+              <div className="flex gap-1.5">
+                {c.tr.map(([code], i) => <span key={code} className={`rounded-full px-2.5 py-1 text-[12px] font-medium transition-colors duration-300 ${i === lt ? "bg-white text-[#111]" : "bg-white/[.06] text-ink-muted"}`}>{code}</span>)}
+              </div>
+              <div className="relative mt-3 h-6 overflow-hidden">
+                <AnimatePresence mode="wait" initial={false}>
+                  <m.p key={lt} className="truncate text-[16px] text-ink" initial={reduce ? false : { y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={reduce ? undefined : { y: -14, opacity: 0 }} transition={{ duration: 0.3 }}>{c.tr[lt][1]}</m.p>
+                </AnimatePresence>
+              </div>
+            </div>
+            {/* Then it waits for you. */}
+            <div className={`${card} flex items-center justify-between gap-4 p-4 sm:p-5`}>
+              <p className="text-[14px] text-ink-muted">{c.note}</p>
+              <m.span aria-hidden="true" animate={!reduce && p === 3 ? { scale: [1, 1.06, 1] } : { scale: 1 }} transition={{ duration: 0.9, repeat: !reduce && p === 3 ? Infinity : 0 }}
+                className={`shrink-0 rounded-full px-4 py-2 text-[14px] font-medium transition-colors duration-500 ${reduce || p === 3 ? "bg-white text-[#111]" : "bg-white/[.06] text-ink-faint"}`}>{c.approve}</m.span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>);
+}
+
 /* ---------- On the floor: each feature where it is used, in a real place ----------
  * Two large scenes carry the real app screen on the phone in the picture (public/v2/use: the TR/EN screenshot set
  * into the photo by scratchpad comp.py); the smaller ones are the same kind of place with a person using a device.
@@ -210,11 +310,11 @@ const USE: Record<Lang, { k: string; h: string; h2: string; big: [Use, Use]; sma
 function UsePic({ u, lang, big }: { u: Use; lang: Lang; big?: boolean }) {
   const base = u.local ? `/v2/use/${u.img}-${lang}` : `/photos/${u.img}`; const sizes = big ? "(min-width:1024px) 50vw, 100vw" : "(min-width:1024px) 25vw, 50vw";
   return (
-    <div className={`dark relative overflow-hidden rounded-[24px] bg-[#171717] ${big ? "aspect-[4/3]" : "aspect-[4/5]"}`}>
+    <div className={`group dark relative overflow-hidden rounded-[24px] bg-[#171717] ${big ? "aspect-[4/3]" : "aspect-[4/5]"}`}>
       <picture className="absolute inset-0">
         {!u.local && <source type="image/avif" srcSet={`${base}-800.avif 800w, ${base}-1600.avif 1600w`} sizes={sizes} />}
         <img src={`${base}-800.webp`} srcSet={`${base}-800.webp 800w, ${base}-1600.webp 1600w`} sizes={sizes} alt="" loading="lazy" decoding="async"
-          className="h-full w-full object-cover" style={u.img === "mount" ? { objectPosition: "38% 50%" } : u.img === "qr" ? { objectPosition: "40% 50%" } : undefined} />
+          className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" style={u.img === "mount" ? { objectPosition: "38% 50%" } : u.img === "qr" ? { objectPosition: "40% 50%" } : undefined} />
       </picture>
     </div>);
 }
@@ -223,7 +323,7 @@ export function UseV2() {
   return (
     <section id="use" aria-labelledby="use-h" className="section-y pt-0">
       <div className="container-x">
-        <Ch n="05">{c.k}</Ch><H2 id="use-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
+        <Ch n="06">{c.k}</Ch><H2 id="use-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
         <ul className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:mt-14">
           {c.big.map((u, i) => (
             <m.li key={u.img} {...rise(reduce, i)} className="min-w-0">
@@ -279,7 +379,7 @@ export function PlatformV2() {
   return (
     <section id="platform" aria-labelledby="plat-h" className="section-y pt-0">
       <div className="container-x" ref={ref}>
-        <Ch n="04">{c.k}</Ch><H2 id="plat-h" a={c.h} b={c.h2} className="max-w-[26ch]" />
+        <Ch n="05">{c.k}</Ch><H2 id="plat-h" a={c.h} b={c.h2} className="max-w-[26ch]" />
         <m.div {...rise(reduce)} className="dark card-pro relative mt-8 aspect-[4/3] overflow-hidden rounded-[28px] bg-[#171717] md:mt-12 lg:aspect-[16/9]">
           {near && <div className={`absolute inset-0 ${reduce ? "" : "stage-zoom"}`}><StagePhoto n="how-franchise" /></div>}
           <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_70%_75%_at_50%_55%,rgb(16_16_16/0.15)_0%,rgb(16_16_16/0.65)_100%)]" />
@@ -328,7 +428,7 @@ export function CreateV2() {
   return (
     <section id="create" aria-labelledby="create-h" className="section-y pt-0">
       <div className="container-x" ref={ref}>
-        <Ch n="03">{c.k}</Ch><H2 id="create-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
+        <Ch n="04">{c.k}</Ch><H2 id="create-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
         <div className="mt-8 grid gap-5 md:mt-12 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div role="tablist" aria-label={c.k} className="flex flex-col gap-1 lg:col-span-4">
             {c.tabs.map(([key, h, p], x) => { const Icon = CREATE_ICON[x]; const act = i === x; return (

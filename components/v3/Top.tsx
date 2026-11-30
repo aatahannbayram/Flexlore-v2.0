@@ -103,7 +103,28 @@ const STEP_DONE: Record<string, string> = { en: "Step complete", tr: "Adım tama
 /** `copy` replaces the headline and the line under it (the /v2 demo tries its own); `calm` drops the orange washes and
  *  the floating "step complete" note (/v2, Ata 2026-11-30: too much orange, text over text). The live home passes nothing. */
 export type HeroCopy = { h1a: string; h1b: string; sub: string; hl: string };
-export function HeroV3({ children, copy, calm = false }: { children?: React.ReactNode; copy?: HeroCopy; calm?: boolean }) {
+/** The v2 hero's film band (Opus-style): the scene clips sharp in a wide rounded frame under the headline, crossfading with
+ *  the step the phone plays, the phone standing at its edge. Phones get each scene's poster still, crossfading the same
+ *  way (no clip downloads). */
+function Band({ k, rest, reduce, children }: { k: number; rest: boolean; reduce: boolean | null; children: React.ReactNode }) {
+  return (
+    <div className="relative w-full">
+      <m.div aria-hidden="true" initial={reduce ? false : { opacity: 0, scale: 0.965, y: 24 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.35 }}
+        className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-[#171717] ring-1 ring-white/[.06] sm:aspect-[16/9] lg:aspect-[2.15/1]">
+        {SCENES.map((s, i) => { const on = i === k; return (
+          <div key={s.clip} className={`absolute inset-0 transition-opacity duration-1000 ease-out ${on ? "opacity-100" : "opacity-0"}`}>
+            {rest && !reduce
+              ? <video className={`h-full w-full object-cover brightness-[0.82] ${on ? "stage-zoom" : ""}`} src={`/video/${s.clip}.mp4`} poster={`/video/${s.clip}.webp`} muted loop playsInline autoPlay preload="auto" />
+              : <img src={`/video/${s.clip}.webp`} alt="" decoding="async" loading={i === 0 ? "eager" : "lazy"} {...(i === 0 ? { fetchPriority: "high" as const } : {})} className={`h-full w-full object-cover brightness-[0.82] ${on && !reduce ? "stage-zoom" : ""}`} />}
+          </div>); })}
+        <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(17_17_17/0.1)_0%,rgb(17_17_17/0)_40%,rgb(17_17_17/0.45)_100%)]" />
+      </m.div>
+      {/* The phone: centred on the band on phones, at its end edge and over its bottom on larger screens. */}
+      <div className="absolute left-1/2 top-1/2 h-[90%] -translate-x-1/2 -translate-y-1/2 lg:left-auto lg:end-[6%] lg:translate-x-0" style={{ aspectRatio: "440 / 956" }} dir="ltr">{children}</div>
+    </div>);
+}
+
+export function HeroV3({ children, copy, calm = false, band = false }: { children?: React.ReactNode; copy?: HeroCopy; calm?: boolean; band?: boolean }) {
   const { d, lang, locale } = useLocale(); const h = copy ? { ...d.hero, ...copy } : d.hero; const [demo, setDemo] = useState(false); const reduce = useReducedMotion();
   const [k, setK] = useState(0); const [ticks, setTicks] = useState(0); const [note, setNote] = useState(false);
   const onStep = useCallback((step: number, done: number) => { setK(step); setTicks((t) => { if (done > t) { setNote(true); } return done; }); }, []);
@@ -116,10 +137,10 @@ export function HeroV3({ children, copy, calm = false }: { children?: React.Reac
   const word = h.rot[SCENES[k].rot % h.rot.length];
   return (
     <section aria-labelledby="hero-h" className="dark relative isolate overflow-hidden bg-[#111111] pt-[var(--header-h)] text-ink">
-      <Scene k={k} rest={rest} reduce={reduce} calm={calm} />
-      <PhoneBackdrop calm={calm} />
+      {!band && <><Scene k={k} rest={rest} reduce={reduce} calm={calm} />
+      <PhoneBackdrop calm={calm} /></>}
       <div className="container-x relative">
-        <div className="flex flex-col items-center gap-y-12 pb-10 pt-12 text-center md:pb-12 md:pt-20 lg:pt-24">
+        <div className={`flex flex-col items-center text-center ${band ? "gap-y-10 pb-8 pt-10 md:gap-y-12 md:pt-14 lg:pt-16" : "gap-y-12 pb-10 pt-12 md:pb-12 md:pt-20 lg:pt-24"}`}>
           {/* The promise, wide: each sentence on one line on large screens. */}
           <div className="relative z-10 flex w-full max-w-[1000px] flex-col items-center">
             <Eyebrow word={word} k={k} />
@@ -135,13 +156,14 @@ export function HeroV3({ children, copy, calm = false }: { children?: React.Reac
               <a href={SITE.demo} className="grid min-h-11 place-items-center"><span className="btn btn-cta btn-38">{d.nav.cta}</span></a>
               <button type="button" onClick={() => { setDemo(true); track("watch_demo", { placement: "hero" }); }} className="grid min-h-11 place-items-center"><span className="btn btn-glass-2 btn-38"><Play size={12} weight="fill" aria-hidden="true" />{h.watch}</span></button>
             </div>
-            <div className="hs-in mt-5 flex flex-wrap items-center justify-center gap-3 md:mt-6" style={{ animationDelay: "350ms" }}>
+            {!band && <div className="hs-in mt-5 flex flex-wrap items-center justify-center gap-3 md:mt-6" style={{ animationDelay: "350ms" }}>
               <StoreButtons small lang={lang} className="opacity-70 transition-opacity hover:opacity-100 [&_img]:!h-8 [&_a]:!rounded-[6px] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center" />
-            </div>
+            </div>}
           </div>
           {/* The phone on the end side, playing the step the scene shows; a glass note pops beside it each time a
               step is ticked. */}
-          <div className="relative flex w-full justify-center">
+          {band ? <Band k={k} rest={rest} reduce={reduce}><div className="hero-lift rounded-[42px] shadow-[0_60px_90px_-35px_rgb(0_0_0/0.85),0_20px_40px_-20px_rgb(0_0_0/0.6)]"><Device max label={h.chip.t}><WorkScreen active lang={lang} onStep={onStep} /></Device></div></Band>
+          : <div className="relative flex w-full justify-center">
             <div className="hs-device relative w-[66%] max-w-[300px] lg:w-[300px]" style={{ animationDelay: "200ms" }} dir="ltr">
               <div className="hero-lift rounded-[42px] shadow-[0_60px_90px_-35px_rgb(0_0_0/0.85),0_20px_40px_-20px_rgb(0_0_0/0.6)]"><Device max label={h.chip.t}><WorkScreen active lang={lang} onStep={onStep} /></Device></div>
               <AnimatePresence>{note && !calm && (
@@ -151,7 +173,7 @@ export function HeroV3({ children, copy, calm = false }: { children?: React.Reac
                   <span className="leading-tight"><span className="block text-[14px] font-semibold">{STEP_DONE[locale] ?? STEP_DONE.en}</span><span className="block text-[12px] text-white/70">{ticks}/6</span></span>
                 </m.div>)}</AnimatePresence>
             </div>
-          </div>
+          </div>}
         </div>
       </div>
       <div className="relative isolate pb-10 pt-2 md:pb-14">{children}</div>
