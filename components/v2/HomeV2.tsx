@@ -277,64 +277,50 @@ export function AiV2() {
     </section>);
 }
 
-/* ---------- On the floor: each feature where it is used, in a real place ----------
- * Two large scenes carry the real app screen on the phone in the picture (public/v2/use: the TR/EN screenshot set
- * into the photo by scratchpad comp.py); the smaller ones are the same kind of place with a person using a device.
- * Captions sit under the pictures. Only capabilities the app has today. */
-type Use = { img: string; local?: boolean; h: string; p?: string };
-const USE: Record<Lang, { k: string; h: string; h2: string; big: [Use, Use]; small: Use[] }> = {
-  en: { k: "On the floor", h: "On the floor,", h2: "where the work happens.",
-    big: [
-      { img: "mount", local: true, h: "The expert films while working", p: "Phone on the machine, hands on the job." },
-      { img: "qr", local: true, h: "Scan, and the steps open", p: "Every machine, its own training." }],
-    small: [
-      { img: "huddle", h: "The whole team, one method" },
-      { img: "cafe-opening", h: "Ready on day one" },
-      { img: "warehouse", h: "Everyone in their own language" },
-      { img: "hotel-desk", h: "Who is ready, at a glance" }] },
-  tr: { k: "Sahadan", h: "Sahada,", h2: "işin yapıldığı yerde.",
-    big: [
-      { img: "mount", local: true, h: "Usta çalışırken çeker", p: "Telefon makinede, eller işte." },
-      { img: "qr", local: true, h: "Okut, adımlar açılsın", p: "Her makinenin kendi eğitimi." }],
-    small: [
-      { img: "huddle", h: "Bütün ekip, tek yöntem" },
-      { img: "cafe-opening", h: "Yeni gelen ilk gün hazır" },
-      { img: "warehouse", h: "Herkes kendi dilinde" },
-      { img: "hotel-desk", h: "Kim hazır, tek bakışta" }] },
-};
-function UsePic({ u, lang, big }: { u: Use; lang: Lang; big?: boolean }) {
-  const base = u.local ? `/v2/use/${u.img}-${lang}` : `/photos/${u.img}`; const sizes = big ? "(min-width:1024px) 50vw, 100vw" : "(min-width:1024px) 25vw, 50vw";
+/* ---------- On the floor: a reel of real work (Ata 2026-11-30: make it cooler, more video, no repeats) ----------
+ * Edge-to-edge row of tall cards, each a real clip from the floor that plays (muted) while it is on screen on larger
+ * screens; phones get the still. One line under each: the trade and the step. Snaps card by card, arrows on desktop. */
+const REEL = {
+  en: { k: "On the floor", h: "On the floor,", h2: "where the work happens.", prev: "Previous", next: "Next",
+    cards: [["plating", "Restaurant", "Plate the main course"], ["coffee", "Café", "Pull the espresso"], ["line", "Production", "Start the line"], ["gen-baker", "Bakery", "The baker films the method"], ["hotel2", "Hotel", "Make the bed"], ["warehouse", "Warehouse", "Shift handover"], ["steam", "Kitchen", "Opening routine"]] },
+  tr: { k: "Sahadan", h: "Sahada,", h2: "işin yapıldığı yerde.", prev: "Önceki", next: "Sonraki",
+    cards: [["plating", "Restoran", "Ana yemeği tabaklayın"], ["coffee", "Kafe", "Espressoyu hazırlayın"], ["line", "Üretim", "Hattı çalıştırın"], ["gen-baker", "Fırın", "Usta yöntemini çekiyor"], ["hotel2", "Otel", "Yatağı hazırlayın"], ["warehouse", "Depo", "Vardiya teslimi"], ["steam", "Mutfak", "Açılış rutini"]] },
+} as const;
+function ReelCard({ clip, alt }: { clip: string; alt: string }) {
+  const ref = useRef<HTMLDivElement>(null); const on = useInView(ref, { amount: 0.6 }); const reduce = useReducedMotion();
+  const vid = useRef<HTMLVideoElement>(null); const [wide, setWide] = useState(false);
+  useEffect(() => { setWide(matchMedia("(min-width: 768px)").matches); }, []);
+  useEffect(() => { const v = vid.current; if (!v) return; if (on) v.play().catch(() => {}); else v.pause(); }, [on]);
   return (
-    <div className={`group dark relative overflow-hidden rounded-[24px] bg-[#171717] ${big ? "aspect-[4/3]" : "aspect-[4/5]"}`}>
-      <picture className="absolute inset-0">
-        {!u.local && <source type="image/avif" srcSet={`${base}-800.avif 800w, ${base}-1600.avif 1600w`} sizes={sizes} />}
-        <img src={`${base}-800.webp`} srcSet={`${base}-800.webp 800w, ${base}-1600.webp 1600w`} sizes={sizes} alt="" loading="lazy" decoding="async"
-          className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" style={u.img === "mount" ? { objectPosition: "38% 50%" } : u.img === "qr" ? { objectPosition: "40% 50%" } : undefined} />
-      </picture>
+    <div ref={ref} className="group dark relative aspect-[3/4] overflow-hidden rounded-[22px] bg-[#171717]">
+      <img src={`/video/${clip}.webp`} alt={alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" />
+      {wide && !reduce && <video ref={vid} src={`/video/${clip}.mp4`} muted loop playsInline preload="none" aria-hidden="true"
+        className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 group-hover:scale-[1.04] ${on ? "opacity-100" : "opacity-0"}`} />}
     </div>);
 }
 export function UseV2() {
-  const { lang } = useLocale(); const c = USE[lang]; const reduce = useReducedMotion();
+  const { lang } = useLocale(); const c = REEL[lang]; const reduce = useReducedMotion(); const row = useRef<HTMLUListElement>(null);
+  const go = (dir: 1 | -1) => { const el = row.current; if (!el) return; const card = el.firstElementChild as HTMLElement | null;
+    el.scrollBy({ left: dir * ((card?.offsetWidth ?? 300) + 16) * 2, behavior: reduce ? "auto" : "smooth" }); };
   return (
     <section id="use" aria-labelledby="use-h" className="section-y pt-0">
       <div className="container-x">
-        <Ch n="06">{c.k}</Ch><H2 id="use-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
-        <ul className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:mt-14">
-          {c.big.map((u, i) => (
-            <m.li key={u.img} {...rise(reduce, i)} className="min-w-0">
-              <UsePic u={u} lang={lang} big />
-              <p className="mt-5 text-[20px] font-medium leading-snug tracking-[-0.02em] text-ink">{u.h}</p>
-              <p className="mt-1.5 max-w-[34rem] text-[16px] leading-[1.6] text-ink-muted">{u.p}</p>
-            </m.li>))}
-        </ul>
-        <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
-          {c.small.map((u, i) => (
-            <m.li key={u.img} {...rise(reduce, i)} className="min-w-0">
-              <UsePic u={u} lang={lang} />
-              <p className="mt-4 text-[16.5px] font-medium leading-snug tracking-[-0.015em] text-ink">{u.h}</p>
-            </m.li>))}
-        </ul>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div><Ch n="06">{c.k}</Ch><H2 id="use-h" a={c.h} b={c.h2} className="max-w-[24ch]" /></div>
+          <div className="hidden gap-2 md:flex">
+            {([[-1, c.prev, "‹"], [1, c.next, "›"]] as const).map(([d, l, g]) => (
+              <button key={l} type="button" onClick={() => go(d)} aria-label={l} className="grid h-11 w-11 place-items-center rounded-full bg-white/[.06] text-[22px] leading-none text-ink-muted ring-1 ring-white/[.08] transition-colors hover:text-ink">{g}</button>))}
+          </div>
+        </div>
       </div>
+      <ul ref={row} className="no-sb mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto lg:mt-14" style={{ paddingInline: "max(var(--pad-x), calc((100% - var(--container)) / 2))", scrollPaddingInline: "max(var(--pad-x), calc((100% - var(--container)) / 2))" }}>
+        {c.cards.map(([clip, trade, step], i) => (
+          <m.li key={clip} {...rise(reduce, Math.min(i, 4))} className="w-[68vw] shrink-0 snap-start sm:w-[40vw] md:w-[28vw] lg:w-[21vw] xl:w-[18vw]">
+            <ReelCard clip={clip} alt={`${trade}: ${step}`} />
+            <p className="mt-3 text-[13px] text-ink-faint">{trade}</p>
+            <p className="mt-0.5 text-[16px] font-medium leading-snug tracking-[-0.015em] text-ink">{step}</p>
+          </m.li>))}
+      </ul>
     </section>);
 }
 
