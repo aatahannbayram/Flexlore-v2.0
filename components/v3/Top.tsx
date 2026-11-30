@@ -103,25 +103,47 @@ const STEP_DONE: Record<string, string> = { en: "Step complete", tr: "Adım tama
 /** `copy` replaces the headline and the line under it (the /v2 demo tries its own); `calm` drops the orange washes and
  *  the floating "step complete" note (/v2, Ata 2026-11-30: too much orange, text over text). The live home passes nothing. */
 export type HeroCopy = { h1a: string; h1b: string; sub: string; hl: string };
-/** The v2 hero's film band (Opus-style): the scene clips sharp in a wide rounded frame under the headline, crossfading with
- *  the step the phone plays, the phone standing at its edge. Phones get each scene's poster still, crossfading the same
- *  way (no clip downloads). */
-function Band({ k, rest, reduce, children }: { k: number; rest: boolean; reduce: boolean | null; children: React.ReactNode }) {
+/** The v2 hero's film band (after Opus's hero, Ata 2026-11-30): real clips sharp in a wide rounded frame, four quiet tabs on
+ *  top (training, standards, notices, AI) that change the clip and the one notification on a phone rising from the bottom
+ *  edge, half in view. Moves on by itself every 4.5 s; a tap picks a tab. Phones get each clip's poster still. */
+const BAND = [{ clip: "steam", rot: 0 }, { clip: "line", rot: 1 }, { clip: "warehouse", rot: 4 }, { clip: "plating", rot: 0 }] as const;
+const BAND_COPY: Record<string, { tabs: string[]; notes: [string, string][] }> = {
+  en: { tabs: ["Training", "Standards", "Notices", "AI"], notes: [["Step complete", "Opening routine · 4 of 6"], ["Checkpoint confirmed", "Guard locked, code scanned on site"], ["Read and understood", "Urgent: inspection tomorrow morning"], ["Steps are ready", "Split into 6 steps, quiz drafted"]] },
+  tr: { tabs: ["Eğitim", "Standart", "Duyuru", "Yapay zekâ"], notes: [["Adım tamamlandı", "Açılış rutini · 4/6"], ["Kontrol noktası onaylandı", "Koruyucu kilitlendi, kod yerinde okutuldu"], ["Okudum ve anladım", "Acil: Yarın sabah denetim var"], ["Adımlar hazır", "6 adıma bölündü, quiz taslağı hazır"]] },
+};
+function Band({ k, setK, rest, reduce, lang, label }: { k: number; setK: (n: number) => void; rest: boolean; reduce: boolean | null; lang: string; label: string }) {
+  const c = BAND_COPY[lang] ?? BAND_COPY.en; const [held, setHeld] = useState(false);
+  useEffect(() => { if (reduce || held) return; const id = window.setTimeout(() => setK((k + 1) % BAND.length), 4500); return () => window.clearTimeout(id); }, [k, reduce, held, setK]);
   return (
-    <div className="relative w-full">
-      <m.div aria-hidden="true" initial={reduce ? false : { opacity: 0, scale: 0.965, y: 24 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.35 }}
-        className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-[#171717] ring-1 ring-white/[.06] sm:aspect-[16/9] lg:aspect-[2.15/1]">
-        {SCENES.map((s, i) => { const on = i === k; return (
-          <div key={s.clip} className={`absolute inset-0 transition-opacity duration-1000 ease-out ${on ? "opacity-100" : "opacity-0"}`}>
-            {rest && !reduce
-              ? <video className={`h-full w-full object-cover brightness-[0.82] ${on ? "stage-zoom" : ""}`} src={`/video/${s.clip}.mp4`} poster={`/video/${s.clip}.webp`} muted loop playsInline autoPlay preload="auto" />
-              : <img src={`/video/${s.clip}.webp`} alt="" decoding="async" loading={i === 0 ? "eager" : "lazy"} {...(i === 0 ? { fetchPriority: "high" as const } : {})} className={`h-full w-full object-cover brightness-[0.82] ${on && !reduce ? "stage-zoom" : ""}`} />}
-          </div>); })}
-        <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(17_17_17/0.1)_0%,rgb(17_17_17/0)_40%,rgb(17_17_17/0.45)_100%)]" />
-      </m.div>
-      {/* The phone: centred on the band on phones, at its end edge and over its bottom on larger screens. */}
-      <div className="absolute left-1/2 top-1/2 h-[90%] -translate-x-1/2 -translate-y-1/2 lg:left-auto lg:end-[6%] lg:translate-x-0" style={{ aspectRatio: "440 / 956" }} dir="ltr">{children}</div>
-    </div>);
+    <m.div initial={reduce ? false : { opacity: 0, scale: 0.965, y: 24 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.35 }}
+      className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-[#171717] ring-1 ring-white/[.06] sm:aspect-[16/9] lg:aspect-[2.3/1]">
+      {BAND.map((s, i) => { const on = i === k; return (
+        <div key={s.clip} aria-hidden="true" className={`absolute inset-0 transition-opacity duration-1000 ease-out ${on ? "opacity-100" : "opacity-0"}`}>
+          {rest && !reduce
+            ? <video className={`h-full w-full object-cover brightness-[0.8] ${on ? "stage-zoom" : ""}`} src={`/video/${s.clip}.mp4`} poster={`/video/${s.clip}.webp`} muted loop playsInline autoPlay preload="auto" />
+            : <img src={`/video/${s.clip}.webp`} alt="" decoding="async" loading={i === 0 ? "eager" : "lazy"} {...(i === 0 ? { fetchPriority: "high" as const } : {})} className={`h-full w-full object-cover brightness-[0.8] ${on && !reduce ? "stage-zoom" : ""}`} />}
+        </div>); })}
+      <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(17_17_17/0.35)_0%,rgb(17_17_17/0)_30%,rgb(17_17_17/0)_60%,rgb(17_17_17/0.55)_100%)]" />
+      {/* The four tabs. */}
+      <div role="tablist" aria-label={label} className="no-sb absolute inset-x-0 top-4 flex justify-center gap-1.5 overflow-x-auto px-4 sm:top-5">
+        {c.tabs.map((t, i) => (
+          <button key={t} type="button" role="tab" aria-selected={k === i} onClick={() => { setK(i); setHeld(true); }}
+            className={`shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-medium backdrop-blur-md transition-colors duration-300 ${k === i ? "bg-white text-[#111]" : "bg-[rgb(17_17_17/0.45)] text-white/80 hover:text-white"}`}>{t}</button>))}
+      </div>
+      {/* The phone rising from the bottom edge, half in view, with the one notification for the tab. */}
+      <div aria-hidden="true" className="absolute bottom-0 left-1/2 w-[58%] max-w-[270px] -translate-x-1/2 translate-y-[48%] sm:w-[26%] lg:w-[250px]" dir="ltr">
+        <div className="rounded-[42px] shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.8)]"><Device max label=""><div className="absolute inset-0 bg-[#0e0e0e]">
+          {/* The app underneath, quiet, so the screen reads as a real phone. */}
+          <img src={`/v2/list-${lang === "tr" ? "tr" : "en"}-780.webp`} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top opacity-40 blur-[1px]" />
+          <AnimatePresence mode="wait" initial={false}>
+            <m.div key={k} initial={reduce ? false : { opacity: 0, y: 14, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduce ? undefined : { opacity: 0, y: -8 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-x-[5%] top-[13%] flex items-center gap-[4cqw] rounded-[6cqw] bg-[rgb(34_34_34/0.92)] px-[5cqw] py-[5cqw] shadow-[0_20px_40px_-16px_rgb(0_0_0/0.9)] ring-1 ring-white/[.1] backdrop-blur-md">
+              <span className="grid h-[14cqw] w-[14cqw] shrink-0 place-items-center [&>svg]:h-full [&>svg]:w-full"><CheckRing on reduce={reduce} /></span>
+              <span className="min-w-0 leading-tight"><span className="block truncate text-[7cqw] font-semibold text-white">{c.notes[k][0]}</span><span className="mt-[1.5cqw] block truncate text-[5.6cqw] text-white/65">{c.notes[k][1]}</span></span>
+            </m.div>
+          </AnimatePresence></div></Device></div>
+      </div>
+    </m.div>);
 }
 
 export function HeroV3({ children, copy, calm = false, band = false }: { children?: React.ReactNode; copy?: HeroCopy; calm?: boolean; band?: boolean }) {
@@ -134,7 +156,7 @@ export function HeroV3({ children, copy, calm = false, band = false }: { childre
   useEffect(() => { if (!matchMedia("(min-width: 768px)").matches) return; // phones never load the clips
     const go = () => setRest(true); const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
     if (document.readyState === "complete") { ric ? ric(go, { timeout: 2500 }) : window.setTimeout(go, 1500); } else window.addEventListener("load", () => (ric ? ric(go, { timeout: 2500 }) : window.setTimeout(go, 1500)), { once: true }); }, []);
-  const word = h.rot[SCENES[k].rot % h.rot.length];
+  const word = h.rot[(band ? BAND[k % BAND.length].rot : SCENES[k].rot) % h.rot.length];
   return (
     <section aria-labelledby="hero-h" className="dark relative isolate overflow-hidden bg-[#111111] pt-[var(--header-h)] text-ink">
       {!band && <><Scene k={k} rest={rest} reduce={reduce} calm={calm} />
@@ -162,7 +184,7 @@ export function HeroV3({ children, copy, calm = false, band = false }: { childre
           </div>
           {/* The phone on the end side, playing the step the scene shows; a glass note pops beside it each time a
               step is ticked. */}
-          {band ? <Band k={k} rest={rest} reduce={reduce}><div className="hero-lift rounded-[42px] shadow-[0_60px_90px_-35px_rgb(0_0_0/0.85),0_20px_40px_-20px_rgb(0_0_0/0.6)]"><Device max label={h.chip.t}><WorkScreen active lang={lang} onStep={onStep} /></Device></div></Band>
+          {band ? <Band k={k} setK={setK} rest={rest} reduce={reduce} lang={lang} label={h.chip.t} />
           : <div className="relative flex w-full justify-center">
             <div className="hs-device relative w-[66%] max-w-[300px] lg:w-[300px]" style={{ animationDelay: "200ms" }} dir="ltr">
               <div className="hero-lift rounded-[42px] shadow-[0_60px_90px_-35px_rgb(0_0_0/0.85),0_20px_40px_-20px_rgb(0_0_0/0.6)]"><Device max label={h.chip.t}><WorkScreen active lang={lang} onStep={onStep} /></Device></div>
