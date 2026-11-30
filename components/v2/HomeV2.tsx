@@ -338,19 +338,20 @@ export function UseV2() {
     </section>);
 }
 
-/* ---------- Every screen, one banner (Ata 2026-11-30: "her yerde bildirim, her yerden ulaşım") ----------
- * One stage with the whole product at once: the manager's readiness screen on a computer, the player on a tablet, the
- * notification centre on a phone, and real notifications arriving one by one. Every screen is a real capture from the
- * web app with sample data (docs/showcase), the signed-in name removed. Notification texts are the ones in those
- * screens. WEB_LIVE stays for the computer card's "coming soon" flag. */
+/* ---------- Every screen, one banner (Ata 2026-11-30: "her yerde bildirim, her yerden ulaşım", like the device-duo photo) ----------
+ * One product photograph: computer, tablet and phone on one desk, all on the same training (Alerjen yönetimi): the manager's
+ * readiness on the computer, the player on the tablet, the quiz on the phone. The photo is a generated studio shot with
+ * blank screens (ElevenLabs, seedream-5-pro) with the real web-app captures set into the screens (scratchpad
+ * mock/place.py; signed-in name removed). The notifications arrive in the dark air above the phone, telling the same
+ * story: assigned, quiz ready, passed. Texts are the ones the app shows. */
 export const WEB_LIVE = true; // Ata 2026-11-30: the web workspace opens with the new site.
 const PLAT = {
-  en: { k: "One platform", h: "Every screen.", h2: "Every shift.", soon: "Coming soon", now: "now",
+  en: { alt: "Flexlore on a computer, a tablet and a phone: readiness, the training and its quiz", k: "One platform", h: "Every screen.", h2: "Every shift.", soon: "Coming soon", now: "now",
     cards: [["Computer", "Library, assignments, readiness."], ["Tablet", "Full screen at the station."], ["Phone", "iPhone and Android."], ["QR label", "One scan, the right steps."]],
-    notes: [["New training: Allergen handling", "Added to the Kitchen folder."], ["Urgent: inspection tomorrow", "Let's finish the hygiene checklist today."], ["Your quiz is ready", "You watched every step."]] },
-  tr: { k: "Tek platform", h: "Her ekranda.", h2: "Her vardiyada.", soon: "Yakında", now: "şimdi",
+    notes: [["New training: Allergen handling", "Added to the Kitchen folder."], ["Your quiz is ready: Allergen handling", "You watched every step."], ["You passed", "You're ready for Allergen handling."]] },
+  tr: { alt: "Flexlore bilgisayarda, tablette ve telefonda: hazırlık, eğitim ve quizi", k: "Tek platform", h: "Her ekranda.", h2: "Her vardiyada.", soon: "Yakında", now: "şimdi",
     cards: [["Bilgisayar", "Kütüphane, atama, hazırlık."], ["Tablet", "İstasyonda tam ekran."], ["Telefon", "iPhone ve Android."], ["QR etiket", "Tek okutma, doğru adımlar."]],
-    notes: [["Yeni eğitim: Alerjen yönetimi", "Mutfak klasörüne eklendi."], ["Acil: Yarın sabah denetim var", "Hijyen kontrol listesini bugün bitirelim."], ["Quizin hazır: Alerjen yönetimi", "Tüm adımları izledin."]] },
+    notes: [["Yeni eğitim: Alerjen yönetimi", "Mutfak klasörüne eklendi."], ["Quizin hazır: Alerjen yönetimi", "Tüm adımları izledin."], ["Geçtin", "Artık Alerjen yönetimi için hazırsın."]] },
 };
 const PLAT_ICON = [Monitor, DeviceTablet, DeviceMobile, QrCode];
 const NOTE_MS = 2400;
@@ -361,47 +362,31 @@ export function PlatformV2() {
   const [n, setN] = useState(0);
   useEffect(() => { if (reduce || !seen) return; const id = window.setInterval(() => setN((x) => (x + 1) % 5), NOTE_MS); return () => window.clearInterval(id); }, [reduce, seen]);
   const shown = reduce ? 3 : Math.min(n, 3);
-  const enter = (i: number, from: { x?: number; y?: number }) => reduce ? {} : { initial: { opacity: 0, ...from }, whileInView: { opacity: 1, x: 0, y: 0 }, viewport: { once: true, amount: 0.3 }, transition: { duration: 1, ease: EASE, delay: 0.15 + i * 0.15 } };
-  const phoneSrc = lang === "tr" ? "/v2/all/phone-tr-780.webp" : "/v2/home-en-780.webp";
+  const toasts = (one: boolean) => c.notes.slice(0, shown).map(([t, b], i) => ({ t, b, i })).reverse().filter(({ i }) => (one ? i === shown - 1 : i >= shown - 2)).map(({ t, b, i }) => (
+    <m.div key={`${i}-${lang}`} layout={!one} initial={reduce ? false : { opacity: 0, y: -16, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduce ? undefined : { opacity: 0, scale: 0.96 }}
+      transition={{ duration: 0.45, ease: EASE }}
+      className={`flex items-start gap-3 rounded-[16px] bg-[rgb(40_38_36/0.72)] px-3.5 py-3 shadow-[0_20px_40px_-20px_rgb(0_0_0/0.9)] ring-1 ring-white/[.1] backdrop-blur-md ${one ? "absolute inset-x-3 top-0" : ""}`}>
+      <img src="/icon.svg" alt="" className="mt-0.5 h-7 w-7 shrink-0 rounded-[8px]" />
+      <span className="min-w-0 flex-1"><span className="flex items-baseline justify-between gap-2"><span className="truncate text-[13.5px] font-semibold text-white">{t}</span><span className="shrink-0 text-[11.5px] text-white/50">{c.now}</span></span>
+        <span className="mt-0.5 block truncate text-[13px] text-white/70">{b}</span></span>
+    </m.div>));
   return (
     <section id="platform" aria-labelledby="plat-h" className="section-y pt-0">
       <div className="container-x" ref={ref}>
         <Ch n="05">{c.k}</Ch><H2 id="plat-h" a={c.h} b={c.h2} className="max-w-[26ch]" />
-        <div className="dark relative mt-8 aspect-[4/5] overflow-hidden rounded-[28px] bg-[#141414] ring-1 ring-white/[.06] sm:aspect-[4/3] md:mt-12 lg:aspect-[16/9]" dir="ltr">
-          {/* A quiet stage: one soft light from above, a faint floor. */}
-          <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_0%,rgb(255_255_255/0.07)_0%,rgb(255_255_255/0)_70%)]" />
-          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[30%] bg-[linear-gradient(to_top,rgb(255_255_255/0.025),transparent)]" />
-          {near && <>
-            {/* Computer: the manager's readiness screen. */}
-            <m.div {...enter(0, { y: 30 })} className="absolute left-1/2 top-[7%] w-[92%] -translate-x-1/2 sm:top-[8%] sm:w-[76%] lg:w-[62%]">
-              <div className="overflow-hidden rounded-t-[10px] bg-[#0b0b0b] p-[0.9%] pb-[1.4%] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9),inset_0_0_0_1px_rgb(255_255_255/0.1)]" style={{ aspectRatio: "2880 / 1840" }}>
-                <img src={`/v2/all/desk-${lang}-1200.webp`} srcSet={`/v2/all/desk-${lang}-1200.webp 1200w, /v2/all/desk-${lang}-2400.webp 2400w`} sizes="(min-width:1024px) 760px, 92vw" alt={c.cards[0][0]} loading="lazy" decoding="async" className="h-full w-full rounded-[6px] object-cover object-top" /></div>
-              <div aria-hidden="true" className="mx-[-7%] h-[10px] rounded-b-[14px] bg-[linear-gradient(to_bottom,#3a3a3a,#1d1d1d)] shadow-[0_18px_30px_-12px_rgb(0_0_0/0.9)] sm:h-[14px]" />
-            </m.div>
-            {/* Tablet: the player at the station. */}
-            <m.div {...enter(1, { x: -30 })} className="absolute bottom-[5%] left-[4%] w-[36%] sm:bottom-[6%] sm:w-[25%] lg:left-[7%] lg:w-[19%]">
-              <div className="overflow-hidden rounded-[18px] bg-[#0b0b0b] p-[3%] shadow-[0_40px_70px_-25px_rgb(0_0_0/0.95),inset_0_0_0_1px_rgb(255_255_255/0.12)]" style={{ aspectRatio: "1640 / 2360" }}>
-                <img src="/v2/all/tablet-tr-820.webp" srcSet="/v2/all/tablet-tr-820.webp 820w, /v2/all/tablet-tr-1640.webp 1640w" sizes="(min-width:1024px) 240px, 36vw" alt={c.cards[1][0]} loading="lazy" decoding="async" className="h-full w-full rounded-[12px] object-cover" /></div>
-            </m.div>
-            {/* Phone: the notification centre. */}
-            <m.div {...enter(2, { x: 30 })} className="absolute bottom-[4%] right-[5%] h-[50%] sm:h-[56%] lg:right-[9%] lg:h-[56%]" style={{ aspectRatio: "440 / 956" }}>
-              <div className="rounded-[13%/6%] shadow-[0_40px_70px_-25px_rgb(0_0_0/0.95)]"><Device max label={c.cards[2][0]}>
-                <img src={phoneSrc} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" /></Device></div>
-            </m.div>
-            {/* Notifications arriving, newest on top. */}
-            <div aria-hidden="true" className="absolute left-1/2 top-[40%] flex w-[86%] -translate-x-1/2 flex-col gap-2 sm:left-auto sm:right-[4%] sm:top-[6%] sm:w-[44%] sm:translate-x-0 lg:right-[3%] lg:top-[5%] lg:w-[27%]">
-              <AnimatePresence initial={false}>
-                {c.notes.slice(0, shown).map(([t, b], i) => ({ t, b, i })).reverse().map(({ t, b, i }) => (
-                  <m.div key={`${i}-${lang}`} layout initial={reduce ? false : { opacity: 0, y: -16, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduce ? undefined : { opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.45, ease: EASE }}
-                    className={`flex items-start gap-3 rounded-[16px] bg-[rgb(36_36_36/0.82)] px-3.5 py-3 shadow-[0_20px_40px_-20px_rgb(0_0_0/0.9)] ring-1 ring-white/[.1] backdrop-blur-md ${i === 0 ? "" : "max-sm:hidden"}`}>
-                    <img src="/icon.svg" alt="" className="mt-0.5 h-7 w-7 shrink-0 rounded-[8px]" />
-                    <span className="min-w-0 flex-1"><span className="flex items-baseline justify-between gap-2"><span className="truncate text-[13.5px] font-semibold text-white">{t}</span><span className="shrink-0 text-[11.5px] text-white/50">{c.now}</span></span>
-                      <span className="mt-0.5 block truncate text-[13px] text-white/70">{b}</span></span>
-                  </m.div>))}
-              </AnimatePresence>
+        <div className="dark mt-8 overflow-hidden rounded-[28px] bg-[#0f0d0b] ring-1 ring-white/[.06] md:mt-12">
+          <div className="relative aspect-[16/10] overflow-hidden lg:aspect-[16/9]" dir="ltr">
+            {/* Zoomed onto the desk so the screens read; the photo is wider than the devices. */}
+            {near && <m.img {...(reduce ? {} : { initial: { opacity: 0 }, whileInView: { opacity: 1 }, viewport: { once: true, amount: 0.3 }, transition: { duration: 1.2, ease: EASE } })}
+              src={`/v2/all/scene-${lang}-1000.webp`} srcSet={`/v2/all/scene-${lang}-1000.webp 1000w, /v2/all/scene-${lang}-2048.webp 2048w`} sizes="(min-width:1024px) 1400px, 130vw"
+              alt={c.alt} decoding="async" className="absolute inset-0 h-full w-full origin-[45%_52%] scale-[1.4] object-cover sm:scale-[1.22] lg:scale-[1.3]" />}
+            {/* Notifications arrive in the free dark space over the tablet, newest on top (larger screens). */}
+            <div aria-hidden="true" className="absolute left-[3.5%] top-[6%] hidden w-[34%] flex-col gap-2 sm:flex lg:w-[29%]">
+              <AnimatePresence initial={false}>{toasts(false)}</AnimatePresence>
             </div>
-          </>}
+          </div>
+          {/* Phones: the latest notification under the photo. */}
+          <div aria-hidden="true" className="relative h-[86px] px-3 pb-3 sm:hidden"><AnimatePresence initial={false}>{toasts(true)}</AnimatePresence></div>
         </div>
         <ul className="mt-4 grid grid-cols-2 gap-2 md:mt-5 lg:grid-cols-4 lg:gap-3">
           {c.cards.map(([h, p], x) => { const Icon = PLAT_ICON[x]; const live = x !== 0 || WEB_LIVE; return (
