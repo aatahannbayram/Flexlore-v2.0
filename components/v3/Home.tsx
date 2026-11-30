@@ -282,7 +282,9 @@ const DRUM_CHIPS: Record<string, [typeof Sparkle, string][]> = {
   pl: [[Sparkle, "AI przygotowuje kroki i quiz"], [Article, "Zacznij od gotowych szablonów"]],
   ar: [[Sparkle, "الذكاء الاصطناعي يعدّ الخطوات والاختبار"], [Article, "ابدأ من قوالب جاهزة"]],
 };
-export function WhyV3({ n = "02" }: { n?: string } = {}) {
+/** `cards`: shorter reasons and a plain caption (title, line, three thin marks for which reason is showing) with no
+ *  chips: the v2 page (Ata 2026-11-30: the sparkle chips read as AI-made). */
+export function WhyV3({ n = "02", cards }: { n?: string; cards?: readonly (readonly [string, string])[] } = {}) {
   /* Krea-style (2026-11-15): the statement, then the curved drum of real jobs (kitchen, production, site); the centre
      card compares the paper manual with the filmed job; the caption cycles the three reasons. */
   const { locale, d } = useLocale(); const c = HOME2[locale].why; const w = HOME4[locale].ws; const [prev, next] = ARROWS[locale] ?? ARROWS.en;
@@ -300,8 +302,12 @@ export function WhyV3({ n = "02" }: { n?: string } = {}) {
       </div>
       <div className="mt-10 md:mt-12">
         <Drum items={items} groups={[w.nodes[1], w.nodes[2], w.nodes[3]]} before="/media/v3/problem-kagitlar-1600.webp" beforeLabel={c.b[0]} prev={prev} next={next}
-          captions={c.cards.length} caption={(k) => { const [h, p] = c.cards[k]; return <><b className="font-semibold text-white">{h}.</b> {p}</>; }}
-          extra={DRUM_CHIPS[locale].map(([Ic, t]) => <span key={t} className="inline-flex items-center gap-2 rounded-full bg-white/[.07] px-3.5 py-1.5 text-[13.5px] text-white/85 ring-1 ring-white/[.06]"><Ic size={14} aria-hidden="true" className="text-[#FF9A5C]" />{t}</span>)} />
+          captions={(cards ?? c.cards).length}
+          caption={(k) => { const [h, p] = (cards ?? c.cards)[k]; return cards
+            ? <span className="flex items-start justify-between gap-6"><span><b className="block font-semibold text-white">{h}</b><span className="mt-0.5 block text-white/65">{p}</span></span>
+                <span aria-hidden="true" className="mt-2 flex shrink-0 gap-1">{cards.map((_, j) => <span key={j} className={`h-[3px] w-5 rounded-full ${j === k ? "bg-white/90" : "bg-white/20"}`} />)}</span></span>
+            : <><b className="font-semibold text-white">{h}.</b> {p}</>; }}
+          extra={cards ? undefined : DRUM_CHIPS[locale].map(([Ic, t]) => <span key={t} className="inline-flex items-center gap-2 rounded-full bg-white/[.07] px-3.5 py-1.5 text-[13.5px] text-white/85 ring-1 ring-white/[.06]"><Ic size={14} aria-hidden="true" className="text-[#FF9A5C]" />{t}</span>)} />
       </div>
     </section>);
 }
