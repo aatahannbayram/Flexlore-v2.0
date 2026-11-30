@@ -186,26 +186,26 @@ export function ThreeStepsV2() {
  * Two large scenes carry the real app screen on the phone in the picture (public/v2/use: the TR/EN screenshot set
  * into the photo by scratchpad comp.py); the smaller ones are the same kind of place with a person using a device.
  * Captions sit under the pictures. Only capabilities the app has today. */
-type Use = { img: string; local?: boolean; h: string; p: string };
+type Use = { img: string; local?: boolean; h: string; p?: string };
 const USE: Record<Lang, { k: string; h: string; h2: string; big: [Use, Use]; small: Use[] }> = {
   en: { k: "On the floor", h: "On the floor,", h2: "where the work happens.",
     big: [
-      { img: "mount", local: true, h: "The expert films while working", p: "The phone sits on the machine, hands stay on the job. Tap Next when a new step starts; each step is named as you go." },
-      { img: "qr", local: true, h: "Scan the machine, the steps open", p: "Whoever scans the label sees that machine's training. No camera? Type the short code." }],
+      { img: "mount", local: true, h: "The expert films while working", p: "Phone on the machine, hands on the job." },
+      { img: "qr", local: true, h: "Scan, and the steps open", p: "Every machine, its own training." }],
     small: [
-      { img: "huddle", h: "Shift briefing", p: "The team watches the new step together before service." },
-      { img: "cafe-opening", h: "First day", p: "A new starter goes through the steps on the tablet with the manager." },
-      { img: "warehouse", h: "In their own language", p: "Captions and step names follow each person's app language." },
-      { img: "hotel-desk", h: "Who is ready", p: "The manager sees readiness by location in the browser." }] },
+      { img: "huddle", h: "The whole team, one method" },
+      { img: "cafe-opening", h: "Ready on day one" },
+      { img: "warehouse", h: "Everyone in their own language" },
+      { img: "hotel-desk", h: "Who is ready, at a glance" }] },
   tr: { k: "Sahadan", h: "Sahada,", h2: "işin yapıldığı yerde.",
     big: [
-      { img: "mount", local: true, h: "Usta çalışırken çeker", p: "Telefon makinede, eller işte. Yeni adım başlayınca İleri'ye dokunur; adımlar çekim sırasında adlandırılır." },
-      { img: "qr", local: true, h: "Makineyi okut, adımlar açılsın", p: "Etiketi okutan kişi o makinenin eğitimini görür. Kamera yoksa kısa kodu yazar." }],
+      { img: "mount", local: true, h: "Usta çalışırken çeker", p: "Telefon makinede, eller işte." },
+      { img: "qr", local: true, h: "Okut, adımlar açılsın", p: "Her makinenin kendi eğitimi." }],
     small: [
-      { img: "huddle", h: "Vardiya brifingi", p: "Ekip servisten önce yeni adımı birlikte izler." },
-      { img: "cafe-opening", h: "İlk gün", p: "Yeni çalışan adımları yöneticisiyle tablette geçer." },
-      { img: "warehouse", h: "Kendi dilinde", p: "Altyazılar ve adım adları herkesin uygulama dilinde gelir." },
-      { img: "hotel-desk", h: "Kim hazır", p: "Yönetici şube şube hazırlığı tarayıcıdan görür." }] },
+      { img: "huddle", h: "Bütün ekip, tek yöntem" },
+      { img: "cafe-opening", h: "Yeni gelen ilk gün hazır" },
+      { img: "warehouse", h: "Herkes kendi dilinde" },
+      { img: "hotel-desk", h: "Kim hazır, tek bakışta" }] },
 };
 function UsePic({ u, lang, big }: { u: Use; lang: Lang; big?: boolean }) {
   const base = u.local ? `/v2/use/${u.img}-${lang}` : `/photos/${u.img}`; const sizes = big ? "(min-width:1024px) 50vw, 100vw" : "(min-width:1024px) 25vw, 50vw";
@@ -237,7 +237,6 @@ export function UseV2() {
             <m.li key={u.img} {...rise(reduce, i)} className="min-w-0">
               <UsePic u={u} lang={lang} />
               <p className="mt-4 text-[16.5px] font-medium leading-snug tracking-[-0.015em] text-ink">{u.h}</p>
-              <p className="mt-1 text-[15px] leading-[1.55] text-ink-muted">{u.p}</p>
             </m.li>))}
         </ul>
       </div>
