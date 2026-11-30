@@ -93,14 +93,14 @@ function StageSection({ id, n, k, h, h2, rows, stages, device, note }: { id: str
  * printed as a PDF label that keeps working when the steps change); scanning opens the steps in the person's language;
  * checkpoints are picked by the manager per step (no AI suggestion exists). AI writes the steps behind the code. */
 const QR = {
-  en: { k: "QR labels", h: "Stick it on the machine.", h2: "Scan to learn.", note: "Flexlore prepares the steps behind the code. You decide where the checkpoints go.",
-    rows: [["The code is ready", "Every training has its own QR code. Print the label and stick it where the job is done. It keeps working when you change the steps.", "Print the label"],
-      ["Scan, watch, do", "Anyone on the team scans it at the machine and the steps open in their own language. No searching, no asking around.", "Scanned at the machine"],
-      ["Checkpoints you choose", "Pick the steps that must be done on site, like the top of a ladder. The next step opens only after that code is scanned there.", "Done on site"]] },
-  tr: { k: "QR etiketleri", h: "Makineye yapıştırın.", h2: "Okutan öğrensin.", note: "Kodun arkasındaki adımları Flexlore hazırlar. Kontrol noktalarının yerine siz karar verirsiniz.",
-    rows: [["Kod hazır", "Her eğitimin kendi QR kodu vardır. Etiketi yazdırın, işin yapıldığı yere yapıştırın. Adımları değiştirseniz de çalışmaya devam eder.", "Etiketi yazdırın"],
-      ["Okut, izle, yap", "Ekipten biri kodu makinenin başında okutur, adımlar kendi dilinde açılır. Aramak da sormak da gerekmez.", "Makinede okutuldu"],
-      ["Kontrol noktalarını siz seçersiniz", "Yerinde yapılması gereken adımları seçin, örneğin merdivenin tepesi. Sonraki adım ancak o kod orada okutulunca açılır.", "Yerinde yapıldı"]] },
+  en: { k: "QR labels", h: "Stick it on the machine.", h2: "Scan to learn.", note: "You choose the checkpoints.",
+    rows: [["The code is ready", "Every training has its own label.", "Print the label"],
+      ["Scan, watch, do", "The steps open in their own language.", "Scanned at the machine"],
+      ["Checkpoints", "The next step opens only on site.", "Done on site"]] },
+  tr: { k: "QR etiketleri", h: "Makineye yapıştırın.", h2: "Okutan öğrensin.", note: "Kontrol noktalarını siz seçersiniz.",
+    rows: [["Kod hazır", "Her eğitimin kendi etiketi var.", "Etiketi yazdırın"],
+      ["Okut, izle, yap", "Adımlar kendi dilinde açılır.", "Makinede okutuldu"],
+      ["Kontrol noktaları", "Sonraki adım ancak yerinde açılır.", "Yerinde yapıldı"]] },
 } satisfies Record<Lang, { k: string; h: string; h2: string; note: string; rows: [string, string, string][] }>;
 const QR_SHOT = ["qr", "ppe", "qr"] as const; const QR_ROLE = [0, 1, 0] as const;
 export function QrV2() {
@@ -113,8 +113,8 @@ export function QrV2() {
 /* ---------- Every language: the same housekeeping step, captioned in three languages ----------
  * The screens are the same step of "Make the bed" with the app's auto-translated captions (store set, real UI). */
 const LANG = {
-  en: { k: "Every language", h: "One standard.", h2: "Every language.", note: "Captions, step names and words follow each person's app language. Translation is automatic.", auto: "auto-translated" },
-  tr: { k: "Her dil", h: "Tek standart.", h2: "Her dilde.", note: "Altyazılar, adım adları ve açıklamalar herkesin uygulama dilinde gelir. Çeviri otomatik yapılır.", auto: "otomatik çeviri" },
+  en: { k: "Every language", h: "One standard.", h2: "Every language.", note: "Translated automatically.", auto: "auto-translated" },
+  tr: { k: "Her dil", h: "Tek standart.", h2: "Her dilde.", note: "Çeviri otomatik.", auto: "otomatik çeviri" },
 };
 const LANG_ROWS: { code: "en" | "es" | "tr"; flag: string; name: string; line: string }[] = [
   { code: "en", flag: "us", name: "English", line: "Fold the duvet corner and tuck it in." },
@@ -149,14 +149,14 @@ export function LangV2() {
  * No phone frame: each card is the app's own screen, full height, with the real job behind its UI (factory, kitchen,
  * hotel), so the screen reads as a scene from the floor. One short line under each. */
 const THREE = {
-  en: { k: "How it works", h: "Three steps", h2: "to a ready team.", note: "Real app screens with sample content.",
-    cards: [["film", "Film it", "Your best person does the job; you film it on a phone, right where it happens."],
-      ["steps", "It becomes a training", "The video is cut into steps. Step names, short notes and a quiz come back as a draft for you to approve."],
-      ["learn", "Your team learns", "Everyone watches on their own phone, in their own language, and takes the quiz. You see who is ready."]] },
-  tr: { k: "Nasıl çalışır", h: "Üç adımda", h2: "hazır bir ekip.", note: "Uygulamanın kendi ekranları, örnek içerikle.",
-    cards: [["film", "Çekin", "İşi en iyi yapan kişi yapar, siz işin başında telefonla çekersiniz."],
-      ["steps", "Eğitime dönüşür", "Video adımlara ayrılır. Adım adları, kısa notlar ve quiz onayınıza taslak olarak gelir."],
-      ["learn", "Ekip öğrenir", "Herkes kendi telefonunda, kendi dilinde izler ve quizi çözer. Kimin hazır olduğunu siz görürsünüz."]] },
+  en: { k: "How it works", h: "Three steps", h2: "to a ready team.", note: "Real app screens, sample content.",
+    cards: [["film", "Film it", "On a phone, where the job is done."],
+      ["steps", "It becomes a training", "Steps, notes and a quiz, ready to approve."],
+      ["learn", "Your team learns", "On their phone, in their language."]] },
+  tr: { k: "Nasıl çalışır", h: "Üç adımda", h2: "hazır bir ekip.", note: "Uygulamanın kendi ekranları, örnek içerik.",
+    cards: [["film", "Çekin", "Telefonla, işin yapıldığı yerde."],
+      ["steps", "Eğitime dönüşür", "Adımlar, notlar ve quiz onayınıza hazır."],
+      ["learn", "Ekip öğrenir", "Kendi telefonunda, kendi dilinde."]] },
 };
 export function ThreeStepsV2() {
   const { lang } = useLocale(); const c = THREE[lang]; const reduce = useReducedMotion();
@@ -250,15 +250,15 @@ export function UseV2() {
 export const WEB_LIVE = true; // Ata 2026-11-30: the web workspace opens with the new site.
 const PLAT = {
   en: { k: "One platform", h: "Run it from the desk.", h2: "Learn it on the floor.", soon: "Coming soon",
-    cards: [["Computer", "Build the library, assign trainings, see who is ready. The whole workspace in the browser.", "Readiness, at the desk"],
-      ["iPad", "Full screen at a station or on the device the shift shares.", "At the station"],
-      ["Phone", "iPhone and Android. Every training they are given, in their own language.", "In their pocket"],
-      ["QR label", "Stuck on the machine. One scan opens the right steps, right there.", "On the job"]] },
+    cards: [["Computer", "Library, assignments, readiness.", "Readiness, at the desk"],
+      ["iPad", "Full screen at the station.", "At the station"],
+      ["Phone", "iPhone and Android.", "In their pocket"],
+      ["QR label", "One scan, the right steps.", "On the job"]] },
   tr: { k: "Tek platform", h: "Masadan yönetin.", h2: "Sahada öğrensinler.", soon: "Yakında",
-    cards: [["Bilgisayar", "Kütüphaneyi kurun, eğitimleri atayın, kimin hazır olduğunu görün. Tüm çalışma alanı tarayıcıda.", "Hazırlık, masada"],
-      ["iPad", "İstasyonda ya da vardiyanın ortak cihazında tam ekran.", "İstasyonda"],
-      ["Telefon", "iPhone ve Android. Kendisine verilen her eğitim, kendi dilinde.", "Cebinde"],
-      ["QR etiket", "Makineye yapıştırılır. Tek okutma doğru adımları orada açar.", "İşin başında"]] },
+    cards: [["Bilgisayar", "Kütüphane, atama, hazırlık.", "Hazırlık, masada"],
+      ["iPad", "İstasyonda tam ekran.", "İstasyonda"],
+      ["Telefon", "iPhone ve Android.", "Cebinde"],
+      ["QR etiket", "Tek okutma, doğru adımlar.", "İşin başında"]] },
 };
 const PLAT_ICON = [Monitor, DeviceTablet, DeviceMobile, QrCode];
 export function PlatformV2() {
@@ -305,14 +305,14 @@ export function PlatformV2() {
  * Truth (web app on test, 2026-11-30): each path gives a draft of steps; nothing enters the training until the manager
  * reviews it ("I reviewed" tick). Screens: real captures with sample data, cropped above the sidebar's sample account. */
 const CREATE = {
-  en: { k: "Create", h: "Whatever you have", h2: "becomes a training.", note: "Every draft enters the training only after you review it.",
-    tabs: [["cut", "From a video", "Upload a long video. It is split into steps, each with a suggested name and note. You move the cuts where you want them."],
-      ["pdf", "From a PDF", "Upload the procedure or manual you already have. Its pages become a draft of steps, and a page's picture can go on its step."],
-      ["describe", "By describing it", "Write the job in a few sentences. You get a draft of steps, each with the detail filled in, to check and add to the training."]] },
-  tr: { k: "Eğitim oluşturma", h: "Elinizde ne varsa,", h2: "eğitime dönüşür.", note: "Her taslak, siz gözden geçirdikten sonra eğitime girer.",
-    tabs: [["cut", "Videodan", "Uzun bir videoyu yükleyin. Adımlara bölünür, her adıma ad ve açıklama önerilir. Kesme noktalarını siz kaydırırsınız."],
-      ["pdf", "PDF'ten", "Elinizdeki prosedürü ya da kılavuzu yükleyin. Sayfalar adım taslağına dönüşür, sayfanın görselini adıma ekleyebilirsiniz."],
-      ["describe", "Anlatarak", "İşi birkaç cümleyle yazın. Her adımın ayrıntısı doldurulmuş bir taslak çıkar; gözden geçirip eğitime eklersiniz."]] },
+  en: { k: "Create", h: "Whatever you have", h2: "becomes a training.", note: "Nothing goes live before you approve it.",
+    tabs: [["cut", "From a video", "Split into named steps. You adjust the cuts."],
+      ["pdf", "From a PDF", "Your manual becomes a draft of steps."],
+      ["describe", "By describing it", "A few sentences become a full draft."]] },
+  tr: { k: "Eğitim oluşturma", h: "Elinizde ne varsa,", h2: "eğitime dönüşür.", note: "Onaylamadan hiçbir şey yayına girmez.",
+    tabs: [["cut", "Videodan", "Adımlara bölünür, kesimleri siz ayarlarsınız."],
+      ["pdf", "PDF'ten", "Kılavuzunuz adım taslağına dönüşür."],
+      ["describe", "Anlatarak", "Birkaç cümle, eksiksiz bir taslak olur."]] },
 };
 const CREATE_ICON = [Scissors, FilePdf, PencilSimple];
 /** Where each screen's point is (the cut timeline, the PDF's steps, the written steps): the slow zoom leans toward it. */
