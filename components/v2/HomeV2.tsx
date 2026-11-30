@@ -4,7 +4,7 @@
  * softened real scene and the device standing in front of it, advancing every 6 s with a progress pill inside the stage.
  * Every screen is a real Flexlore screenshot (public/v2); each stage photo is the same kind of place as its screen. */
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, m, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, m, useInView, useReducedMotion } from "framer-motion";
 import { useLocale } from "../i18n/LocaleProvider";
 import { HOME2 } from "../i18n/home2";
 import { Device } from "../AppScreens";
@@ -58,7 +58,7 @@ function StageSection({ id, n, k, h, h2, rows, stages, device, note }: { id: str
             {near ? <AnimatePresence initial={false}><m.div key={i} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.45 }}>{device(i)}</m.div></AnimatePresence> : null}
             <div aria-hidden="true" className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[rgb(17_17_17/0.55)] px-3 py-2.5 ring-1 ring-white/10 backdrop-blur-md md:bottom-5">
               {rows.map((_, x) => <span key={x} className="h-[3px] w-7 overflow-hidden rounded-full bg-white/20 md:w-10">
-                <span key={`${i}-${run}`} className="block h-full origin-left rounded-full bg-[#EC6726] rtl:origin-right" style={x < i ? { transform: "none" } : x === i ? (run ? { animation: "barfill 6s linear both" } : { transform: "none" }) : { transform: "scaleX(0)" }} /></span>)}
+                <span key={`${i}-${run}`} className="block h-full origin-left rounded-full bg-white/80 rtl:origin-right" style={x < i ? { transform: "none" } : x === i ? (run ? { animation: "barfill 6s linear both" } : { transform: "none" }) : { transform: "scaleX(0)" }} /></span>)}
             </div>
             <AnimatePresence mode="wait" initial={false}>
               <m.div key={i} initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -6 }} transition={{ duration: 0.35, ease: EASE }}
@@ -133,11 +133,11 @@ export function LangV2() {
     <section id="languages" aria-labelledby="languages-h" className="section-y pt-0">
       <div className="container-x">
         <Ch n="08">{c.k}</Ch><H2 id="languages-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
-        <ol className="no-sb -mx-[var(--pad-x)] mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--pad-x)] pb-2 sm:mx-0 sm:mt-14 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 lg:gap-10">
+        <ol className="mt-10 grid gap-8 sm:mt-14 sm:grid-cols-3 sm:gap-6 lg:gap-10">
           {LANG_ROWS.map((r, x) => (
-            <m.li key={r.code} {...rise(reduce, x)} className="w-[74%] min-w-0 shrink-0 snap-center sm:w-auto">
-              <div className="relative mx-auto aspect-[440/956] w-full max-w-[min(230px,calc((100svh-260px)*0.46))]" dir="ltr"><Device max label={r.name}><Shot name={`lang-${r.code}`} /></Device></div>
-              <div className="mx-auto mt-6 flex max-w-[280px] items-start gap-3">
+            <m.li key={r.code} {...rise(reduce, x)} className="grid min-w-0 grid-cols-[40%_1fr] items-center gap-5 sm:block">
+              <div className="relative mx-auto aspect-[440/956] w-full max-w-[min(230px,calc((100svh-260px)*0.46))] max-sm:max-w-none" dir="ltr"><Device max label={r.name}><Shot name={`lang-${r.code}`} /></Device></div>
+              <div className="flex min-w-0 items-start gap-3 sm:mx-auto sm:mt-6 sm:max-w-[280px]">
                 <img src={`/flags/${r.flag}.svg`} alt="" width={24} height={24} className="mt-0.5 h-6 w-6 shrink-0 rounded-full object-cover ring-1 ring-line" />
                 <div className="min-w-0">
                   <p className="text-[17px] font-medium tracking-[-0.02em] text-ink">{r.name}{x > 0 && <span className="ms-2 text-[12.5px] font-normal text-ink-faint">{c.auto}</span>}</p>
@@ -170,13 +170,13 @@ export function ThreeStepsV2() {
     <section id="how" aria-labelledby="three-h" className="section-y scroll-mt-[var(--header-h)]">
       <div className="container-x">
         <Ch n="02">{c.k}</Ch><H2 id="three-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
-        <ol className="no-sb -mx-[var(--pad-x)] mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--pad-x)] pb-2 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 lg:mt-16 lg:gap-10">
+        <ol className="mt-10 grid gap-8 sm:mt-12 sm:grid-cols-3 sm:gap-6 lg:mt-16 lg:gap-10">
           {c.cards.map(([shot, h, p], i) => (
-            <m.li key={shot} {...rise(reduce, i)} className="w-[74%] min-w-0 shrink-0 snap-center sm:w-auto">
-              <div className="dark relative mx-auto aspect-[1290/2796] w-full max-w-[min(280px,calc((100svh-200px)*0.4614))] max-sm:max-w-[min(260px,calc((100svh-260px)*0.4614))] overflow-hidden rounded-[30px] bg-[#111] shadow-[0_40px_80px_-40px_rgb(0_0_0/0.9)] ring-1 ring-white/[.08]">
+            <m.li key={shot} {...rise(reduce, i)} className="grid min-w-0 grid-cols-[40%_1fr] items-center gap-5 sm:block">
+              <div className="dark relative mx-auto aspect-[1290/2796] w-full max-w-[min(280px,calc((100svh-200px)*0.4614))] max-sm:max-w-none max-sm:rounded-[20px] overflow-hidden rounded-[30px] bg-[#111] shadow-[0_40px_80px_-40px_rgb(0_0_0/0.9)] ring-1 ring-white/[.08]">
                 <Shot name={`${shot}-${lang}`} alt={h} />
               </div>
-              <div className="mx-auto mt-6 max-w-[300px]">
+              <div className="min-w-0 sm:mx-auto sm:mt-6 sm:max-w-[300px]">
                 <p className="text-[13px] tabular-nums text-ink-faint">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-1 text-[22px] font-medium leading-tight tracking-[-0.025em] text-ink">{h}</h3>
                 <p className="mt-2 text-[15px] leading-[1.6] text-ink-muted">{p}</p>
@@ -231,14 +231,10 @@ export function FieldV2() {
             <figure className="dark relative aspect-[3/4] overflow-hidden rounded-[24px] bg-[#171717]">
               <img src={`/v2/field/${f.img}-480.webp`} srcSet={f.big ? `/v2/field/${f.img}-480.webp 480w, /v2/field/${f.img}-960.webp 960w` : undefined} sizes="(min-width:1024px) 22vw, 72vw"
                 alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] hover:scale-[1.04]" />
-              <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(16_16_16/0.35)_0%,rgb(16_16_16/0)_24%,rgb(16_16_16/0)_55%,rgb(16_16_16/0.88)_100%)]" />
-              <span className={`${glass} absolute start-3 top-3 !rounded-full px-3 py-1 text-[12.5px] font-medium text-white`}>{c.sector[f.s]}</span>
-              {/* The app's step caption, as the person watching sees it. */}
-              <figcaption className="absolute inset-x-3 bottom-3 rounded-[16px] bg-[rgb(17_17_17/0.66)] px-3.5 py-2.5 text-white backdrop-blur-md">
-                <span className="block text-[11.5px] text-white/60">{n}</span>
-                <span className="mt-0.5 block text-[14.5px] font-medium leading-snug">{step}</span>
-              </figcaption>
             </figure>
+            {/* The step under the picture, not on it. */}
+            <p className="mt-3 text-[13px] text-ink-faint">{c.sector[f.s]} · {n}</p>
+            <p className="mt-0.5 text-[16px] font-medium leading-snug tracking-[-0.015em] text-ink">{step}</p>
           </m.li>); })}
       </ul>
       <div className="container-x"><p className="mt-6 text-[13px] text-ink-faint">{c.note}</p></div>
@@ -307,15 +303,14 @@ export function ScenariosV2() {
           <m.div key={`${lang}-${k}`} role="tabpanel" initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: 0.45, ease: EASE }} className="mt-8 grid gap-6 lg:grid-cols-12 lg:gap-10">
             {/* The day's headline on the industry's own photo. */}
-            <div className="dark relative min-h-[360px] overflow-hidden rounded-[28px] bg-[#171717] lg:col-span-7 lg:min-h-[560px]">
+            <div className="lg:col-span-7">
+            <div className="dark relative aspect-[16/10] overflow-hidden rounded-[28px] bg-[#171717]">
               <picture className="absolute inset-0"><source type="image/avif" srcSet={`/photos/${s.photo}-800.avif 800w, /photos/${s.photo}-1600.avif 1600w`} sizes="(min-width:1024px) 58vw, 100vw" />
                 <img src={`/photos/${s.photo}-800.webp`} srcSet={`/photos/${s.photo}-800.webp 800w, /photos/${s.photo}-1600.webp 1600w`} sizes="(min-width:1024px) 58vw, 100vw" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" /></picture>
-              <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(16_16_16/0.25)_0%,rgb(16_16_16/0)_30%,rgb(16_16_16/0.35)_55%,rgb(16_16_16/0.92)_100%)]" />
               <span className={`${glass} absolute start-5 top-5 !rounded-full px-3 py-1 text-[12.5px] font-medium text-white`}>{c.tag}</span>
-              <div className="absolute inset-x-6 bottom-6 sm:inset-x-8 sm:bottom-8">
-                <h3 className="max-w-[20ch] text-[clamp(26px,3vw,40px)] font-medium leading-[1.08] tracking-[-0.03em] text-white">{s.h}</h3>
-                <p className="mt-3 max-w-[34rem] text-[15.5px] leading-[1.55] text-white/75">{s.p}</p>
-              </div>
+            </div>
+            <h3 className="mt-6 max-w-[24ch] text-[clamp(24px,2.4vw,32px)] font-medium leading-[1.15] tracking-[-0.025em] text-ink">{s.h}</h3>
+            <p className="mt-2 max-w-[34rem] text-[16px] leading-[1.6] text-ink-muted">{s.p}</p>
             </div>
             {/* The day, beat by beat: time, what happens, and the moment itself. */}
             <ol className="relative flex flex-col justify-center gap-7 lg:col-span-5 before:absolute before:bottom-10 before:start-[39px] before:top-10 before:w-px before:bg-line">
@@ -360,14 +355,14 @@ export function PlatformV2() {
   const { lang } = useLocale(); const c = PLAT[lang]; const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null); const near = useInView(ref, { margin: "300px 0px", once: true });
   const [i, setI] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const deskY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [24, -24]); const phoneY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [70, -70]);
-  const view = (x: number) => x === 0 ? (<>
-      <m.div style={{ y: deskY }} className="absolute inset-0">
-      <div className="absolute left-[5%] top-[9%] w-[80%] overflow-hidden rounded-[14px] bg-[#0b0b0b] p-[0.6%] shadow-[0_50px_80px_-30px_rgb(0_0_0/0.8),inset_0_0_0_1px_rgb(255_255_255/0.08)]" style={{ aspectRatio: "1440 / 845" }}>
-        <img src={`/v2/desk/ready-${lang}-1440.webp`} srcSet={`/v2/desk/ready-${lang}-1440.webp 1440w, /v2/desk/ready-${lang}-2880.webp 2880w`} sizes="(min-width:1024px) 900px, 90vw" alt={c.cards[0][0]} loading="lazy" decoding="async" className="h-full w-full rounded-[10px] object-cover object-left-top" /></div></m.div>
-      <m.div style={{ y: phoneY, aspectRatio: "440 / 956" }} className="absolute bottom-[6%] right-[5%] h-[66%] rounded-[13%/6%] shadow-[0_40px_70px_-25px_rgb(0_0_0/0.85)]" dir="ltr">
-        <Device max label={c.cards[2][0]}><Shot name={`list-${lang}`} eager /></Device></m.div></>)
+  /* The desk and the phone stand side by side, never over each other (Ata 2026-11-30: text over text tires the eye). */
+  const view = (x: number) => x === 0 ? (
+      <div className="absolute inset-0 flex items-center justify-center gap-[3%] px-[5%] pt-[6%]" dir="ltr">
+        <div className="w-full overflow-hidden rounded-[14px] bg-[#0b0b0b] p-[0.6%] shadow-[0_50px_80px_-30px_rgb(0_0_0/0.8),inset_0_0_0_1px_rgb(255_255_255/0.08)] md:w-[72%]" style={{ aspectRatio: "1440 / 845" }}>
+          <img src={`/v2/desk/ready-${lang}-1440.webp`} srcSet={`/v2/desk/ready-${lang}-1440.webp 1440w, /v2/desk/ready-${lang}-2880.webp 2880w`} sizes="(min-width:1024px) 900px, 90vw" alt={c.cards[0][0]} loading="lazy" decoding="async" className="h-full w-full rounded-[10px] object-cover object-left-top" /></div>
+        <div className="relative hidden h-[72%] shrink-0 rounded-[13%/6%] shadow-[0_40px_70px_-25px_rgb(0_0_0/0.85)] md:block" style={{ aspectRatio: "440 / 956" }}>
+          <Device max label={c.cards[2][0]}><Shot name={`list-${lang}`} eager /></Device></div>
+      </div>)
     : x === 1 ? <Slate src="/v2/tablet-en-820.webp" w={1640} h={2360} alt={c.cards[1][0]} />
     : x === 2 ? <Phone label={c.cards[2][0]}><Shot name={`learn-${lang}`} eager /></Phone>
     : <Phone label={c.cards[3][0]}><Shot name={`qr-${lang}`} eager /></Phone>;
@@ -437,7 +432,7 @@ export function CreateV2() {
                 <span className={`grid transition-[grid-template-rows,opacity] duration-500 ${act ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                   <span className="overflow-hidden"><span className="block ps-8 pt-1.5 text-[14.5px] leading-[1.6] text-ink-muted">{p}</span>
                     <span aria-hidden="true" className="ms-8 mt-3 block h-[2px] overflow-hidden rounded-full bg-white/10">
-                      {act && <span key={`${i}-${run}`} className="block h-full origin-left rounded-full bg-[#EC6726] rtl:origin-right" style={run ? { animation: "barfill 7s linear both" } : { transform: "none" }} />}</span></span>
+                      {act && <span key={`${i}-${run}`} className="block h-full origin-left rounded-full bg-white/80 rtl:origin-right" style={run ? { animation: "barfill 7s linear both" } : { transform: "none" }} />}</span></span>
                 </span>
               </button>); })}
             <p className="mt-4 ps-4 text-[13px] leading-[1.5] text-ink-faint md:ps-5">{c.note}</p>

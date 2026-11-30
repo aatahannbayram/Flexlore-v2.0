@@ -34,7 +34,7 @@ export default function SiteV2() {
       <Header home paused={paused} setPaused={setPaused} motionOk={!reduce} />
       <VideoPause.Provider value={paused}>
         <main id="main" lang={locale} className="home-v3">
-          <HeroV3 copy={HERO[locale]}><TrustStrip as="div" lang={locale} label={d.trust.programs} /></HeroV3>
+          <HeroV3 copy={HERO[locale]} calm><TrustStrip as="div" lang={locale} label={d.trust.programs} /></HeroV3>
           <WhyV3 n="01" /><ThreeStepsV2 /><CreateV2 /><PlatformV2 /><ScenariosV2 /><QrV2 /><FieldV2 /><LangV2 />
           <SectorsV3 n="09" /><CasesV3 n="10" soon={false} /><EndV3 />
         </main>

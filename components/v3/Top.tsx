@@ -49,7 +49,7 @@ function Eyebrow({ word, k }: { word: string; k: number }) {
  * steps, and the eyebrow names the trade of the scene. Only the first poster is in the page as sent; the clips load
  * once the page is idle. Reduced motion: the first poster, still. */
 const SCENES = [{ clip: "line", rot: 1 }, { clip: "warehouse", rot: 4 }, { clip: "steam", rot: 0 }] as const;
-function Scene({ k, rest, reduce }: { k: number; rest: boolean; reduce: boolean | null }) {
+function Scene({ k, rest, reduce, calm }: { k: number; rest: boolean; reduce: boolean | null; calm?: boolean }) {
   return (
     <div aria-hidden="true" className="absolute inset-0 -z-10 hidden overflow-hidden md:block">
       {SCENES.map((s, i) => { const on = i === k; return (
@@ -65,8 +65,10 @@ function Scene({ k, rest, reduce }: { k: number; rest: boolean; reduce: boolean 
       <span className="absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_42%,rgb(10_10_10/0.72)_0%,rgb(10_10_10/0.55)_55%,rgb(10_10_10/0.82)_100%)]" />
       <span className="absolute inset-0 bg-[rgb(10_10_10/0.4)] md:hidden" />
       <span className="absolute inset-0 bg-[radial-gradient(120%_100%_at_70%_45%,transparent_50%,rgb(8_8_8/0.55)_100%)]" />
+      {!calm && <>
       <span className="absolute inset-0 bg-[radial-gradient(75%_55%_at_50%_0%,rgb(236_103_38/0.30)_0%,rgb(236_103_38/0.12)_45%,rgb(236_103_38/0)_80%)] mix-blend-screen" />
       <span className="absolute inset-0 bg-[radial-gradient(40%_45%_at_18%_42%,rgb(236_103_38/0.035)_0%,rgb(236_103_38/0)_70%)]" />
+      </>}
       <span className="absolute inset-x-0 top-0 h-48 bg-[linear-gradient(to_bottom,rgb(12_12_12/0.85),rgb(12_12_12/0))]" />
       <span className="absolute inset-x-0 bottom-0 h-[45%] bg-[linear-gradient(to_top,#111111_8%,rgb(17_17_17/0.85)_35%,rgb(17_17_17/0))]" />
     </div>);
@@ -75,11 +77,11 @@ function Scene({ k, rest, reduce }: { k: number; rest: boolean; reduce: boolean 
 /* Phones: no clip behind the phone (too small to read, costly on mobile data and battery). A drawn backdrop instead:
  * a fine grid that fades out from the middle, a slow warm glow behind the phone and a soft light from the top.
  * CSS only (globals.css .m-hero-*), transform and opacity animations, still under reduced motion. */
-function PhoneBackdrop() {
+function PhoneBackdrop({ calm }: { calm?: boolean }) {
   return (
     <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden md:hidden">
       <span className="m-hero-grid absolute inset-0" />
-      <span className="absolute inset-x-0 top-0 h-[75%] bg-[radial-gradient(90%_75%_at_50%_0%,rgb(236_103_38/0.30)_0%,rgb(236_103_38/0.12)_45%,transparent_80%)]" />
+      {!calm && <span className="absolute inset-x-0 top-0 h-[75%] bg-[radial-gradient(90%_75%_at_50%_0%,rgb(236_103_38/0.30)_0%,rgb(236_103_38/0.12)_45%,transparent_80%)]" />}
       <span className="absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(to_top,#111111,rgb(17_17_17/0))]" />
     </div>);
 }
@@ -98,9 +100,10 @@ function Focus({ text, cls, start, hl, hlCls = "hero-ember" }: { text: string; c
 /* The one word in the promise that carries the ember (Krea-style headline, 2026-11-15). */
 const HL: Record<string, string> = { en: "Minutes", tr: "dakikalar", de: "Minuten", nl: "minuten", fr: "minutes", es: "minutos", pt: "minutos", pl: "minut", ar: "دقائق" };
 const STEP_DONE: Record<string, string> = { en: "Step complete", tr: "Adım tamamlandı", de: "Schritt erledigt", ar: "اكتملت الخطوة", es: "Paso completado", pt: "Etapa concluída", nl: "Stap voltooid", fr: "Étape terminée", pl: "Krok ukończony" };
-/** `copy` replaces the headline and the line under it (the /v2 demo tries its own); the live home passes nothing. */
+/** `copy` replaces the headline and the line under it (the /v2 demo tries its own); `calm` drops the orange washes and
+ *  the floating "step complete" note (/v2, Ata 2026-11-30: too much orange, text over text). The live home passes nothing. */
 export type HeroCopy = { h1a: string; h1b: string; sub: string; hl: string };
-export function HeroV3({ children, copy }: { children?: React.ReactNode; copy?: HeroCopy }) {
+export function HeroV3({ children, copy, calm = false }: { children?: React.ReactNode; copy?: HeroCopy; calm?: boolean }) {
   const { d, lang, locale } = useLocale(); const h = copy ? { ...d.hero, ...copy } : d.hero; const [demo, setDemo] = useState(false); const reduce = useReducedMotion();
   const [k, setK] = useState(0); const [ticks, setTicks] = useState(0); const [note, setNote] = useState(false);
   const onStep = useCallback((step: number, done: number) => { setK(step); setTicks((t) => { if (done > t) { setNote(true); } return done; }); }, []);
@@ -113,8 +116,8 @@ export function HeroV3({ children, copy }: { children?: React.ReactNode; copy?: 
   const word = h.rot[SCENES[k].rot % h.rot.length];
   return (
     <section aria-labelledby="hero-h" className="dark relative isolate overflow-hidden bg-[#111111] pt-[var(--header-h)] text-ink">
-      <Scene k={k} rest={rest} reduce={reduce} />
-      <PhoneBackdrop />
+      <Scene k={k} rest={rest} reduce={reduce} calm={calm} />
+      <PhoneBackdrop calm={calm} />
       <div className="container-x relative">
         <div className="flex flex-col items-center gap-y-12 pb-10 pt-12 text-center md:pb-12 md:pt-20 lg:pt-24">
           {/* The promise, wide: each sentence on one line on large screens. */}
@@ -141,7 +144,7 @@ export function HeroV3({ children, copy }: { children?: React.ReactNode; copy?: 
           <div className="relative flex w-full justify-center">
             <div className="hs-device relative w-[66%] max-w-[300px] lg:w-[300px]" style={{ animationDelay: "200ms" }} dir="ltr">
               <div className="hero-lift rounded-[42px] shadow-[0_60px_90px_-35px_rgb(0_0_0/0.85),0_20px_40px_-20px_rgb(0_0_0/0.6)]"><Device max label={h.chip.t}><WorkScreen active lang={lang} onStep={onStep} /></Device></div>
-              <AnimatePresence>{note && (
+              <AnimatePresence>{note && !calm && (
                 <m.div key={ticks} aria-hidden="true" initial={reduce ? false : { opacity: 0, x: 12, scale: 0.96 }} animate={{ opacity: 1, x: 0, scale: 1 }} exit={reduce ? undefined : { opacity: 0, x: -6 }} transition={{ duration: 0.22, ease: "easeOut" }}
                   className="absolute -start-[46%] top-[58%] flex items-center max-md:start-1/2 max-md:top-auto max-md:bottom-[14%] max-md:-translate-x-1/2 gap-2.5 whitespace-nowrap rounded-[16px] bg-[rgb(17_17_17/0.78)] py-2.5 pe-4 ps-3 text-white shadow-[0_24px_50px_-24px_rgb(0_0_0/0.95)] ring-1 ring-white/15 backdrop-blur-md lg:-start-[46%]">
                   <span className="grid h-7 w-7 place-items-center [&>svg]:h-7 [&>svg]:w-7"><CheckRing on reduce={reduce} /></span>
