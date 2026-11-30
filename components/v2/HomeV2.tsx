@@ -202,29 +202,40 @@ export function ThreeStepsV2() {
       </div>
     </section>);
 }
-/** Large screens: one phone stays in view while the three steps scroll past beside it; the screen follows the step. */
+/** Large screens: the picture stays in view while the steps scroll past, and moves side to side with them (left, right,
+ *  left), the text taking the other side. Each step shows a different kind of picture: the phone recording, the web
+ *  editor cutting the video into steps, a real photo of someone taking the quiz on the floor. */
 function StepsStory({ c, lang, reduce }: { c: (typeof THREE)["en"]; lang: Lang; reduce: boolean | null }) {
-  const [at, setAt] = useState(0);
+  const [at, setAt] = useState(0); const right = at === 1;
+  const pics = [
+    <div key="phone" className="dark relative h-full overflow-hidden rounded-[34px] bg-[#111] shadow-[0_50px_90px_-40px_rgb(0_0_0/0.9)] ring-1 ring-white/[.08]" style={{ aspectRatio: "1290 / 2796" }}>
+      <Shot name={`film-${lang}`} alt={c.cards[0][1]} eager /></div>,
+    <div key="desk" className="dark w-full overflow-hidden rounded-[16px] bg-[#0b0b0b] p-[0.7%] shadow-[0_50px_90px_-40px_rgb(0_0_0/0.9),inset_0_0_0_1px_rgb(255_255_255/0.09)]" style={{ aspectRatio: "1440 / 845" }}>
+      <img src={`/v2/desk/cut-${lang}-1440.webp`} srcSet={`/v2/desk/cut-${lang}-1440.webp 1440w, /v2/desk/cut-${lang}-2880.webp 2880w`} sizes="640px" alt={c.cards[1][1]} loading="lazy" decoding="async" className="h-full w-full rounded-[11px] object-cover object-top" /></div>,
+    <div key="photo" className="dark relative h-full overflow-hidden rounded-[28px] bg-[#171717] shadow-[0_50px_90px_-40px_rgb(0_0_0/0.9)]" style={{ aspectRatio: "9 / 10" }}>
+      <img src="/v2/all/role-phone-1000.webp" alt={c.cards[2][1]} loading="lazy" decoding="async" className="h-full w-full object-cover" /></div>,
+  ];
   return (
-    <div className="hidden lg:mt-6 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
-      <div className="sticky top-[calc(var(--header-h)+6vh)] h-[78vh] self-start">
-        <div className="dark relative mx-auto aspect-[1290/2796] h-full overflow-hidden rounded-[34px] bg-[#111] shadow-[0_50px_90px_-40px_rgb(0_0_0/0.9)] ring-1 ring-white/[.08]">
-          {c.cards.map(([shot, h], i) => (
-            <div key={shot} className={`absolute inset-0 transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)] ${i === at ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"}`}>
-              <Shot name={`${shot}-${lang}`} alt={i === at ? h : ""} eager={i === 0} /></div>))}
-        </div>
+    <div className="relative hidden lg:mt-6 lg:block">
+      {/* The picture layer: sticky, sliding between the two halves. */}
+      <div className="pointer-events-none sticky top-[calc(var(--header-h)+7vh)] z-0 h-[72vh]">
+        <m.div className="absolute inset-y-0 w-[50%]" initial={false} animate={{ left: right ? "50%" : "0%" }} transition={{ duration: reduce ? 0 : 0.9, ease: EASE }}>
+          {pics.map((pic, i) => (
+            <div key={i} className={`absolute inset-0 flex items-center justify-center transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)] ${i === at ? "scale-100 opacity-100" : "scale-95 opacity-0"}`}>{pic}</div>))}
+        </m.div>
       </div>
-      <ol>
-        {c.cards.map(([shot, h, p], i) => <StoryStep key={shot} i={i} h={h} p={p} on={i === at} reduce={reduce} onSeen={() => setAt(i)} />)}
-        <li className="pb-[20vh] text-[13px] text-ink-faint">{c.note}</li>
+      {/* The steps scroll over it, each on the side the picture leaves free. */}
+      <ol className="relative z-10 -mt-[72vh]">
+        {c.cards.map(([shot, h, p], i) => <StoryStep key={shot} i={i} h={h} p={p} on={i === at} reduce={reduce} side={i === 1 ? "start" : "end"} onSeen={() => setAt(i)} />)}
+        <li className="pb-[16vh] ps-[56%] text-[13px] text-ink-faint">{c.note}</li>
       </ol>
     </div>);
 }
-function StoryStep({ i, h, p, on, reduce, onSeen }: { i: number; h: string; p: string; on: boolean; reduce: boolean | null; onSeen: () => void }) {
+function StoryStep({ i, h, p, on, reduce, side, onSeen }: { i: number; h: string; p: string; on: boolean; reduce: boolean | null; side: "start" | "end"; onSeen: () => void }) {
   const ref = useRef<HTMLLIElement>(null); const seen = useInView(ref, { margin: "-45% 0px -45% 0px" });
   useEffect(() => { if (seen) onSeen(); }, [seen, onSeen]);
   return (
-    <li ref={ref} className={`flex min-h-[62vh] flex-col justify-center transition-opacity duration-500 ${on || reduce ? "opacity-100" : "opacity-30"}`}>
+    <li ref={ref} className={`flex min-h-[72vh] flex-col justify-center transition-opacity duration-500 ${side === "end" ? "ps-[56%]" : "pe-[56%]"} ${on || reduce ? "opacity-100" : "opacity-25"}`}>
       <p className="text-[14px] tabular-nums text-ink-faint">{String(i + 1).padStart(2, "0")}</p>
       <h3 className="mt-2 text-[clamp(30px,3.2vw,44px)] font-medium leading-[1.08] tracking-[-0.03em] text-ink">{h}</h3>
       <p className="mt-3 max-w-[26rem] text-[18px] leading-[1.6] text-ink-muted">{p}</p>
