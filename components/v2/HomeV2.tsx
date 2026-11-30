@@ -182,147 +182,64 @@ export function ThreeStepsV2() {
     </section>);
 }
 
-/* ---------- From the floor: a sideways row of real-work cards (hands on the job), each with the app's step chip ----------
- * Pictures: the approved hands set (2.0 store visuals) and stills of the site's own clips. Step names are the sample
- * trainings' real step names in the app. */
-const FIELD = {
-  en: { k: "From the floor", h: "Kitchens, hotels, factories.", h2: "Every shift.", note: "Steps from sample trainings.", prev: "Previous", next: "Next",
-    sector: { cafe: "Café", plant: "Production", hotel: "Hotel", rest: "Restaurant" } },
-  tr: { k: "Sahadan", h: "Mutfakta, otelde, fabrikada.", h2: "Her vardiyada.", note: "Örnek eğitimlerden adımlar.", prev: "Önceki", next: "Sonraki",
-    sector: { cafe: "Kafe", plant: "Üretim", hotel: "Otel", rest: "Restoran" } },
+/* ---------- On the floor: each feature where it is used, in a real place ----------
+ * Two large scenes carry the real app screen on the phone in the picture (public/v2/use: the TR/EN screenshot set
+ * into the photo by scratchpad comp.py); the smaller ones are the same kind of place with a person using a device.
+ * Captions sit under the pictures. Only capabilities the app has today. */
+type Use = { img: string; local?: boolean; h: string; p: string };
+const USE: Record<Lang, { k: string; h: string; h2: string; big: [Use, Use]; small: Use[] }> = {
+  en: { k: "On the floor", h: "On the floor,", h2: "where the work happens.",
+    big: [
+      { img: "mount", local: true, h: "The expert films while working", p: "The phone sits on the machine, hands stay on the job. Tap Next when a new step starts; each step is named as you go." },
+      { img: "qr", local: true, h: "Scan the machine, the steps open", p: "Whoever scans the label sees that machine's training. No camera? Type the short code." }],
+    small: [
+      { img: "huddle", h: "Shift briefing", p: "The team watches the new step together before service." },
+      { img: "cafe-opening", h: "First day", p: "A new starter goes through the steps on the tablet with the manager." },
+      { img: "warehouse", h: "In their own language", p: "Captions and step names follow each person's app language." },
+      { img: "hotel-desk", h: "Who is ready", p: "The manager sees readiness by location in the browser." }] },
+  tr: { k: "Sahadan", h: "Sahada,", h2: "işin yapıldığı yerde.",
+    big: [
+      { img: "mount", local: true, h: "Usta çalışırken çeker", p: "Telefon makinede, eller işte. Yeni adım başlayınca İleri'ye dokunur; adımlar çekim sırasında adlandırılır." },
+      { img: "qr", local: true, h: "Makineyi okut, adımlar açılsın", p: "Etiketi okutan kişi o makinenin eğitimini görür. Kamera yoksa kısa kodu yazar." }],
+    small: [
+      { img: "huddle", h: "Vardiya brifingi", p: "Ekip servisten önce yeni adımı birlikte izler." },
+      { img: "cafe-opening", h: "İlk gün", p: "Yeni çalışan adımları yöneticisiyle tablette geçer." },
+      { img: "warehouse", h: "Kendi dilinde", p: "Altyazılar ve adım adları herkesin uygulama dilinde gelir." },
+      { img: "hotel-desk", h: "Kim hazır", p: "Yönetici şube şube hazırlığı tarayıcıdan görür." }] },
 };
-type Sector = keyof typeof FIELD.en.sector;
-const FIELD_CARDS: { img: string; big?: boolean; s: Sector; en: [string, string]; tr: [string, string] }[] = [
-  { img: "latte", big: true, s: "cafe", en: ["Step 3 of 5", "Tilt the cup and pour from the centre"], tr: ["Adım 3 / 5", "Fincanı eğip ortadan dökün"] },
-  { img: "guard", big: true, s: "plant", en: ["Step 2 of 4", "Close and lock the guard"], tr: ["Adım 2 / 4", "Koruyucuyu kapatıp kilitleyin"] },
-  { img: "bed", big: true, s: "hotel", en: ["Step 3 of 5", "Fold the duvet corner and tuck it in"], tr: ["Adım 3 / 5", "Nevresimin köşesini katlayın"] },
-  { img: "chop", big: true, s: "rest", en: ["Step 2 of 3", "Chop the parsley"], tr: ["Adım 2 / 3", "Maydanozu doğrayın"] },
-  { img: "line", s: "plant", en: ["Step 3 of 4", "Start the line"], tr: ["Adım 3 / 4", "Hattı çalıştırın"] },
-  { img: "fryer", big: true, s: "rest", en: ["Step 1 of 3", "Check the fryer oil"], tr: ["Adım 1 / 3", "Fritöz yağını kontrol edin"] },
-  { img: "greens", big: true, s: "rest", en: ["Step 2 of 3", "Wash and prep the greens"], tr: ["Adım 2 / 3", "Yeşillikleri yıkayıp hazırlayın"] },
-  { img: "espresso", s: "cafe", en: ["Step 2 of 4", "Lock the portafilter in"], tr: ["Adım 2 / 4", "Portafiltreyi takın"] },
-  { img: "plate", big: true, s: "rest", en: ["Step 3 of 3", "Plate the main course"], tr: ["Adım 3 / 3", "Ana yemeği tabaklayın"] },
-];
-export function FieldV2() {
-  const { lang } = useLocale(); const c = FIELD[lang]; const reduce = useReducedMotion(); const row = useRef<HTMLUListElement>(null);
-  const go = (dir: 1 | -1) => { const el = row.current; if (!el) return; const card = el.firstElementChild as HTMLElement | null;
-    el.scrollBy({ left: dir * ((card?.offsetWidth ?? 300) + 16) * 2, behavior: reduce ? "auto" : "smooth" }); };
+function UsePic({ u, lang, big }: { u: Use; lang: Lang; big?: boolean }) {
+  const base = u.local ? `/v2/use/${u.img}-${lang}` : `/photos/${u.img}`; const sizes = big ? "(min-width:1024px) 50vw, 100vw" : "(min-width:1024px) 25vw, 50vw";
   return (
-    <section id="field" aria-labelledby="field-h" className="section-y pt-0">
-      <div className="container-x">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div><Ch n="07">{c.k}</Ch><H2 id="field-h" a={c.h} b={c.h2} className="max-w-[22ch]" /></div>
-          <div className="hidden gap-2 md:flex">
-            {([[-1, c.prev, "‹"], [1, c.next, "›"]] as const).map(([d, l, g]) => (
-              <button key={l} type="button" onClick={() => go(d)} aria-label={l} className="grid h-11 w-11 place-items-center rounded-full bg-white/[.06] text-[22px] leading-none text-ink-muted ring-1 ring-white/[.08] transition-colors hover:text-ink">{g}</button>))}
-          </div>
-        </div>
-      </div>
-      {/* Full-bleed row: starts at the content edge, runs off the right side; snaps card by card. */}
-      <ul ref={row} className="no-sb mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto lg:mt-14" style={{ paddingInline: "max(var(--pad-x), calc((100% - var(--container)) / 2))", scrollPaddingInline: "max(var(--pad-x), calc((100% - var(--container)) / 2))" }}>
-        {FIELD_CARDS.map((f, i) => { const [n, step] = f[lang]; return (
-          <m.li key={f.img} {...rise(reduce, Math.min(i, 4))} className="w-[72vw] shrink-0 snap-start sm:w-[42vw] md:w-[30vw] lg:w-[22vw] xl:w-[19vw]">
-            <figure className="dark relative aspect-[3/4] overflow-hidden rounded-[24px] bg-[#171717]">
-              <img src={`/v2/field/${f.img}-480.webp`} srcSet={f.big ? `/v2/field/${f.img}-480.webp 480w, /v2/field/${f.img}-960.webp 960w` : undefined} sizes="(min-width:1024px) 22vw, 72vw"
-                alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] hover:scale-[1.04]" />
-            </figure>
-            {/* The step under the picture, not on it. */}
-            <p className="mt-3 text-[13px] text-ink-faint">{c.sector[f.s]} · {n}</p>
-            <p className="mt-0.5 text-[16px] font-medium leading-snug tracking-[-0.015em] text-ink">{step}</p>
-          </m.li>); })}
-      </ul>
-      <div className="container-x"><p className="mt-6 text-[13px] text-ink-faint">{c.note}</p></div>
-    </section>);
+    <div className={`dark relative overflow-hidden rounded-[24px] bg-[#171717] ${big ? "aspect-[4/3]" : "aspect-[4/5]"}`}>
+      <picture className="absolute inset-0">
+        {!u.local && <source type="image/avif" srcSet={`${base}-800.avif 800w, ${base}-1600.avif 1600w`} sizes={sizes} />}
+        <img src={`${base}-800.webp`} srcSet={`${base}-800.webp 800w, ${base}-1600.webp 1600w`} sizes={sizes} alt="" loading="lazy" decoding="async"
+          className="h-full w-full object-cover" style={u.img === "mount" ? { objectPosition: "38% 50%" } : u.img === "qr" ? { objectPosition: "40% 50%" } : undefined} />
+      </picture>
+    </div>);
 }
-
-/* ---------- In your business: one example day per industry, told as it would happen (after Mitti's stories) ----------
- * Marked as an example scenario: no customer, no numbers. Each beat has a time, what happens, and either a hands-on-the-job
- * picture or a crop of the real app screen for that moment. Only capabilities the app has today. */
-type Beat = { t: string; h: string; p: string; img?: string; shot?: string };
-type Scenario = { tab: string; photo: string; h: string; p: string; beats: [Beat, Beat, Beat] };
-const SCEN: Record<Lang, { k: string; h: string; h2: string; tag: string; list: Scenario[] }> = {
-  en: { k: "In your business", h: "In your business,", h2: "it works like this.", tag: "Example scenario", list: [
-    { tab: "Restaurant", photo: "sec-restoran", h: "New menu on Monday, in every branch.", p: "The chef shows the new dish once. Every branch plates it the same way.", beats: [
-      { t: "Friday, 3 pm", h: "The chef films it", p: "Plates the new dish during prep with a phone. No studio, no script.", img: "plate" },
-      { t: "Friday, 3:20 pm", h: "Steps and a quiz, ready to approve", p: "Chop, cook, plate: each step named and a short quiz drafted. The chef approves and assigns it to the branches.", shot: "steps" },
-      { t: "Monday, 7:30 am", h: "Who is ready, branch by branch", p: "Before opening you see who watched and who passed. Remind the rest with one tap.", shot: "ready" }] },
-    { tab: "Hotel", photo: "sec-otel", h: "The season opens. The new team is ready on day one.", p: "The head housekeeper shows the room once. Everyone learns it in their own language.", beats: [
-      { t: "A week before", h: "The head housekeeper films it", p: "Bed, bathroom, final check, step by step in a sample room.", img: "bed" },
-      { t: "The same day", h: "Everyone in their own language", p: "Captions and step names are translated into each person's app language.", shot: "lang-es" },
-      { t: "Day one", h: "No shadowing needed", p: "New staff prepare the room step by step and replay any step they need.", shot: "lang-en" }] },
-    { tab: "Production", photo: "sec-uretim", h: "A night-shift changeover, without the expert on site.", p: "Your best operator's method stays on the machine.", beats: [
-      { t: "Day shift", h: "The expert films it", p: "Records the changeover on the line, step by step.", shot: "film" },
-      { t: "The same day", h: "A QR label on the machine", p: "Print the label and stick it on the machine. The locking step gets a checkpoint.", shot: "qr" },
-      { t: "2 am", h: "Scan, watch, do", p: "The night shift scans the code. The next step opens only after the guard is locked and its code scanned there.", img: "guard" }] },
-    { tab: "Franchise", photo: "sec-franchise", h: "Head office explains the new drink once. Every store makes it the same.", p: "One standard, every location, from the first cup.", beats: [
-      { t: "Before the launch", h: "Head office films it", p: "The product team films the new drink once.", img: "latte" },
-      { t: "The same day", h: "Watched and checked", p: "Assigned by role and store. Everyone watches the steps and takes a short quiz.", shot: "quiz" },
-      { t: "Launch morning", h: "Who is ready, store by store", p: "See which stores are ready before the doors open.", shot: "ready" }] },
-  ] },
-  tr: { k: "Kendi işinizde", h: "Kendi işinizde", h2: "böyle çalışır.", tag: "Örnek senaryo", list: [
-    { tab: "Restoran", photo: "sec-restoran", h: "Yeni menü pazartesi, bütün şubelerde.", p: "Şef yeni tabağı bir kez gösterir. Her şubede aynı tabak çıkar.", beats: [
-      { t: "Cuma 15:00", h: "Şef çeker", p: "Yeni tabağı hazırlık sırasında telefonla çeker. Stüdyo da senaryo da yok.", img: "plate" },
-      { t: "Cuma 15:20", h: "Adımlar ve quiz onaya hazır", p: "Doğrama, pişirme, tabaklama: her adımın adı ve kısa bir quiz hazır. Şef onaylar, şubelere atar.", shot: "steps" },
-      { t: "Pazartesi 07:30", h: "Kim hazır, şube şube", p: "Açılıştan önce kim izledi, kim geçti görürsünüz. Kalanlara tek dokunuşla hatırlatırsınız.", shot: "ready" }] },
-    { tab: "Otel", photo: "sec-otel", h: "Sezon açılıyor. Yeni ekip ilk gün hazır.", p: "Kat şefi odayı bir kez gösterir. Herkes kendi dilinde öğrenir.", beats: [
-      { t: "Bir hafta önce", h: "Kat şefi çeker", p: "Örnek odada yatak, banyo, son kontrol; adım adım.", img: "bed" },
-      { t: "Aynı gün", h: "Herkes kendi dilinde", p: "Altyazılar ve adım adları herkesin uygulama diline çevrilir.", shot: "lang-es" },
-      { t: "İlk gün", h: "Yanında dolaştırmadan", p: "Yeni görevli odayı adım adım hazırlar, takıldığı adımı yeniden açar.", shot: "lang-tr" }] },
-    { tab: "Üretim", photo: "sec-uretim", h: "Gece vardiyasında kalıp değişimi, usta yanınızda değilken.", p: "En iyi operatörünüzün yöntemi makinenin üstünde durur.", beats: [
-      { t: "Gündüz vardiyası", h: "Usta çeker", p: "Değişimi kendi hattında, adım adım kayda alır.", shot: "film" },
-      { t: "Aynı gün", h: "Makineye QR etiketi", p: "Etiket yazdırılır, makineye yapıştırılır. Kilitleme adımına kontrol noktası konur.", shot: "qr" },
-      { t: "Gece 02:00", h: "Okut, izle, yap", p: "Gece vardiyası kodu okutur. Koruyucu kilitlenip kodu orada okutulmadan sonraki adım açılmaz.", img: "guard" }] },
-    { tab: "Franchise", photo: "sec-franchise", h: "Merkez yeni içeceği bir kez anlatır. Bütün mağazalar aynı yapar.", p: "Tek standart, her şube, ilk fincandan itibaren.", beats: [
-      { t: "Lansmandan önce", h: "Merkez çeker", p: "Ürün ekibi yeni içeceği bir kez çeker.", img: "latte" },
-      { t: "Aynı gün", h: "İzlenir, quizle pekişir", p: "Role ve şubeye göre atanır. Herkes adımları izler, kısa quizi çözer.", shot: "quiz" },
-      { t: "Lansman sabahı", h: "Kim hazır, mağaza mağaza", p: "Kapılar açılmadan hangi mağazanın hazır olduğunu görürsünüz.", shot: "ready" }] },
-  ] },
-};
-/* Screens that exist in one language only are named in full ("lang-es"); the rest take the page language. */
-const shotName = (s: string, lang: Lang) => (s.startsWith("lang-") ? s : `${s}-${lang}`);
-export function ScenariosV2() {
-  const { lang } = useLocale(); const c = SCEN[lang]; const reduce = useReducedMotion(); const [k, setK] = useState(0); const s = c.list[k];
+export function UseV2() {
+  const { lang } = useLocale(); const c = USE[lang]; const reduce = useReducedMotion();
   return (
-    <section id="scenarios" aria-labelledby="scen-h" className="section-y pt-0">
+    <section id="use" aria-labelledby="use-h" className="section-y pt-0">
       <div className="container-x">
-        <Ch n="05">{c.k}</Ch><H2 id="scen-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
-        <div role="tablist" aria-label={c.k} className="mt-10 flex gap-7 overflow-x-auto border-b border-line no-sb">
-          {c.list.map((x, i) => (
-            <button key={x.tab} type="button" role="tab" aria-selected={k === i} onClick={() => setK(i)}
-              className={`relative min-h-11 shrink-0 pb-3 text-[16px] transition-colors ${k === i ? "text-ink" : "text-ink-faint hover:text-ink-muted"}`}>
-              {x.tab}{k === i && <m.span layoutId="scen-tab" className="absolute inset-x-0 -bottom-px h-[2px] bg-ink" />}
-            </button>))}
-        </div>
-        <AnimatePresence mode="wait" initial={false}>
-          <m.div key={`${lang}-${k}`} role="tabpanel" initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.45, ease: EASE }} className="mt-8 grid gap-6 lg:grid-cols-12 lg:gap-10">
-            {/* The day's headline on the industry's own photo. */}
-            <div className="lg:col-span-7">
-            <div className="dark relative aspect-[16/10] overflow-hidden rounded-[28px] bg-[#171717]">
-              <picture className="absolute inset-0"><source type="image/avif" srcSet={`/photos/${s.photo}-800.avif 800w, /photos/${s.photo}-1600.avif 1600w`} sizes="(min-width:1024px) 58vw, 100vw" />
-                <img src={`/photos/${s.photo}-800.webp`} srcSet={`/photos/${s.photo}-800.webp 800w, /photos/${s.photo}-1600.webp 1600w`} sizes="(min-width:1024px) 58vw, 100vw" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" /></picture>
-            </div>
-            <p className="mt-6 text-[13px] text-ink-faint">{c.tag}</p>
-            <h3 className="mt-1.5 max-w-[24ch] text-[clamp(24px,2.4vw,32px)] font-medium leading-[1.15] tracking-[-0.025em] text-ink">{s.h}</h3>
-            <p className="mt-2 max-w-[34rem] text-[16px] leading-[1.6] text-ink-muted">{s.p}</p>
-            </div>
-            {/* The day, beat by beat: time, what happens, and the moment itself. */}
-            <ol className="relative flex flex-col justify-center gap-7 lg:col-span-5 before:absolute before:bottom-10 before:start-[39px] before:top-10 before:w-px before:bg-line">
-              {s.beats.map((b, i) => (
-                <m.li key={b.h} initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE, delay: 0.12 + i * 0.1 }} className="relative flex gap-5">
-                  <div className="dark relative z-10 h-[104px] w-[78px] shrink-0 overflow-hidden rounded-[14px] bg-[#111] ring-1 ring-white/[.1]">
-                    {b.img ? <img src={`/v2/field/${b.img}-480.webp`} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
-                      : <Shot name={shotName(b.shot ?? "", lang)} pos="50% 30%" />}
-                  </div>
-                  <div className="min-w-0 pt-1">
-                    <p className="text-[12.5px] tabular-nums text-ink-faint">{b.t}</p>
-                    <p className="mt-1 text-[18px] font-medium leading-snug tracking-[-0.02em] text-ink">{b.h}</p>
-                    <p className="mt-1.5 text-[15.5px] leading-[1.6] text-ink-muted">{b.p}</p>
-                  </div>
-                </m.li>))}
-            </ol>
-          </m.div>
-        </AnimatePresence>
+        <Ch n="05">{c.k}</Ch><H2 id="use-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
+        <ul className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:mt-14">
+          {c.big.map((u, i) => (
+            <m.li key={u.img} {...rise(reduce, i)} className="min-w-0">
+              <UsePic u={u} lang={lang} big />
+              <p className="mt-5 text-[20px] font-medium leading-snug tracking-[-0.02em] text-ink">{u.h}</p>
+              <p className="mt-1.5 max-w-[34rem] text-[16px] leading-[1.6] text-ink-muted">{u.p}</p>
+            </m.li>))}
+        </ul>
+        <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
+          {c.small.map((u, i) => (
+            <m.li key={u.img} {...rise(reduce, i)} className="min-w-0">
+              <UsePic u={u} lang={lang} />
+              <p className="mt-4 text-[16.5px] font-medium leading-snug tracking-[-0.015em] text-ink">{u.h}</p>
+              <p className="mt-1 text-[15px] leading-[1.55] text-ink-muted">{u.p}</p>
+            </m.li>))}
+        </ul>
       </div>
     </section>);
 }
