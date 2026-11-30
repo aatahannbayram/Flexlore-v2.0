@@ -111,31 +111,56 @@ const LANG = {
   en: { k: "Every language", h: "One standard.", h2: "Every language.", note: "Translated automatically.", auto: "auto-translated" },
   tr: { k: "Her dil", h: "Tek standart.", h2: "Her dilde.", note: "Çeviri otomatik.", auto: "otomatik çeviri" },
 };
-const LANG_ROWS: { code: "en" | "es" | "tr"; flag: string; name: string; line: string }[] = [
-  { code: "en", flag: "us", name: "English", line: "Fold the duvet corner and tuck it in." },
-  { code: "es", flag: "es", name: "Español", line: "Dobla la esquina del edredón y métela bien." },
-  { code: "tr", flag: "tr", name: "Türkçe", line: "Nevresimin köşesini katlayıp şilteye sıkıca yerleştirin." },
+/* One phone plays the step (the hotel clip; phones get the still) while its subtitle turns through the app's languages;
+ * the list beside it lights the one on screen. The lines are the sample step's real translations. */
+const LANG_ROWS: { flag: string; name: string; line: string }[] = [
+  { flag: "tr", name: "Türkçe", line: "Nevresimin köşesini katlayıp şilteye sıkıca yerleştirin." },
+  { flag: "us", name: "English", line: "Fold the duvet corner and tuck it in." },
+  { flag: "es", name: "Español", line: "Dobla la esquina del edredón y métela bien." },
+  { flag: "de", name: "Deutsch", line: "Falte die Ecke der Bettdecke und steck sie gut fest." },
+  { flag: "fr", name: "Français", line: "Pliez le coin de la couette et bordez-la bien." },
 ];
 export function LangV2() {
   const { lang } = useLocale(); const c = LANG[lang]; const reduce = useReducedMotion();
+  const box = useRef<HTMLDivElement>(null); const on = useInView(box, { amount: 0.4 }); const [k, setK] = useState(0); const [wide, setWide] = useState(false);
+  useEffect(() => { setWide(matchMedia("(min-width: 768px)").matches); }, []);
+  useEffect(() => { if (reduce || !on) return; const id = window.setInterval(() => setK((x) => (x + 1) % LANG_ROWS.length), 2600); return () => window.clearInterval(id); }, [reduce, on]);
+  const vid = useRef<HTMLVideoElement>(null);
+  useEffect(() => { const v = vid.current; if (!v) return; if (on) v.play().catch(() => {}); else v.pause(); }, [on]);
+  const r = LANG_ROWS[k];
   return (
     <section id="languages" aria-labelledby="languages-h" className="section-y pt-0">
       <div className="container-x">
         <Ch n="08">{c.k}</Ch><H2 id="languages-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
-        <ol className="mt-10 grid gap-8 sm:mt-14 sm:grid-cols-3 sm:gap-6 lg:gap-10">
-          {LANG_ROWS.map((r, x) => (
-            <m.li key={r.code} {...rise(reduce, x)} className="grid min-w-0 grid-cols-[40%_1fr] items-center gap-5 sm:block">
-              <div className="relative mx-auto aspect-[440/956] w-full max-w-[min(230px,calc((100svh-260px)*0.46))] max-sm:max-w-none" dir="ltr"><Device max label={r.name}><Shot name={`lang-${r.code}`} /></Device></div>
-              <div className="flex min-w-0 items-start gap-3 sm:mx-auto sm:mt-6 sm:max-w-[280px]">
-                <img src={`/flags/${r.flag}.svg`} alt="" width={24} height={24} className="mt-0.5 h-6 w-6 shrink-0 rounded-full object-cover ring-1 ring-line" />
-                <div className="min-w-0">
-                  <p className="text-[17px] font-medium tracking-[-0.02em] text-ink">{r.name}{x > 0 && <span className="ms-2 text-[12.5px] font-normal text-ink-faint">{c.auto}</span>}</p>
-                  <p className="mt-1 text-[15.5px] leading-[1.55] text-ink-muted">“{r.line}”</p>
-                </div>
+        <div ref={box} className="mt-10 grid items-center gap-10 sm:mt-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          {/* The phone, playing the step with its subtitle. */}
+          <div className="relative mx-auto aspect-[440/956] w-[62%] max-w-[270px] md:w-full" dir="ltr">
+            <Device max label={r.name}><div className="absolute inset-0 bg-[#0e0e0e]">
+              <img src="/video/hotel2.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+              {wide && !reduce && <video ref={vid} src="/video/hotel2.mp4" muted loop playsInline preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />}
+              <span className="absolute inset-x-0 bottom-0 h-[45%] bg-[linear-gradient(to_top,rgb(0_0_0/0.85),transparent)]" />
+              <span className="absolute left-[6%] top-[9%] rounded-full bg-[rgb(0_0_0/0.45)] px-[3.5cqw] py-[1.2cqw] text-[4cqw] font-medium text-white/90 backdrop-blur">3/5</span>
+              <div className="absolute inset-x-[7%] bottom-[9%]" aria-live="polite">
+                <AnimatePresence mode="wait" initial={false}>
+                  <m.p key={k} className="text-[6cqw] font-medium leading-[1.3] text-white" initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -6 }} transition={{ duration: 0.35, ease: EASE }}>{r.line}</m.p>
+                </AnimatePresence>
               </div>
-            </m.li>))}
-        </ol>
-        <p className="mt-8 text-[13px] text-ink-faint">{c.note}</p>
+            </div></Device>
+          </div>
+          {/* The languages, the one on screen lit. */}
+          <div>
+            <ul className="grid gap-1.5">
+              {LANG_ROWS.map((x, i) => (
+                <li key={x.flag}><button type="button" onClick={() => setK(i)} aria-pressed={i === k}
+                  className={`flex w-full items-center gap-3 rounded-[14px] px-3 py-2.5 text-start transition-colors duration-300 ${i === k ? "bg-[var(--card)]" : "hover:bg-white/[.03]"}`}>
+                  <img src={`/flags/${x.flag}.svg`} alt="" width={24} height={24} className="h-6 w-6 shrink-0 rounded-full object-cover ring-1 ring-line" />
+                  <span className={`text-[17px] font-medium tracking-[-0.015em] transition-colors ${i === k ? "text-ink" : "text-ink-faint"}`}>{x.name}</span>
+                  {i > 0 && <span className="ms-auto text-[12.5px] text-ink-faint">{c.auto}</span>}
+                </button></li>))}
+            </ul>
+            <p className="mt-6 ps-3 text-[13px] text-ink-faint">{c.note}</p>
+          </div>
+        </div>
       </div>
     </section>);
 }
@@ -159,7 +184,7 @@ export function ThreeStepsV2() {
     <section id="how" aria-labelledby="three-h" className="section-y scroll-mt-[var(--header-h)]">
       <div className="container-x">
         <Ch n="02">{c.k}</Ch><H2 id="three-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
-        <ol className="mt-10 grid gap-8 sm:mt-12 sm:grid-cols-3 sm:gap-6 lg:mt-16 lg:gap-10">
+        <ol className="mt-10 grid gap-8 sm:mt-12 sm:grid-cols-3 sm:gap-6 lg:hidden">
           {c.cards.map(([shot, h, p], i) => (
             <m.li key={shot} {...rise(reduce, i)} className="grid min-w-0 grid-cols-[40%_1fr] items-center gap-5 sm:block">
               <div className="dark relative mx-auto aspect-[1290/2796] w-full max-w-[min(280px,calc((100svh-200px)*0.4614))] max-sm:max-w-none max-sm:rounded-[20px] overflow-hidden rounded-[30px] bg-[#111] shadow-[0_40px_80px_-40px_rgb(0_0_0/0.9)] ring-1 ring-white/[.08]">
@@ -172,9 +197,38 @@ export function ThreeStepsV2() {
               </div>
             </m.li>))}
         </ol>
-        <p className="mt-8 text-center text-[13px] text-ink-faint">{c.note}</p>
+        <p className="mt-8 text-center text-[13px] text-ink-faint lg:hidden">{c.note}</p>
+        <StepsStory c={c} lang={lang} reduce={reduce} />
       </div>
     </section>);
+}
+/** Large screens: one phone stays in view while the three steps scroll past beside it; the screen follows the step. */
+function StepsStory({ c, lang, reduce }: { c: (typeof THREE)["en"]; lang: Lang; reduce: boolean | null }) {
+  const [at, setAt] = useState(0);
+  return (
+    <div className="hidden lg:mt-6 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+      <div className="sticky top-[calc(var(--header-h)+6vh)] h-[78vh] self-start">
+        <div className="dark relative mx-auto aspect-[1290/2796] h-full overflow-hidden rounded-[34px] bg-[#111] shadow-[0_50px_90px_-40px_rgb(0_0_0/0.9)] ring-1 ring-white/[.08]">
+          {c.cards.map(([shot, h], i) => (
+            <div key={shot} className={`absolute inset-0 transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)] ${i === at ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"}`}>
+              <Shot name={`${shot}-${lang}`} alt={i === at ? h : ""} eager={i === 0} /></div>))}
+        </div>
+      </div>
+      <ol>
+        {c.cards.map(([shot, h, p], i) => <StoryStep key={shot} i={i} h={h} p={p} on={i === at} reduce={reduce} onSeen={() => setAt(i)} />)}
+        <li className="pb-[20vh] text-[13px] text-ink-faint">{c.note}</li>
+      </ol>
+    </div>);
+}
+function StoryStep({ i, h, p, on, reduce, onSeen }: { i: number; h: string; p: string; on: boolean; reduce: boolean | null; onSeen: () => void }) {
+  const ref = useRef<HTMLLIElement>(null); const seen = useInView(ref, { margin: "-45% 0px -45% 0px" });
+  useEffect(() => { if (seen) onSeen(); }, [seen, onSeen]);
+  return (
+    <li ref={ref} className={`flex min-h-[62vh] flex-col justify-center transition-opacity duration-500 ${on || reduce ? "opacity-100" : "opacity-30"}`}>
+      <p className="text-[14px] tabular-nums text-ink-faint">{String(i + 1).padStart(2, "0")}</p>
+      <h3 className="mt-2 text-[clamp(30px,3.2vw,44px)] font-medium leading-[1.08] tracking-[-0.03em] text-ink">{h}</h3>
+      <p className="mt-3 max-w-[26rem] text-[18px] leading-[1.6] text-ink-muted">{p}</p>
+    </li>);
 }
 
 /* ---------- AI: what it does for you, shown working (2026-11-30) ----------
