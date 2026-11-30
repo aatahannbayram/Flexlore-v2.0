@@ -14,7 +14,7 @@ const HERO: Record<string, HeroCopy> = {
     sub: "İşi en iyi yapan kişinin yöntemini bir kez kaydedin. Flexlore onu adım adım video eğitime dönüştürür, her şubede kimin hazır olduğunu gösterir." },
 };
 import { WhyV3, SectorsV3, CasesV3, EndV3 } from "./v3/Home";
-import { ThreeStepsV2, CreateV2, PlatformV2, ScenariosV2, QrV2, FieldV2, LangV2 } from "./v2/HomeV2";
+import { ThreeStepsV2, CreateV2, PlatformV2, ScenariosV2, QrV2, LangV2 } from "./v2/HomeV2";
 import { useLocale } from "./i18n/LocaleProvider";
 import { VideoPause } from "./ui/SmartVideo";
 
@@ -35,8 +35,8 @@ export default function SiteV2() {
       <VideoPause.Provider value={paused}>
         <main id="main" lang={locale} className="home-v3">
           <HeroV3 copy={HERO[locale]} calm><TrustStrip as="div" lang={locale} label={d.trust.programs} /></HeroV3>
-          <WhyV3 n="01" /><ThreeStepsV2 /><CreateV2 /><PlatformV2 /><ScenariosV2 /><QrV2 /><FieldV2 /><LangV2 />
-          <SectorsV3 n="09" /><CasesV3 n="10" soon={false} /><EndV3 />
+          <WhyV3 n="01" /><ThreeStepsV2 /><CreateV2 /><PlatformV2 /><ScenariosV2 /><QrV2 /><LangV2 />
+          <SectorsV3 n="08" /><CasesV3 n="09" soon={false} /><EndV3 />
         </main>
       </VideoPause.Provider>
       <Footer />

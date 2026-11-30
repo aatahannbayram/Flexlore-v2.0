@@ -60,12 +60,6 @@ function StageSection({ id, n, k, h, h2, rows, stages, device, note }: { id: str
               {rows.map((_, x) => <span key={x} className="h-[3px] w-7 overflow-hidden rounded-full bg-white/20 md:w-10">
                 <span key={`${i}-${run}`} className="block h-full origin-left rounded-full bg-white/80 rtl:origin-right" style={x < i ? { transform: "none" } : x === i ? (run ? { animation: "barfill 6s linear both" } : { transform: "none" }) : { transform: "scaleX(0)" }} /></span>)}
             </div>
-            <AnimatePresence mode="wait" initial={false}>
-              <m.div key={i} initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -6 }} transition={{ duration: 0.35, ease: EASE }}
-                className={`${glass} absolute start-3 top-3 z-10 flex w-max max-w-[calc(100%-4.5rem)] items-center gap-2 !rounded-full px-3.5 py-1.5 text-[13px] font-medium text-white md:start-5 md:top-5`}>
-                <span className="truncate">{rows[i].chip}</span>
-              </m.div>
-            </AnimatePresence>
           </m.div>
           {/* The rows, as the live "how it works" list: quiet rows on a rail, the open one lifts onto a card. */}
           <div className="flex min-w-0 flex-col lg:col-span-5">
@@ -81,7 +75,7 @@ function StageSection({ id, n, k, h, h2, rows, stages, device, note }: { id: str
                       <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[12.5px] font-medium transition-colors duration-300 ${act ? "bg-white/[.08] text-ink-muted" : "text-ink-faint"}`}>{r.tag}</span>
                     </span>
                     <span aria-hidden={!act} className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[var(--ease-out-expo)] ${act ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                      <span className="overflow-hidden"><span className="grid ps-9 pt-1.5 text-[14.5px] leading-[1.6] text-ink-muted">
+                      <span className="overflow-hidden"><span className="grid ps-9 pt-1.5 text-[16px] leading-[1.6] text-ink-muted">
                         {rows.map((o, j) => <span key={j} aria-hidden={j !== x} className={`[grid-area:1/1] ${j === x ? "" : "invisible"}`}>{o.p}</span>)}</span></span>
                     </span>
                   </button>
@@ -132,7 +126,7 @@ export function LangV2() {
   return (
     <section id="languages" aria-labelledby="languages-h" className="section-y pt-0">
       <div className="container-x">
-        <Ch n="08">{c.k}</Ch><H2 id="languages-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
+        <Ch n="07">{c.k}</Ch><H2 id="languages-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
         <ol className="mt-10 grid gap-8 sm:mt-14 sm:grid-cols-3 sm:gap-6 lg:gap-10">
           {LANG_ROWS.map((r, x) => (
             <m.li key={r.code} {...rise(reduce, x)} className="grid min-w-0 grid-cols-[40%_1fr] items-center gap-5 sm:block">
@@ -141,7 +135,7 @@ export function LangV2() {
                 <img src={`/flags/${r.flag}.svg`} alt="" width={24} height={24} className="mt-0.5 h-6 w-6 shrink-0 rounded-full object-cover ring-1 ring-line" />
                 <div className="min-w-0">
                   <p className="text-[17px] font-medium tracking-[-0.02em] text-ink">{r.name}{x > 0 && <span className="ms-2 text-[12.5px] font-normal text-ink-faint">{c.auto}</span>}</p>
-                  <p className="mt-1 text-[14.5px] leading-[1.55] text-ink-muted">“{r.line}”</p>
+                  <p className="mt-1 text-[15.5px] leading-[1.55] text-ink-muted">“{r.line}”</p>
                 </div>
               </div>
             </m.li>))}
@@ -179,7 +173,7 @@ export function ThreeStepsV2() {
               <div className="min-w-0 sm:mx-auto sm:mt-6 sm:max-w-[300px]">
                 <p className="text-[13px] tabular-nums text-ink-faint">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-1 text-[22px] font-medium leading-tight tracking-[-0.025em] text-ink">{h}</h3>
-                <p className="mt-2 text-[15px] leading-[1.6] text-ink-muted">{p}</p>
+                <p className="mt-2 text-[16px] leading-[1.6] text-ink-muted">{p}</p>
               </div>
             </m.li>))}
         </ol>
@@ -307,9 +301,9 @@ export function ScenariosV2() {
             <div className="dark relative aspect-[16/10] overflow-hidden rounded-[28px] bg-[#171717]">
               <picture className="absolute inset-0"><source type="image/avif" srcSet={`/photos/${s.photo}-800.avif 800w, /photos/${s.photo}-1600.avif 1600w`} sizes="(min-width:1024px) 58vw, 100vw" />
                 <img src={`/photos/${s.photo}-800.webp`} srcSet={`/photos/${s.photo}-800.webp 800w, /photos/${s.photo}-1600.webp 1600w`} sizes="(min-width:1024px) 58vw, 100vw" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" /></picture>
-              <span className={`${glass} absolute start-5 top-5 !rounded-full px-3 py-1 text-[12.5px] font-medium text-white`}>{c.tag}</span>
             </div>
-            <h3 className="mt-6 max-w-[24ch] text-[clamp(24px,2.4vw,32px)] font-medium leading-[1.15] tracking-[-0.025em] text-ink">{s.h}</h3>
+            <p className="mt-6 text-[13px] text-ink-faint">{c.tag}</p>
+            <h3 className="mt-1.5 max-w-[24ch] text-[clamp(24px,2.4vw,32px)] font-medium leading-[1.15] tracking-[-0.025em] text-ink">{s.h}</h3>
             <p className="mt-2 max-w-[34rem] text-[16px] leading-[1.6] text-ink-muted">{s.p}</p>
             </div>
             {/* The day, beat by beat: time, what happens, and the moment itself. */}
@@ -323,7 +317,7 @@ export function ScenariosV2() {
                   <div className="min-w-0 pt-1">
                     <p className="text-[12.5px] tabular-nums text-ink-faint">{b.t}</p>
                     <p className="mt-1 text-[18px] font-medium leading-snug tracking-[-0.02em] text-ink">{b.h}</p>
-                    <p className="mt-1.5 text-[14.5px] leading-[1.55] text-ink-muted">{b.p}</p>
+                    <p className="mt-1.5 text-[15.5px] leading-[1.6] text-ink-muted">{b.p}</p>
                   </div>
                 </m.li>))}
             </ol>
@@ -359,7 +353,7 @@ export function PlatformV2() {
   const view = (x: number) => x === 0 ? (
       <div className="absolute inset-0 flex items-center justify-center gap-[3%] px-[5%] pt-[6%]" dir="ltr">
         <div className="w-full overflow-hidden rounded-[14px] bg-[#0b0b0b] p-[0.6%] shadow-[0_50px_80px_-30px_rgb(0_0_0/0.8),inset_0_0_0_1px_rgb(255_255_255/0.08)] md:w-[72%]" style={{ aspectRatio: "1440 / 845" }}>
-          <img src={`/v2/desk/ready-${lang}-1440.webp`} srcSet={`/v2/desk/ready-${lang}-1440.webp 1440w, /v2/desk/ready-${lang}-2880.webp 2880w`} sizes="(min-width:1024px) 900px, 90vw" alt={c.cards[0][0]} loading="lazy" decoding="async" className="h-full w-full rounded-[10px] object-cover object-left-top" /></div>
+          <img src={`/v2/desk/ready-${lang}-1440.webp`} srcSet={`/v2/desk/ready-${lang}-1440.webp 1440w, /v2/desk/ready-${lang}-2880.webp 2880w`} sizes="(min-width:1024px) 900px, 90vw" alt={c.cards[0][0]} loading="lazy" decoding="async" className="h-full w-full origin-top-left scale-[1.28] rounded-[10px] object-cover object-left-top" /></div>
         <div className="relative hidden h-[72%] shrink-0 rounded-[13%/6%] shadow-[0_40px_70px_-25px_rgb(0_0_0/0.85)] md:block" style={{ aspectRatio: "440 / 956" }}>
           <Device max label={c.cards[2][0]}><Shot name={`list-${lang}`} eager /></Device></div>
       </div>)
@@ -374,7 +368,6 @@ export function PlatformV2() {
           {near && <div className={`absolute inset-0 ${reduce ? "" : "stage-zoom"}`}><StagePhoto n="how-franchise" /></div>}
           <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_70%_75%_at_50%_55%,rgb(16_16_16/0.15)_0%,rgb(16_16_16/0.65)_100%)]" />
           {near && <AnimatePresence initial={false}><m.div key={i} className="absolute inset-0" initial={{ opacity: 0, y: reduce ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.55, ease: EASE }}>{view(i)}</m.div></AnimatePresence>}
-          <div className={`${glass} absolute start-3 top-3 z-10 !rounded-full px-3.5 py-1.5 text-[13px] font-medium text-white md:start-5 md:top-5`}>{c.cards[i][2]}</div>
         </m.div>
         <div role="tablist" aria-label={c.k} className="mt-4 grid grid-cols-2 gap-2 md:mt-5 lg:grid-cols-4 lg:gap-3">
           {c.cards.map(([h, p], x) => { const Icon = PLAT_ICON[x]; const act = i === x; const live = x !== 0 || WEB_LIVE; return (
@@ -385,7 +378,7 @@ export function PlatformV2() {
                 {!live && <span className="rounded-full bg-white/[.08] px-2.5 py-0.5 text-[12px] font-medium text-ink-muted">{c.soon}</span>}
               </span>
               <span className={`mt-4 block text-[17px] font-medium tracking-[-0.02em] md:text-[18px] ${act ? "text-ink" : "text-ink-muted"}`}>{h}</span>
-              <span className="mt-1 hidden text-[14px] leading-[1.55] text-ink-muted sm:block">{p}</span>
+              <span className="mt-1 hidden text-[15px] leading-[1.55] text-ink-muted sm:block">{p}</span>
             </button>); })}
         </div>
       </div>
@@ -430,7 +423,7 @@ export function CreateV2() {
                   <span className={`text-[18px] font-medium tracking-[-0.02em] ${act ? "text-ink" : "text-ink-faint"}`}>{h}</span>
                 </span>
                 <span className={`grid transition-[grid-template-rows,opacity] duration-500 ${act ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                  <span className="overflow-hidden"><span className="block ps-8 pt-1.5 text-[14.5px] leading-[1.6] text-ink-muted">{p}</span>
+                  <span className="overflow-hidden"><span className="block ps-8 pt-1.5 text-[16px] leading-[1.6] text-ink-muted">{p}</span>
                     <span aria-hidden="true" className="ms-8 mt-3 block h-[2px] overflow-hidden rounded-full bg-white/10">
                       {act && <span key={`${i}-${run}`} className="block h-full origin-left rounded-full bg-white/80 rtl:origin-right" style={run ? { animation: "barfill 7s linear both" } : { transform: "none" }} />}</span></span>
                 </span>
