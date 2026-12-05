@@ -48,6 +48,7 @@
   .bad-only { display:none; }
   .bad .ok-only { display:none !important; }
   .bad .bad-only { display:block; }
+  html.checking main { visibility:hidden; }
 </style>
 </head>
 <body>
@@ -108,6 +109,22 @@
   if (!ok) { document.body.className = "bad"; return; }
   var pretty = raw.slice(0, 4) + "-" + raw.slice(4);
   document.getElementById("code").textContent = pretty;
+
+  // A job the manager made public plays right in the browser (app.flexlore.com/q/, FLE-218): go there.
+  // check=1 only asks; the web viewer counts the scan. Any failure or a slow answer keeps this page.
+  if (window.fetch) {
+    document.documentElement.className += " checking";
+    var shown = false;
+    var show = function () { if (!shown) { shown = true; document.documentElement.className = document.documentElement.className.replace(" checking", ""); } };
+    setTimeout(show, 2500);
+    fetch("https://api.flexlore.com/qr/api/public/" + raw + "/?check=1", { credentials: "omit" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (body) {
+        if (body && body.data && body.data.public) {
+          location.replace("https://app.flexlore.com/q/" + raw);
+        } else { show(); }
+      }, show);
+  }
 
   // Android: open the app straight from here (it handles www.flexlore.com/q/), or the Play Store if it is missing.
   var open = document.getElementById("open");
