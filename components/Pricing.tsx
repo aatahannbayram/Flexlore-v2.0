@@ -90,7 +90,6 @@ export default function Pricing() {
   const [mPlan, setMPlan] = useState("proplus"); const [mAll, setMAll] = useState(false);
   const renderPlan = (p: (typeof PLANS)[number], mobile = false) => { const id = p.id; const rec = !!p.featured; const pr = yearly ? p.yearly : p.monthly; const save = yearly ? savePct(p) : null;
             const amt = pr && p.monthly && yearly && save ? (num(p.monthly.now) - num(pr.now)) * 12 : 0;
-            const checkout = (yearly ? (p as { checkoutYearly?: string | null }).checkoutYearly : p.checkout) ?? null;
             const pts = P.points[id] ?? []; const prev = prevOf[id]; const fair = P.fair && (pts.some(isUnl) || id === "enterprise");
             return (
             <li key={id} id={mobile ? undefined : `plan-${id}`} className="relative flex list-none flex-col">
@@ -113,7 +112,7 @@ export default function Pricing() {
               <div className="mt-3">
                 {id === "enterprise"
                   ? <a href="#quote" onClick={() => setLead("enterprise")} className={K.pillLight}>{P.entCta}<ArrowRight size={14} aria-hidden="true" className="rtl:-scale-x-100" /></a>
-                  : <GetApp checkout={checkout} label={id === "free" ? c.start : c.choose} cls={rec ? K.pillAccent : K.pillDark} />}
+                  : <GetApp plan={id} yearly={yearly} label={id === "free" ? c.start : c.choose} cls={rec ? K.pillAccent : K.pillDark} />}
               </div>
               <p className="mt-2.5 min-h-5 text-center text-[13px] text-[#737373]">{amt > 0 ? (P.saveAmt
                 ? (() => { const [a, b] = P.saveAmt.split("{amt}"); return <>{a}<b className="font-medium text-[#FAFAFA]">{money(amt)}</b>{b}</>; })()

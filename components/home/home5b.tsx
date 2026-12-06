@@ -9,7 +9,6 @@ import { AnimatePresence, m, useInView, useReducedMotion } from "framer-motion";
 import { SITE, PLANS, savePct } from "../config";
 import { useLocale, fmt } from "../i18n/LocaleProvider";
 import { COMPARE5 } from "../i18n/extra";
-import { StoreButtons } from "../Icons";
 import { SmartVideo } from "../ui/SmartVideo";
 import { QUOTE } from "../pages/copy-quote";
 import { EASE } from "../ui/Reveal";
@@ -101,15 +100,14 @@ export function BillingSwitch({ yearly, setYearly, id }: { yearly: boolean; setY
     </div>);
 }
 const PLAN_IC: Record<string, Ic> = { free: Sparkle, pro: Lightning, proplus: Users, enterprise: Buildings };
-/* Plans are bought in the app (or through a Stripe link once set). Phones go straight to their store; on a desktop the
-   button opens a small panel with both store badges, so nobody lands on the same price cards again. */
-export function GetApp({ checkout, label, cls }: { checkout: string | null; label: string; cls: string }) {
-  const { lang } = useLocale(); const [open, setOpen] = useState(false); const box = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (!open) return; const off = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); }; document.addEventListener("mousedown", off); return () => document.removeEventListener("mousedown", off); }, [open]);
-  const go = (e: React.MouseEvent) => { if (checkout) return; e.preventDefault(); const ua = navigator.userAgent;
-    if (/iPhone|iPad|iPod/i.test(ua)) window.location.href = SITE.appStore; else if (/Android/i.test(ua)) window.location.href = SITE.googlePlay; else setOpen((o) => !o); };
-  return (<div ref={box} className="relative"><a href={checkout ?? SITE.appStore} onClick={go} aria-expanded={checkout ? undefined : open} className={cls}>{label}<ArrowRight size={14} aria-hidden="true" className="rtl:-scale-x-100" /></a>
-    {open && <div className="absolute inset-x-0 top-full z-20 mt-2 flex flex-col items-center gap-2 rounded-[18px] bg-surface-1 p-3"><StoreButtons small lang={lang} /></div>}</div>);
+/* Paid plans are bought at app.flexlore.com: the plan page opens Stripe checkout for the chosen plan and billing,
+   after sign-in or a new account if needed. Free starts in the app: phones go to their store, a desktop to the web app. */
+export function GetApp({ plan, yearly, label, cls }: { plan: string; yearly: boolean; label: string; cls: string }) {
+  const free = plan === "free";
+  const href = free ? `${SITE.login}/sign-in` : `${SITE.login}/upgrade?plan=${plan}&interval=${yearly ? "year" : "month"}&go=1`;
+  const go = (e: React.MouseEvent) => { if (!free) return; const ua = navigator.userAgent;
+    if (/iPhone|iPad|iPod/i.test(ua)) { e.preventDefault(); window.location.href = SITE.appStore; } else if (/Android/i.test(ua)) { e.preventDefault(); window.location.href = SITE.googlePlay; } };
+  return <a href={href} onClick={go} className={cls}>{label}<ArrowRight size={14} aria-hidden="true" className="rtl:-scale-x-100" /></a>;
 }
 export function PlanCard({ id, yearly, full = false, className = "" }: { id: string; yearly: boolean; full?: boolean; className?: string }) {
   const lh = useHref();
@@ -118,7 +116,6 @@ export function PlanCard({ id, yearly, full = false, className = "" }: { id: str
   const users: Record<string, string> = { free: "3", pro: "10", proplus: "30" };
   const pts = full ? d.pricingPage.points[id as keyof typeof d.pricingPage.points] : c.feats[id as keyof typeof c.feats];
   const prev = { pro: "free", proplus: "pro", enterprise: "proplus" }[id as "pro"] as keyof typeof c.plans | undefined;
-  const checkout = (yearly ? (p as { checkoutYearly?: string | null }).checkoutYearly : p.checkout) ?? null;
   const reduce = useReducedMotion();
   const q = QUOTE[locale];
   const num = (x: string) => parseFloat(x.replace(/[^0-9.]/g, ""));
@@ -150,7 +147,7 @@ export function PlanCard({ id, yearly, full = false, className = "" }: { id: str
         <p className="mt-5 min-h-[42px] text-[14px] leading-snug text-ink-muted">{forWho}</p>
         {id === "enterprise"
           ? <a href={lh("/pricing/#quote")} className="btn mt-6 !h-12 w-full !bg-[#F4F0EB] !text-[#111] hover:!bg-white">{q.cta}<ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover/plan:translate-x-0.5 rtl:-scale-x-100" /></a>
-          : <GetApp checkout={checkout} label={id === "free" ? c.start : c.choose} cls={`btn mt-6 !h-12 w-full ${rec ? "!bg-[#F4F0EB] !text-[#111] hover:!bg-white" : "btn-secondary"}`} />}
+          : <GetApp plan={id} yearly={yearly} label={id === "free" ? c.start : c.choose} cls={`btn mt-6 !h-12 w-full ${rec ? "!bg-[#F4F0EB] !text-[#111] hover:!bg-white" : "btn-secondary"}`} />}
         <div className="mt-6 border-t border-white/[.07] pt-5">
           <p className="min-h-5 text-[13px] text-ink-faint">{prev ? fmt(c.plus, { plan: c.plans[prev][0] }) : ""}</p>
           <ul className="mt-3 space-y-2.5 text-[14.5px]">{pts.map((f) => <li key={f} className="flex items-start gap-2.5 text-ink-muted"><Check size={15} aria-hidden="true" className="mt-0.5 shrink-0 text-ink" />{f}</li>)}</ul>
