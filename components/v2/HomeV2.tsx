@@ -578,7 +578,7 @@ const EXT = {
     tabs: [["record", "Record once", "Do the task once. Every click becomes a step with a screenshot."],
       ["hint", "Show me", "It points to the next button and picks up where they left off."],
       ["ask", "Ask from any page", "Select text, right-click, Ask Flexlore."]] },
-  tr: { k: "Chrome eklentisi", soon: "Yakında", h: "Bana göster,", h2: "işin yapıldığı sayfada.", note: "Yalnızca izin verdiğiniz sitelerde çalışır.",
+  tr: { k: "Chrome uzantısı", soon: "Yakında", h: "Bana göster,", h2: "işin yapıldığı sayfada.", note: "Yalnızca izin verdiğiniz sitelerde çalışır.",
     tabs: [["record", "Bir kez kaydedin", "İşi bir kez yapın, her tıklama ekran görüntülü bir adım olur."],
       ["hint", "Bana göster", "Sıradaki düğmeyi gösterir, kaldığı yerden devam ettirir."],
       ["ask", "Her sayfadan sorun", "Metni seçin, sağ tıklayın, Flexlore'a sorun."]] },
