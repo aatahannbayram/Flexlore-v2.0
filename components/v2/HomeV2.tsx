@@ -11,7 +11,8 @@ import { Device } from "../AppScreens";
 import { Ch, H2 } from "../v3/Home";
 import { rise } from "../v3/Top";
 import { EASE } from "../ui/Reveal";
-import { Check, DeviceMobile, DeviceTablet, FilePdf, ListChecks, Monitor, Pause, PencilSimple, Play, QrCode, Scissors, Translate } from "../ui/icons";
+import { ArrowRight, Browser, ChartBar, ChatCircle, Check, DeviceMobile, DeviceTablet, Eye, FilePdf, Lightning, ListChecks, Monitor, Pause, PencilSimple, Play, PlugsConnected, QrCode, Scissors, Translate, UsersThree } from "../ui/icons";
+import Link from "../i18n/Link";
 import { Shot } from "./Shot";
 
 type Lang = "en" | "tr";
@@ -410,8 +411,8 @@ export function UseV2() {
  * they read as one shoot. All screens on the same training (Alerjen yönetimi). Captions under the photos; the learner's
  * notifications arrive one by one over the frontline photo. */
 const ROLES = {
-  en: [["tablet", "Branch managers", "Show the team on a tablet."], ["phone", "Frontline team", "Take the quiz on their phone."], ["desk", "Head office", "See every location on one screen."]],
-  tr: [["tablet", "Şube yöneticisi", "Ekibine tabletten gösterir."], ["phone", "Saha ekibi", "Quizi telefonunda çözer."], ["desk", "Merkez ofis", "Her şubeyi tek ekranda görür."]],
+  en: [["tablet", "Branch managers", "Show the team on a tablet."], ["phone", "Frontline team", "Take the quiz on their phone."], ["desk", "Head office", "Every location on one screen, on the web or Mac."]],
+  tr: [["tablet", "Şube yöneticisi", "Ekibine tabletten gösterir."], ["phone", "Saha ekibi", "Quizi telefonunda çözer."], ["desk", "Merkez ofis", "Her şubeyi tek ekranda görür, web'de ya da Mac'te."]],
 } as const;
 function Roles({ lang, reduce, toast }: { lang: Lang; reduce: boolean | null; toast: React.ReactNode }) {
   const src = (k: string) => k === "tablet" ? ["role-tablet", 900, 1600] as const : k === "phone" ? ["role-phone", 600, 1000] as const : [`role-desk-${lang}`, 600, 1000] as const;
@@ -439,10 +440,10 @@ function Roles({ lang, reduce, toast }: { lang: Lang; reduce: boolean | null; to
 export const WEB_LIVE = true; // Ata 2026-11-30: the web workspace opens with the new site.
 const PLAT = {
   en: { alt: "Flexlore on a computer, a tablet and a phone: readiness, the training and its quiz", k: "One platform", h: "Every screen.", h2: "Every shift.", soon: "Coming soon", now: "now",
-    cards: [["Computer", "Library, assignments, readiness."], ["Tablet", "Full screen at the station."], ["Phone", "iPhone and Android."], ["QR label", "One scan, the right steps."]],
+    cards: [["Computer", "Web app and Mac app."], ["Tablet", "Full screen at the station."], ["Phone", "iPhone and Android."], ["QR label", "One scan, the right steps."]],
     notes: [["New training: Allergen handling", "Added to the Kitchen folder."], ["Your quiz is ready: Allergen handling", "You watched every step."], ["You passed", "You're ready for Allergen handling."]] },
   tr: { alt: "Flexlore bilgisayarda, tablette ve telefonda: hazırlık, eğitim ve quizi", k: "Tek platform", h: "Her ekranda.", h2: "Her vardiyada.", soon: "Yakında", now: "şimdi",
-    cards: [["Bilgisayar", "Kütüphane, atama, hazırlık."], ["Tablet", "İstasyonda tam ekran."], ["Telefon", "iPhone ve Android."], ["QR etiket", "Tek okutma, doğru adımlar."]],
+    cards: [["Bilgisayar", "Web ve Mac uygulaması."], ["Tablet", "İstasyonda tam ekran."], ["Telefon", "iPhone ve Android."], ["QR etiket", "Tek okutma, doğru adımlar."]],
     notes: [["Yeni eğitim: Alerjen yönetimi", "Mutfak klasörüne eklendi."], ["Quizin hazır: Alerjen yönetimi", "Tüm adımları izledin."], ["Geçtin", "Artık Alerjen yönetimi için hazırsın."]] },
 };
 const PLAT_ICON = [Monitor, DeviceTablet, DeviceMobile, QrCode];
@@ -495,6 +496,28 @@ export function PlatformV2() {
     </section>);
 }
 
+/** The tab list CreateV2 and ExtV2 share: icon + title, the open one shows its line and a bar that fills while it plays. */
+function TabRail({ label, tabs, icons, i, run, ms, note, onPick }: { label: string; tabs: readonly (readonly string[])[];
+  icons: readonly (typeof Scissors)[]; i: number; run: boolean; ms: number; note: string; onPick: (x: number) => void }) {
+  return (
+    <div role="tablist" aria-label={label} className="flex flex-col gap-1 lg:col-span-4">
+      {tabs.map(([key, h, p], x) => { const Icon = icons[x]; const act = i === x; return (
+        <button key={key} type="button" role="tab" aria-selected={act} onClick={() => onPick(x)}
+          className={`rounded-[18px] px-4 py-3.5 text-start transition-colors duration-300 md:px-5 ${act ? "bg-[var(--card)]" : "hover:bg-white/[.03]"}`}>
+          <span className="flex items-center gap-3">
+            <Icon size={20} aria-hidden="true" className={act ? "text-ink" : "text-ink-faint"} />
+            <span className={`text-[18px] font-medium tracking-[-0.02em] ${act ? "text-ink" : "text-ink-faint"}`}>{h}</span>
+          </span>
+          <span className={`grid transition-[grid-template-rows,opacity] duration-500 ${act ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+            <span className="overflow-hidden"><span className="block ps-8 pt-1.5 text-[16px] leading-[1.6] text-ink-muted">{p}</span>
+              <span aria-hidden="true" className="ms-8 mt-3 block h-[2px] overflow-hidden rounded-full bg-white/10">
+                {act && <span key={`${i}-${run}`} className="block h-full origin-left rounded-full bg-white/80 rtl:origin-right" style={run ? { animation: `barfill ${ms / 1000}s linear both` } : { transform: "none" }} />}</span></span>
+          </span>
+        </button>); })}
+      <p className="mt-4 ps-4 text-[13px] leading-[1.5] text-ink-faint md:ps-5">{note}</p>
+    </div>);
+}
+
 /* ---------- Whatever you have becomes a training: video, PDF or a few sentences (web workspace) ----------
  * Truth (web app on test, 2026-11-30): each path gives a draft of steps; nothing enters the training until the manager
  * reviews it ("I reviewed" tick). Screens: real captures with sample data, cropped above the sidebar's sample account. */
@@ -524,22 +547,7 @@ export function CreateV2() {
       <div className="container-x" ref={ref}>
         <Ch n="04">{c.k}</Ch><H2 id="create-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
         <div className="mt-8 grid gap-5 md:mt-12 lg:grid-cols-12 lg:items-center lg:gap-10">
-          <div role="tablist" aria-label={c.k} className="flex flex-col gap-1 lg:col-span-4">
-            {c.tabs.map(([key, h, p], x) => { const Icon = CREATE_ICON[x]; const act = i === x; return (
-              <button key={key} type="button" role="tab" aria-selected={act} onClick={() => { setI(x); setHeld(true); }}
-                className={`rounded-[18px] px-4 py-3.5 text-start transition-colors duration-300 md:px-5 ${act ? "bg-[var(--card)]" : "hover:bg-white/[.03]"}`}>
-                <span className="flex items-center gap-3">
-                  <Icon size={20} aria-hidden="true" className={act ? "text-ink" : "text-ink-faint"} />
-                  <span className={`text-[18px] font-medium tracking-[-0.02em] ${act ? "text-ink" : "text-ink-faint"}`}>{h}</span>
-                </span>
-                <span className={`grid transition-[grid-template-rows,opacity] duration-500 ${act ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                  <span className="overflow-hidden"><span className="block ps-8 pt-1.5 text-[16px] leading-[1.6] text-ink-muted">{p}</span>
-                    <span aria-hidden="true" className="ms-8 mt-3 block h-[2px] overflow-hidden rounded-full bg-white/10">
-                      {act && <span key={`${i}-${run}`} className="block h-full origin-left rounded-full bg-white/80 rtl:origin-right" style={run ? { animation: "barfill 7s linear both" } : { transform: "none" }} />}</span></span>
-                </span>
-              </button>); })}
-            <p className="mt-4 ps-4 text-[13px] leading-[1.5] text-ink-faint md:ps-5">{c.note}</p>
-          </div>
+          <TabRail label={c.k} tabs={c.tabs} icons={CREATE_ICON} i={i} run={run} ms={7000} note={c.note} onPick={(x) => { setI(x); setHeld(true); }} />
           <m.div {...rise(reduce)} className="dark relative lg:col-span-8">
             <div className="relative overflow-hidden rounded-[18px] bg-[#0b0b0b] shadow-[0_60px_100px_-40px_rgb(0_0_0/0.9),inset_0_0_0_1px_rgb(255_255_255/0.09)] lg:-me-[6%]" style={{ aspectRatio: "1440 / 845" }}>
               {near && <AnimatePresence initial={false}>
@@ -552,6 +560,137 @@ export function CreateV2() {
             </div>
           </m.div>
         </div>
+      </div>
+    </section>);
+}
+
+/** The quiet "Coming soon" pill (same as PlatformV2's). */
+const Soon = ({ children }: { children: React.ReactNode }) => <span className="rounded-full bg-white/[.08] px-2.5 py-0.5 text-[12px] font-medium text-ink-muted">{children}</span>;
+
+/* ---------- Chrome extension (coming soon, 2026-12-10): Flexlore next to any web tool ----------
+ * Truth: a manager presses Record and does the task once, every click becomes a step with a screenshot; on the live page
+ * "Show me" frames the next button and walks the person through, picking up where they left off; select text, right-click,
+ * Ask Flexlore. Works only on sites the person allows. Screens: the Chrome Web Store set (1280x800) and the panel cards from
+ * docs/showcase (the current peek and resume cards stand in for the store's older Show me card). The store set exists in
+ * Turkish only, so both pages show the Turkish UI. */
+const EXT = {
+  en: { k: "Chrome extension", soon: "Coming soon", h: "Show me,", h2: "on the live page.", note: "Works only on sites you allow.",
+    tabs: [["record", "Record once", "Do the task once. Every click becomes a step with a screenshot."],
+      ["hint", "Show me", "It points to the next button and picks up where they left off."],
+      ["ask", "Ask from any page", "Select text, right-click, Ask Flexlore."]] },
+  tr: { k: "Chrome eklentisi", soon: "Yakında", h: "Bana göster,", h2: "işin yapıldığı sayfada.", note: "Yalnızca izin verdiğiniz sitelerde çalışır.",
+    tabs: [["record", "Bir kez kaydedin", "İşi bir kez yapın, her tıklama ekran görüntülü bir adım olur."],
+      ["hint", "Bana göster", "Sıradaki düğmeyi gösterir, kaldığı yerden devam ettirir."],
+      ["ask", "Her sayfadan sorun", "Metni seçin, sağ tıklayın, Flexlore'a sorun."]] },
+} as const;
+const EXT_ICON = [Browser, Eye, ChatCircle];
+const EXT_MS = 7000;
+/** The two cards a person sees when a page has trainings: the peek ("2 trainings for this page") and the resume card. */
+const ExtCards = ({ className = "" }: { className?: string }) => (
+  <div aria-hidden="true" className={`flex flex-col items-end gap-2 ${className}`}>
+    <img src="/v2/ext/peek.webp" alt="" width={187} height={83} loading="lazy" decoding="async" className="w-[48%] max-w-[187px] rounded-[14px] shadow-[0_24px_48px_-16px_rgb(0_0_0/0.85)] ring-1 ring-white/10" />
+    <img src="/v2/ext/resume.webp" alt="" width={399} height={113} loading="lazy" decoding="async" className="w-full max-w-[399px] rounded-[14px] shadow-[0_24px_48px_-16px_rgb(0_0_0/0.85)] ring-1 ring-white/10" />
+  </div>);
+export function ExtV2({ n }: { n: string }) {
+  const { lang } = useLocale(); const c = EXT[lang]; const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null); const on = useInView(ref, { amount: 0.4 }); const near = useInView(ref, { margin: "300px 0px", once: true });
+  const [i, setI] = useState(0); const [held, setHeld] = useState(false); const run = on && !held && !reduce;
+  useEffect(() => { if (!run) return; const t = window.setTimeout(() => setI((x) => (x + 1) % 3), EXT_MS); return () => window.clearTimeout(t); }, [run, i]);
+  const shot = c.tabs[i][0];
+  return (
+    <section id="extension" aria-labelledby="ext-h" className="section-y pt-0">
+      <div className="container-x" ref={ref}>
+        <div className="flex flex-wrap items-center gap-3"><Ch n={n}>{c.k}</Ch><Soon>{c.soon}</Soon></div>
+        <H2 id="ext-h" a={c.h} b={c.h2} className="max-w-[24ch]" />
+        <div className="mt-8 grid gap-5 md:mt-12 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <TabRail label={c.k} tabs={c.tabs} icons={EXT_ICON} i={i} run={run} ms={EXT_MS} note={c.note} onPick={(x) => { setI(x); setHeld(true); }} />
+          <m.div {...rise(reduce)} className="dark relative lg:col-span-8">
+            <div className="relative overflow-hidden rounded-[14px] bg-[#0b0b0b] shadow-[0_60px_100px_-40px_rgb(0_0_0/0.9),inset_0_0_0_1px_rgb(255_255_255/0.09)]" style={{ aspectRatio: "1280 / 800" }} dir="ltr">
+              {near && <AnimatePresence initial={false}>
+                <m.div key={shot} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.6, ease: EASE }}>
+                  <img src={`/v2/ext/${shot}-1280.webp`} srcSet={`/v2/ext/${shot}-640.webp 640w, /v2/ext/${shot}-1280.webp 1280w`} sizes="(min-width:1024px) 900px, 94vw"
+                    alt={c.tabs[i][1]} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                  {shot === "hint" && <ExtCards className="absolute bottom-[5%] right-[34%] hidden w-[44%] sm:flex" />}
+                </m.div>
+              </AnimatePresence>}
+            </div>
+            {/* Phones: the cards under the picture, at a size they can be read. */}
+            {near && shot === "hint" && <ExtCards className="mt-3 sm:hidden" />}
+          </m.div>
+        </div>
+      </div>
+    </section>);
+}
+
+/* ---------- Works with the tools you use (2026-12-10, live on production) ----------
+ * AI assistants (Claude, ChatGPT, Cursor) connect from Settings > Integrations and answer from the company's own trainings
+ * with a link; Slack and Teams notices (names and training names only, never scores); Google/Microsoft sign-in; REST API,
+ * webhooks, Zapier (through webhooks), Power BI (through the API). Coming soon: Chrome, WhatsApp, Grok, HR systems.
+ * Logos: official marks in their own colours (public/brand/integrations/SOURCES.md, the approved third-party exception);
+ * API, webhooks and Power BI have no mark of ours to show, so they get a plain icon. */
+type Item = readonly [string, string]; // [logo file or icon key, name]
+const LINKS = {
+  en: { k: "Integrations", h: "Works with the tools", h2: "you already use.", ask: "Ask Claude or ChatGPT:", q: "What temperature should the fryer oil be?",
+    a: "The answer comes from your own trainings, with a link to the training.", more: "All integrations", soon: "Coming soon",
+    groups: [["AI assistants", ""], ["Team chat", "New assignments and a morning note."], ["Sign-in", "One click with a work account."], ["Data", "Your data in your own tools."]],
+    later: [["i:chrome", "Chrome"], ["whatsapp", "WhatsApp"], ["grok", "Grok"], ["i:hr", "HR systems"]] },
+  tr: { k: "Entegrasyonlar", h: "Kullandığınız araçlarla", h2: "birlikte çalışır.", ask: "Claude'a ya da ChatGPT'ye sorun:", q: "Fritözde yağ kaç derece olmalı?",
+    a: "Cevap kendi eğitimlerinizden gelir, eğitimin bağlantısıyla.", more: "Tüm entegrasyonlar", soon: "Yakında",
+    groups: [["Yapay zekâ asistanları", ""], ["Ekip sohbeti", "Yeni atamalar ve sabah notu."], ["Giriş", "İş hesabıyla tek tıkla."], ["Veri", "Verileriniz kendi araçlarınızda."]],
+    later: [["i:chrome", "Chrome"], ["whatsapp", "WhatsApp"], ["grok", "Grok"], ["i:hr", "İK sistemleri"]] },
+} as const;
+const LINK_ITEMS: readonly (readonly Item[])[] = [
+  [["claude", "Claude"], ["chatgpt", "ChatGPT"], ["cursor", "Cursor"]],
+  [["slack", "Slack"], ["teams", "Microsoft Teams"]],
+  [["google", "Google"], ["microsoft", "Microsoft"]],
+  [["i:api", "REST API"], ["i:hook", "Webhooks"], ["zapier", "Zapier"], ["i:bi", "Power BI"]],
+];
+const LINK_ICON: Record<string, typeof Scissors> = { api: PlugsConnected, hook: Lightning, bi: ChartBar, chrome: Browser, hr: UsersThree };
+/** A name with its mark on a small dark tile (the white one-colour marks need the dark ground in either theme). */
+function Mark({ item: [logo, name], dim }: { item: Item; dim?: boolean }) {
+  const Icon = logo.startsWith("i:") ? LINK_ICON[logo.slice(2)] : null;
+  return (
+    <li className={`inline-flex items-center gap-2 rounded-full bg-white/[.05] py-1 pe-3 ps-1 ring-1 ring-white/[.07] ${dim ? "opacity-60" : ""}`}>
+      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#1c1c1c] text-white/80">
+        {Icon ? <Icon size={15} aria-hidden="true" /> : <img src={`/brand/integrations/${logo}.svg`} alt="" width={15} height={15} loading="lazy" decoding="async" className="h-[15px] w-[15px]" />}</span>
+      <span className="whitespace-nowrap text-[14px] font-medium text-ink">{name}</span>
+    </li>);
+}
+export function LinksV2({ n }: { n: string }) {
+  const { lang } = useLocale(); const c = LINKS[lang]; const reduce = useReducedMotion();
+  const card = "rounded-[22px] bg-[var(--card)] ring-1 ring-white/[.06]";
+  return (
+    <section id="integrations" aria-labelledby="links-h" className="section-y pt-0">
+      <div className="container-x">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div><Ch n={n}>{c.k}</Ch><H2 id="links-h" a={c.h} b={c.h2} className="max-w-[24ch]" /></div>
+          <Link href="/integrations/" className="hidden min-h-11 place-items-center md:inline-grid"><span className="btn btn-glass-2 btn-38">{c.more}<ArrowRight size={13} aria-hidden="true" className="rtl:-scale-x-100" /></span></Link>
+        </div>
+        <div className="mt-8 grid gap-3 md:mt-12 lg:grid-cols-12 lg:gap-4">
+          {/* AI assistants, with the one concrete line: a question asked in Claude or ChatGPT, answered from your own trainings. */}
+          <m.div {...rise(reduce)} className={`${card} flex flex-col justify-between gap-8 p-5 sm:p-7 lg:col-span-5`}>
+            <div><p className="text-[15px] font-semibold text-ink">{c.groups[0][0]}</p>
+              <ul className="mt-4 flex flex-wrap gap-2">{LINK_ITEMS[0].map((x) => <Mark key={x[0]} item={x} />)}</ul></div>
+            <div>
+              <p className="text-[15px] text-ink-muted">{c.ask}</p>
+              <p className="mt-2 text-[clamp(24px,2.4vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] text-ink">{c.q}</p>
+              <p className="mt-4 text-[15px] leading-[1.55] text-ink-muted">{c.a}</p>
+            </div>
+          </m.div>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7 lg:gap-4">
+            {c.groups.slice(1).map(([h, p], k) => { const g = k + 1; return (
+              <m.li key={h} {...rise(reduce, k)} className={`${card} p-5 sm:p-6 ${g === 3 ? "sm:col-span-2" : ""}`}>
+                <p className="text-[15px] font-semibold text-ink">{h}</p>
+                <p className="mt-1 text-[14px] leading-[1.5] text-ink-muted">{p}</p>
+                <ul className="mt-4 flex flex-wrap gap-2">{LINK_ITEMS[g].map((x) => <Mark key={x[0]} item={x} />)}</ul>
+              </m.li>); })}
+          </ul>
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <Soon>{c.soon}</Soon>
+          <ul className="flex flex-wrap gap-2">{c.later.map((x) => <Mark key={x[0]} item={x} dim />)}</ul>
+        </div>
+        <Link href="/integrations/" className="mt-6 inline-grid min-h-11 place-items-center md:hidden"><span className="btn btn-glass-2 btn-38">{c.more}<ArrowRight size={13} aria-hidden="true" className="rtl:-scale-x-100" /></span></Link>
       </div>
     </section>);
 }

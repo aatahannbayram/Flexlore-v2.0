@@ -24,7 +24,7 @@ const WHY_CARDS: Record<string, readonly (readonly [string, string])[]> = {
   tr: [["Ustalık şirkette kalır", "Usta izne çıksa da yöntemi sizde."], ["Kâğıt yerine video", "Kimsenin okumadığı kılavuz yerine kısa adımlar."], ["Saha için yapıldı", "Telefonla çekilir, telefonda izlenir."]],
 };
 import { WhyV3, SectorsV3, CasesV3, EndV3 } from "./v3/Home";
-import { ThreeStepsV2, AiV2, CreateV2, PlatformV2, UseV2, QrV2, LangV2 } from "./v2/HomeV2";
+import { ThreeStepsV2, AiV2, CreateV2, PlatformV2, UseV2, QrV2, LangV2, ExtV2, LinksV2 } from "./v2/HomeV2";
 import { useLocale } from "./i18n/LocaleProvider";
 import { VideoPause } from "./ui/SmartVideo";
 
@@ -45,8 +45,8 @@ export default function SiteV2() {
       <VideoPause.Provider value={paused}>
         <main id="main" lang={locale} className="home-v3">
           <HeroV3 copy={HERO[locale]} calm band><TrustStrip as="div" lang={locale} label={d.trust.programs} /></HeroV3>
-          <WhyV3 n="01" cards={WHY_CARDS[locale]} /><ThreeStepsV2 /><AiV2 /><CreateV2 /><PlatformV2 /><UseV2 /><QrV2 /><LangV2 />
-          <SectorsV3 n="09" lines={SECTOR_LINES[locale]} /><CasesV3 n="10" soon={false} /><EndV3 />
+          <WhyV3 n="01" cards={WHY_CARDS[locale]} /><ThreeStepsV2 /><AiV2 /><CreateV2 /><PlatformV2 /><UseV2 /><QrV2 /><LangV2 /><ExtV2 n="09" /><LinksV2 n="10" />
+          <SectorsV3 n="11" lines={SECTOR_LINES[locale]} /><CasesV3 n="12" soon={false} /><EndV3 />
         </main>
       </VideoPause.Provider>
       <Footer />

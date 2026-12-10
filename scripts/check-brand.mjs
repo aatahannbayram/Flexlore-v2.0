@@ -2,13 +2,15 @@
 // and font families other than Schibsted Grotesk. Brand source: Flexlore Hyper design system ("Never use blue").
 // Exception (Hyper, "official app store badges"): the unaltered Google Play badge PNG/WebP in public/brand/stores.
 // Raster files are not scanned, so the badge passes as is; do not add blue anywhere else.
+// Exception (admin-approved 2026-12-04): official third-party integration logos in public/brand/integrations keep their
+// own colours (see SOURCES.md there). Only those unaltered SVGs are skipped; nothing of Flexlore's own may be blue.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, extname, relative } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const DIRS = ["app", "components", "lib", "public/brand"];
 const EXT = new Set([".ts", ".tsx", ".css", ".json", ".svg", ".mjs"]);
-const SKIP = [/node_modules/, /\.next/, /^out\//];
+const SKIP = [/node_modules/, /\.next/, /^out\//, /^public\/brand\/integrations\/[a-z-]+\.svg$/];
 
 const files = [];
 const walk = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); const r = relative(ROOT, p); if (SKIP.some((s) => s.test(r))) continue;
