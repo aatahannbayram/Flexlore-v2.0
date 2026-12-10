@@ -7,8 +7,8 @@ import { base } from "@/components/i18n/locales";
 
 /* Visible copy of /integrations/ (English and Turkish; other locales show English). Metadata stays in page.tsx. */
 const T = {
-  en: { k: "Integrations", h: ["Works where your team", "already is."], lead: "Phones for the people doing the job, the web app and the Mac app for managers. Connect your AI assistant, team chat and data tools today; what is still coming is marked.", cta: "Book a demo" },
-  tr: { k: "Entegrasyonlar", h: ["Ekibinizin zaten", "olduğu yerde çalışır."], lead: "İşi yapanlar için telefon, yöneticiler için web ve Mac uygulaması. Yapay zekâ asistanınızı, ekip sohbetinizi ve veri araçlarınızı bugün bağlayın; henüz gelmeyenler işaretli.", cta: "Demo isteyin" },
+  en: { k: "Integrations", h: ["Works where your team", "already is."], lead: "Your team on their phones, managers on the web and Mac. Connect your AI assistant, team chat and data tools today.", cta: "Book a demo" },
+  tr: { k: "Entegrasyonlar", h: ["Ekibinizin zaten", "olduğu yerde çalışır."], lead: "Ekibiniz telefonda, yöneticiler web'de ve Mac'te. Yapay zekâ asistanınızı, ekip sohbetinizi ve veri araçlarınızı bugün bağlayın.", cta: "Demo isteyin" },
 };
 export default function Body() {
   const t = T[base(useLocale().locale)];

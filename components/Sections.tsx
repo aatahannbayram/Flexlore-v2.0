@@ -142,10 +142,10 @@ export function Integrations() {
   );
 }
 
-/* Integrations page body: every category as a glass tile over the dimmed web dashboard mockup.
+/* Integrations page body: every category as a quiet tile on the dark ground; only Coming soon and Enterprise carry a pill.
    DIR_TR mirrors DIR by index (category name, then [title, text] per item). Other locales show English. */
 const DIR_TR: { cat: string; items: [string, string][] }[] = [
-  { cat: "Uygulamalar", items: [["iOS", "iPhone'da çekin ve öğrenin."], ["Android", "Android'de çekin ve öğrenin."], ["Web uygulaması", "Eğitim atayın, kimin bitirdiğini ve kimin geciktiğini görün."], ["Mac uygulaması", "Flexlore, Mac'inizde bir masaüstü uygulaması olarak."], ["Chrome eklentisi", "Eğitimleriniz Chrome'un yan panelinde, her web aracının yanında."]] },
+  { cat: "Uygulamalar", items: [["iOS", "iPhone'da çekin ve öğrenin."], ["Android", "Android'de çekin ve öğrenin."], ["Web uygulaması", "Eğitim atayın, kimin bitirdiğini ve kimin geciktiğini görün."], ["Mac uygulaması", "Flexlore, Mac'inizde bir masaüstü uygulaması olarak."], ["Chrome uzantısı", "Eğitimleriniz Chrome'un yan panelinde, her web aracının yanında."]] },
   { cat: "Yapay zekâ asistanları (MCP)", items: [["Claude", "Claude'a kendi eğitimlerinizi sorun."], ["ChatGPT", "ChatGPT'ye kendi eğitimlerinizi sorun."], ["Cursor", "Eğitimlerinizi Cursor'dan sorun."], ["Grok", "Grok'a kendi eğitimlerinizi sorun."]] },
   { cat: "Ekip sohbeti", items: [["Slack", "Atama bildirimleri ve özetler yöneticinin kanalında, puanlar olmadan."], ["Microsoft Teams", "Atama bildirimleri ve özetler yöneticinin kanalında, puanlar olmadan."], ["WhatsApp", "Eğitim bildirimleri WhatsApp'ta."]] },
   { cat: "Giriş", items: [["Google", "Google hesabıyla giriş yapın."], ["Microsoft", "Microsoft hesabıyla giriş yapın."], ["SSO", "Okta ve diğer SSO sağlayıcıları."]] },
@@ -155,19 +155,19 @@ const DIR_TR: { cat: string; items: [string, string][] }[] = [
 export function IntegrationsDetail() {
   const tr = base(useLocale().locale) === "tr"; const t = tr ? DETAIL_TR : DETAIL_EN;
   const dir = tr ? DIR.map((c, k) => ({ ...c, cat: DIR_TR[k].cat, items: c.items.map((x, j) => ({ ...x, h: DIR_TR[k].items[j][0], p: DIR_TR[k].items[j][1] })) })) : DIR;
-  return (<PhotoBand img="/photos/cta-dashboard.webp" pos="50% 30%" dim={0.5} tone="center" className="mt-12 p-3 md:mt-16 md:p-5">
+  return (<div className="mt-12 md:mt-16">
     <div className="grid gap-3 md:grid-cols-2">
-      {dir.map((c) => (<div key={c.cat} className={`${glassTile} p-6 md:p-7 ${c.wide ? "md:col-span-2" : ""}`}>
-        <h2 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/60">{c.cat}</h2>
-        <ul className={`mt-5 grid gap-5 ${c.wide ? "sm:grid-cols-2 lg:grid-cols-3" : ""}`}>
+      {dir.map((c) => (<div key={c.cat} className={`rounded-[22px] bg-white/[.035] p-6 ring-1 ring-inset ring-white/[.06] md:p-8 ${c.wide ? "md:col-span-2" : ""}`}>
+        <h2 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/55">{c.cat}</h2>
+        <ul className={`mt-6 grid gap-x-8 gap-y-6 ${c.wide ? "sm:grid-cols-2 lg:grid-cols-3" : ""}`}>
           {c.items.map((x) => { const body = (<div className="flex gap-4">
             {/* Official brand logos keep their own colours here (admin-approved exception, Integrations page only). */}
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-white/10 text-white" {...(x.logo ? { "data-allow-color": "" } : {})}>{x.logo ? <img src={x.logo} alt="" width={20} height={20} loading="lazy" decoding="async" className="h-5 w-5 object-contain" /> : <x.i className="h-[18px] w-[18px]" />}</span>
-            <div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><p className="text-[17px] font-semibold tracking-[-0.01em]">{x.h}</p><PillL st={x.st} t={t} /></div><p className="mt-1.5 text-[14px] leading-[1.5] text-white/70">{x.p}</p></div></div>);
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-white/[.07] text-white" {...(x.logo ? { "data-allow-color": "" } : {})}>{x.logo ? <img src={x.logo} alt="" width={20} height={20} loading="lazy" decoding="async" className="h-5 w-5 object-contain" /> : <x.i className="h-[18px] w-[18px]" />}</span>
+            <div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><p className="text-[17px] font-semibold tracking-[-0.01em]">{x.h}</p>{x.st !== "live" && <PillL st={x.st} t={t} />}</div><p className="mt-1 text-[14px] leading-[1.5] text-white/65">{x.p}</p></div></div>);
             return <li key={x.h}>{x.href ? <a href={x.href} target={x.href.startsWith("http") ? "_blank" : undefined} rel="noopener" className="block rounded-[14px] transition-opacity hover:opacity-80">{body}</a> : body}</li>; })}
         </ul></div>))}
     </div>
-  </PhotoBand>);
+  </div>);
 }
 
 export { Footer } from "./Footer";
