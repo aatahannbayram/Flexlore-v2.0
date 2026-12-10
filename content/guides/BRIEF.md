@@ -9,9 +9,11 @@ the team approves, see who is ready by person and location).
 ## Facts about Flexlore (only use these; never invent)
 Read before writing: `public/knowledge/en.json`, `public/knowledge/tr.json`, `public/llms.txt`.
 - Available now: video to SOP, phone video editor with step markers, AI quiz, roles/permissions/workspaces by location,
-  completion tracking by person/team/location, iOS and Android apps, app in 8 languages.
-- Coming soon (must be labelled "coming soon" / "yakında" if mentioned): PDF to steps, screen recording, automatic
-  translation, QR codes on the job, reminders and update notices, web panel, AI agents and MCP.
+  completion tracking by person/team/location, iOS and Android apps, app in 8 languages, the web app for managers
+  (app.flexlore.com) and the Mac app, AI assistants through MCP (Claude, ChatGPT, Cursor), Slack and Microsoft Teams
+  notices, Google and Microsoft sign-in, REST API, webhooks, Zapier, Power BI, CSV/Excel import (since 2026-12-10).
+- Coming soon (must be labelled "coming soon" / "yakında" if mentioned): PDF to steps, screen recording (the Chrome
+  extension), automatic translation, QR codes on the job, reminders and update notices, Grok, WhatsApp notices, HR systems.
 - Notifications are live (since 2026-11-19): push for new trainings, announcements and urgent announcements. Reminders are not.
 - Plans by number of users: Free (up to 3 users), Pro (10), ProPlus (30), Enterprise (30+). Do not state prices; link /pricing/.
 - AI drafts, people approve. A quiz shows who understood; signing someone off on the floor stays with their supervisor.

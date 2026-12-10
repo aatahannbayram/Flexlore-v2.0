@@ -8,7 +8,9 @@ import { join, extname, relative } from "node:path";
 const ROOT = new URL("..", import.meta.url).pathname;
 const DIRS = ["app", "components", "lib", "public/brand"];
 const EXT = new Set([".ts", ".tsx", ".css", ".json", ".svg", ".mjs"]);
-const SKIP = [/node_modules/, /\.next/, /^out\//];
+// Exception (admin-approved, 4 Dec 2026): official integration logos in public/brand/integrations keep their own colours
+// and are shown on the /integrations/ page only (sources in that folder's SOURCES.md).
+const SKIP = [/node_modules/, /\.next/, /^out\//, /^public\/brand\/integrations\//];
 
 const files = [];
 const walk = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); const r = relative(ROOT, p); if (SKIP.some((s) => s.test(r))) continue;

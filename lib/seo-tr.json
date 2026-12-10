@@ -20,8 +20,8 @@
     "d": "Flexlore'un yapay zekâsı bugün videoyu adımlara böler, talimat ve quiz taslağı hazırlar. Her taslağı ekibiniz onaylar. Yakında gelenler de burada."
   },
   "/tr/integrations/": {
-    "t": "Flexlore Entegrasyonları: Uygulamalar, Web ve Yol Haritası",
-    "d": "Flexlore bugün iOS, Android ve web'de çalışır. BI araçları, MCP sunucusu, REST API ve webhook bağlantıları yol haritasında."
+    "t": "Flexlore Entegrasyonları: Uygulamalar, Yapay Zekâ Asistanları, Slack, Teams ve Veri",
+    "d": "Flexlore iOS, Android, web ve Mac'te çalışır. Claude, ChatGPT veya Cursor, Slack ve Microsoft Teams, Google veya Microsoft ile giriş, REST API, webhook'lar, Zapier ve Power BI bağlantıları hazır."
   },
   "/tr/see-it/": {
     "t": "Flexlore'u Kendi İşinizde Görün",

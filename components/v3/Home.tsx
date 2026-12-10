@@ -493,7 +493,7 @@ export function WebV3() {
     <section id="web" aria-labelledby="web-h" className="section-y pt-0">
       <div className="container-x">
         <Head n="04" k={t.k} id="web-h" h={t.h} h2={t.h2} p={t.p}
-          extra={<span className="rounded-full bg-[var(--card)] px-2.5 py-0.5 text-[12px] font-medium text-ink-muted">{w2.soon}</span>} />
+          extra={<span className="rounded-full bg-[var(--card)] px-2.5 py-0.5 text-[12px] font-medium text-ink-muted">{w2.live}</span>} />
         {/* Same frame and the same 7 / 5 split as chapter 03: desk on the left, field on the right. */}
         <div ref={ref} className="mt-8 grid gap-4 md:mt-12 lg:gap-6 lg:grid-cols-12 lg:gap-4">
           <figure className="dark relative overflow-hidden rounded-[20px] bg-[#171717] lg:col-span-7">

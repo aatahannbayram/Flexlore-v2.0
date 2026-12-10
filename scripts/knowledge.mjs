@@ -43,7 +43,7 @@ for (const l of LOCALES) {
     add(l, `feature-${ft.slug}`, `${it.k}${ft.status === "soon" ? ` (${f.common?.soon ?? "soon"})` : ""}`, `${it.meta} ${(it.steps ?? []).map(([t, p]) => `${t}: ${p}`).join(" ")} ${faq}`, u(`/features/${ft.slug}/`), ["feature", ft.group, ft.status]);
   }
   // Web panel.
-  if (h2?.web) add(l, "web", `${h2.web.k}: ${h2.web.h} ${h2.web.h2}`, `${h2.web.p} ${h2.web.points.join(". ")}. ${h2.web.soon}`, u("/features/web-panel/"), ["web", "panel", "desk"]);
+  if (h2?.web) add(l, "web", `${h2.web.k}: ${h2.web.h} ${h2.web.h2}`, `${h2.web.p} ${h2.web.points.join(". ")}. ${h2.web.live}`, u("/features/web-panel/"), ["web", "panel", "desk"]);
   // Support contact and demo.
   add(l, "contact", d.faq?.more ?? "Contact", `${d.faq?.moreP ?? ""} ${d.faq?.email ?? ""} support@flexlore.com. ${d.nav?.cta ?? "Book a demo"}: ${SITE.demo}`, u("/support/"), ["contact", "support", "demo"]);
 }

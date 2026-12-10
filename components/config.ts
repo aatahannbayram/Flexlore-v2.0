@@ -20,6 +20,10 @@ export const SITE = {
      visible in the admin panel). Full URL, e.g. https://test-api.flexlore.com/pricing/api/website-lead/; empty = off. */
   leadApi: process.env.NEXT_PUBLIC_LEAD_API || "",
   login: "https://app.flexlore.com",
+  /* The web app for managers (live) and the Mac app download (302 to the .dmg; the path has no trailing slash, the
+     slashed form 404s). Used by the integrations directory. */
+  webApp: "https://app.flexlore.com",
+  macApp: "/download/mac",
   /* Every "Book a demo" button opens our own page (components/pages/Demo.tsx), which embeds the HubSpot scheduler below. */
   demo: "/demo/",
   meetings: "https://app-eu1.hubspot.com/meetings/alper-kalip",

@@ -28,7 +28,7 @@
   {
    "id": 27,
    "question": "Which devices does it run on?",
-   "answer_html": "<p>iOS and Android for your team. A web panel for managers is coming soon.</p>",
+   "answer_html": "<p>iOS and Android for your team. Managers use the web app at app.flexlore.com and the Mac app.</p>",
    "order": 50
   },
   {

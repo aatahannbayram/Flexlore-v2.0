@@ -2,7 +2,7 @@
 
 > Flexlore turns your operational know-how into video-based, step-by-step, AI-assisted employee training you can measure, for every shift and location.
 
-Flexlore is a B2B training platform for frontline teams in restaurants and cafés, manufacturing, hotels, franchises and warehouses. A team films a job on a phone; AI drafts the steps, written instructions and a short quiz; the team reviews and approves every draft; managers see who has watched each job and passed its quiz, by person, team and location. Apps for iOS and Android; the app is available in 8 languages (English, Turkish, German, Arabic, Spanish, Russian, French, Polish). A quiz shows who understood the steps; signing someone off on the floor stays with their supervisor.
+Flexlore is a B2B training platform for frontline teams in restaurants and cafés, manufacturing, hotels, franchises and warehouses. A team films a job on a phone; AI drafts the steps, written instructions and a short quiz; the team reviews and approves every draft; managers see who has watched each job and passed its quiz, by person, team and location. Apps for iOS and Android, a web app for managers at https://app.flexlore.com and a Mac app; the app is available in 8 languages (English, Turkish, German, Arabic, Spanish, Russian, French, Polish). A quiz shows who understood the steps; signing someone off on the floor stays with their supervisor.
 
 Pricing is by number of users: Free (3 users), Pro (10), ProPlus (30), Enterprise (30+). Details: https://www.flexlore.com/pricing/
 
@@ -22,8 +22,8 @@ Pricing is by number of users: Free (3 users), Pro (10), ProPlus (30), Enterpris
 
 ### Manage
 - [Permissions and workspaces](https://www.flexlore.com/features/permissions-workspaces/) (available now): Roles, permissions and workspaces for multi-location teams. People see only the jobs meant for their role and site.
-- [Web panel](https://www.flexlore.com/features/web-panel/) (coming soon): A web panel for managers: build the library, assign jobs and follow completion by person and location.
-- [AI agents and MCP](https://www.flexlore.com/features/ai-agents-mcp/) (coming soon): AI agents, automations and an MCP server that connects Flexlore to Claude, ChatGPT and your other tools.
+- [Web panel](https://www.flexlore.com/features/web-panel/) (available now): A web panel for managers: build the library, assign jobs and follow completion by person and location.
+- [AI assistants and MCP](https://www.flexlore.com/features/ai-agents-mcp/) (available now): Connect Claude, ChatGPT or Cursor to Flexlore through MCP and get answers from your company's own trainings.
 
 ## Industries
 - [Restaurants](https://www.flexlore.com/industries/restaurants/) · [Manufacturing](https://www.flexlore.com/industries/manufacturing/) · [Hotels](https://www.flexlore.com/industries/hotels/) · [Franchises](https://www.flexlore.com/industries/franchises/) · [Warehouses and logistics](https://www.flexlore.com/industries/warehouses/) · [Bakeries and cafés](https://www.flexlore.com/industries/bakeries-cafes/)
@@ -59,13 +59,13 @@ Full text of the guides: https://www.flexlore.com/llms-full.txt
 
 ## More
 - [How it works](https://www.flexlore.com/#how)
-- [Integrations](https://www.flexlore.com/integrations/): iOS, Android today; REST API, webhooks, MCP server and BI connections on the roadmap
+- [Integrations](https://www.flexlore.com/integrations/): live today: iOS, Android, the web app, the Mac app, AI assistants through MCP (Claude, ChatGPT, Cursor), Slack and Microsoft Teams notices, Google and Microsoft sign-in, REST API, webhooks, Zapier, Power BI and CSV/Excel import. SSO on the Enterprise plan. Coming soon: Chrome extension, Grok, WhatsApp notices and HR system connectors
 - [See it in your business](https://www.flexlore.com/see-it/)
 - [Blog](https://www.flexlore.com/blog/)
 - [Guides and templates](https://www.flexlore.com/guides/) · [Türkçe rehberler](https://www.flexlore.com/tr/rehber/)
 - [About Flexlore](https://www.flexlore.com/company/): Flexlore Inc., based in Delaware, United States
 - [Support](https://www.flexlore.com/support/)
 - [FAQ](https://www.flexlore.com/faq/): AI, devices, languages, pricing and billing
-- Log in: https://app.flexlore.com (web app); the team uses the iOS and Android apps
+- Log in: https://app.flexlore.com (web app); Mac app: https://www.flexlore.com/download/mac; the team uses the iOS and Android apps
 - [Legal](https://www.flexlore.com/legal/): terms, privacy, acceptable use, data processing, sub-processors, security, billing, cookies
 - Contact: support@flexlore.com · Book a demo: https://app-eu1.hubspot.com/meetings/alper-kalip

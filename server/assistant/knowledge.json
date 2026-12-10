@@ -130,7 +130,7 @@
    "id": "en:faq-4",
    "locale": "en",
    "title": "Which devices does it run on?",
-   "body": "iOS and Android for your team. A web panel for managers is coming soon.",
+   "body": "iOS and Android for your team. Managers use the web app at app.flexlore.com and the Mac app.",
    "url": "https://www.flexlore.com/#faq",
    "tags": [
     "faq"
@@ -277,32 +277,32 @@
   {
    "id": "en:feature-web-panel",
    "locale": "en",
-   "title": "Web panel (Coming soon)",
-   "body": "A web panel for managers: build the library, assign jobs and follow completion by person and location. Build the library: Organise jobs in folders and workspaces. Assign and schedule: Send jobs to roles, teams and locations. Follow the exceptions: See who has not finished and where people struggle. Is the web panel available today? Flexlore Web is coming soon. Book a demo to see it early. Does it replace the app? No. Teams learn on the phone; managers use the web panel at the desk. Can several managers use it? Yes, each with their own role and locations.",
+   "title": "Web panel",
+   "body": "A web panel for managers: build the library, assign jobs and follow completion by person and location. Build the library: Organise jobs in folders and workspaces. Assign and schedule: Send jobs to roles, teams and locations. Follow the exceptions: See who has not finished and where people struggle. Is the web panel available today? Yes. Managers sign in at app.flexlore.com. There is also a Mac app. Does it replace the app? No. Teams learn on the phone; managers use the web panel at the desk. Can several managers use it? Yes, each with their own role and locations.",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "en:feature-ai-agents-mcp",
    "locale": "en",
-   "title": "AI agents and MCP (Coming soon)",
-   "body": "AI agents, automations and an MCP server that connects Flexlore to Claude, ChatGPT and your other tools. Set a rule: When someone joins a team, assign the jobs that role needs. Connect your assistant: Link Flexlore to Claude, ChatGPT or another AI assistant through MCP. Ask and act: Ask who is behind, then send the reminder from the same chat. Are AI agents and MCP available today? They are on our roadmap. Today, AI drafts steps, instructions and quizzes from a video. Which assistants will it work with? The MCP server is designed for assistants such as Claude and ChatGPT. Is our data used to train AI models? See our Privacy and Security pages, or ask us on the demo call.",
+   "title": "AI assistants and MCP",
+   "body": "Connect Claude, ChatGPT or Cursor to Flexlore through MCP and get answers from your company's own trainings. Open Settings > Integrations: In the Flexlore web app, pick Claude, ChatGPT or Cursor. Sign in with Flexlore: Allow the connection with your Flexlore account. Ask in plain words: The assistant answers from your company's own trainings. Are AI assistants and MCP available today? Yes. Claude, ChatGPT and Cursor connect from Settings > Integrations in the web app. Grok is coming soon. How do we connect? Open Settings > Integrations in the web app, choose the assistant and sign in with your Flexlore account. Is our data used to train AI models? See our Privacy and Security pages, or ask us on the demo call.",
    "url": "https://www.flexlore.com/features/ai-agents-mcp/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "en:web",
    "locale": "en",
    "title": "Web panel: Your team learns on the phone. You run it from the desk.",
-   "body": "Build the library, assign jobs and see who is ready, by person, team and site. Library and assignments in one place. Readiness by person, team and site. The question people miss most. Coming soon",
+   "body": "Build the library, assign jobs and see who is ready, by person, team and site. Library and assignments in one place. Readiness by person, team and site. The question people miss most. Available now",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "web",
@@ -448,7 +448,7 @@
    "id": "tr:faq-4",
    "locale": "tr",
    "title": "Hangi cihazlarda çalışır?",
-   "body": "Ekibiniz için iOS ve Android. Yöneticiler için web paneli yakında.",
+   "body": "Ekibiniz için iOS ve Android. Yöneticiler app.flexlore.com adresindeki web uygulamasını ve Mac uygulamasını kullanır.",
    "url": "https://www.flexlore.com/#faq",
    "tags": [
     "faq"
@@ -595,32 +595,32 @@
   {
    "id": "tr:feature-web-panel",
    "locale": "tr",
-   "title": "Web paneli (Yakında)",
-   "body": "Yöneticiler için web paneli: kütüphaneyi oluşturun, işleri atayın ve tamamlanmayı kişi ve şube bazında takip edin. Kütüphaneyi oluşturun: İşleri klasörlerde ve çalışma alanlarında düzenleyin. Atayın ve planlayın: İşleri rollere, ekiplere ve şubelere gönderin. İstisnaları takip edin: Kimin bitirmediğini ve insanların nerede zorlandığını görün. Web paneli bugün kullanılabilir mi? Flexlore Web yakında geliyor. Erken görmek için demo isteyin. Uygulamanın yerini alır mı? Hayır. Ekipler telefonda öğrenir, yöneticiler masada web panelini kullanır. Birden fazla yönetici kullanabilir mi? Evet, her biri kendi rolü ve şubeleriyle.",
+   "title": "Web paneli",
+   "body": "Yöneticiler için web paneli: kütüphaneyi oluşturun, işleri atayın ve tamamlanmayı kişi ve şube bazında takip edin. Kütüphaneyi oluşturun: İşleri klasörlerde ve çalışma alanlarında düzenleyin. Atayın ve planlayın: İşleri rollere, ekiplere ve şubelere gönderin. İstisnaları takip edin: Kimin bitirmediğini ve insanların nerede zorlandığını görün. Web paneli bugün kullanılabilir mi? Evet. Yöneticiler app.flexlore.com adresinden giriş yapar. Bir Mac uygulaması da var. Uygulamanın yerini alır mı? Hayır. Ekipler telefonda öğrenir, yöneticiler masada web panelini kullanır. Birden fazla yönetici kullanabilir mi? Evet, her biri kendi rolü ve şubeleriyle.",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "tr:feature-ai-agents-mcp",
    "locale": "tr",
-   "title": "Yapay zekâ ajanları ve MCP (Yakında)",
-   "body": "Flexlore'u Claude, ChatGPT ve diğer araçlarınıza bağlayan yapay zekâ ajanları, otomasyonlar ve bir MCP sunucusu. Bir kural belirleyin: Biri ekibe katıldığında, o rolün ihtiyaç duyduğu işleri atayın. Asistanınızı bağlayın: Flexlore'u MCP üzerinden Claude, ChatGPT veya başka bir yapay zekâ asistanına bağlayın. Sorun ve harekete geçin: Kimin geride olduğunu sorun, ardından hatırlatmayı aynı sohbetten gönderin. Yapay zekâ ajanları ve MCP bugün kullanılabilir mi? Yol haritamızda. Bugün yapay zekâ, bir videodan adımların, talimatların ve quizlerin taslağını hazırlıyor. Hangi asistanlarla çalışacak? MCP sunucusu Claude ve ChatGPT gibi asistanlar için tasarlanıyor. Verimiz yapay zekâ modellerini eğitmek için kullanılıyor mu? Gizlilik ve Güvenlik sayfalarımıza bakın ya da demo görüşmesinde bize sorun.",
+   "title": "Yapay zekâ asistanları ve MCP",
+   "body": "Claude, ChatGPT veya Cursor'ı MCP üzerinden Flexlore'a bağlayın, yanıtları şirketinizin kendi eğitimlerinden alın. Ayarları açın: Flexlore web uygulamasında Claude, ChatGPT veya Cursor'ı seçin. Flexlore ile giriş yapın: Bağlantıya Flexlore hesabınızla izin verin. Sade bir dille sorun: Asistan, şirketinizin kendi eğitimlerinden yanıt verir. Yapay zekâ asistanları ve MCP bugün kullanılabilir mi? Evet. Claude, ChatGPT ve Cursor, web uygulamasının ayarlarındaki Entegrasyonlar bölümünden bağlanır. Grok yakında. Nasıl bağlanırız? Web uygulamasında ayarlardan Entegrasyonlar'ı açın, asistanı seçin ve Flexlore hesabınızla giriş yapın. Verimiz yapay zekâ modellerini eğitmek için kullanılıyor mu? Gizlilik ve Güvenlik sayfalarımıza bakın ya da demo görüşmesinde bize sorun.",
    "url": "https://www.flexlore.com/features/ai-agents-mcp/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "tr:web",
    "locale": "tr",
    "title": "Web paneli: Ekip telefonda öğrenir. Siz masadan yönetirsiniz.",
-   "body": "Kütüphaneyi kurun, işleri atayın, kimin hazır olduğunu kişi, ekip ve şube bazında görün. Kütüphane ve atamalar tek yerde. Kişi, ekip ve şube bazında hazırlık. En çok kaçırılan soru. Yakında",
+   "body": "Kütüphaneyi kurun, işleri atayın, kimin hazır olduğunu kişi, ekip ve şube bazında görün. Kütüphane ve atamalar tek yerde. Kişi, ekip ve şube bazında hazırlık. En çok kaçırılan soru. Yayında",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "web",
@@ -766,7 +766,7 @@
    "id": "de:faq-4",
    "locale": "de",
    "title": "Auf welchen Geräten läuft es?",
-   "body": "iOS und Android für Ihr Team. Ein Web-Panel für Führungskräfte kommt bald.",
+   "body": "iOS und Android für Ihr Team. Führungskräfte nutzen die Web-App unter app.flexlore.com und die Mac-App.",
    "url": "https://www.flexlore.com/#faq",
    "tags": [
     "faq"
@@ -913,32 +913,32 @@
   {
    "id": "de:feature-web-panel",
    "locale": "de",
-   "title": "Webpanel (Demnächst)",
-   "body": "Ein Webpanel für Führungskräfte: Bibliothek aufbauen, Aufgaben zuweisen und Abschlüsse nach Person und Standort verfolgen. Bibliothek aufbauen: Aufgaben in Ordnern und Workspaces organisieren. Zuweisen und planen: Aufgaben an Rollen, Teams und Standorte senden. Ausnahmen verfolgen: Sehen, wer noch nicht fertig ist und wo es hakt. Ist das Webpanel schon verfügbar? Flexlore Web kommt demnächst. Buchen Sie eine Demo, um es vorab zu sehen. Ersetzt es die App? Nein. Teams lernen auf dem Handy, Führungskräfte nutzen das Webpanel am Schreibtisch. Können mehrere Führungskräfte es nutzen? Ja, jede mit eigener Rolle und eigenen Standorten.",
+   "title": "Webpanel",
+   "body": "Ein Webpanel für Führungskräfte: Bibliothek aufbauen, Aufgaben zuweisen und Abschlüsse nach Person und Standort verfolgen. Bibliothek aufbauen: Aufgaben in Ordnern und Workspaces organisieren. Zuweisen und planen: Aufgaben an Rollen, Teams und Standorte senden. Ausnahmen verfolgen: Sehen, wer noch nicht fertig ist und wo es hakt. Ist das Webpanel schon verfügbar? Ja. Führungskräfte melden sich unter app.flexlore.com an. Es gibt auch eine Mac-App. Ersetzt es die App? Nein. Teams lernen auf dem Handy, Führungskräfte nutzen das Webpanel am Schreibtisch. Können mehrere Führungskräfte es nutzen? Ja, jede mit eigener Rolle und eigenen Standorten.",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "de:feature-ai-agents-mcp",
    "locale": "de",
-   "title": "KI-Agenten und MCP (Demnächst)",
-   "body": "KI-Agenten, Automatisierungen und ein MCP-Server, der Flexlore mit Claude, ChatGPT und Ihren anderen Tools verbindet. Regel festlegen: Wenn jemand einem Team beitritt, die Aufgaben zuweisen, die diese Rolle braucht. Assistenten verbinden: Flexlore über MCP mit Claude, ChatGPT oder einem anderen KI-Assistenten verbinden. Fragen und handeln: Fragen, wer zurückliegt, und die Erinnerung direkt aus demselben Chat senden. Sind KI-Agenten und MCP schon verfügbar? Sie stehen auf unserer Roadmap. Heute entwirft die KI Schritte, Anweisungen und Quiz aus einem Video. Mit welchen Assistenten wird es funktionieren? Der MCP-Server ist für Assistenten wie Claude und ChatGPT ausgelegt. Werden unsere Daten zum Training von KI-Modellen genutzt? Siehe unsere Seiten zu Datenschutz und Sicherheit, oder fragen Sie uns in der Demo.",
+   "title": "KI-Assistenten und MCP",
+   "body": "Verbinden Sie Claude, ChatGPT oder Cursor über MCP mit Flexlore und erhalten Sie Antworten aus den eigenen Schulungen Ihres Unternehmens. Einstellungen öffnen: Wählen Sie in der Flexlore Web-App Claude, ChatGPT oder Cursor. Mit Flexlore anmelden: Erlauben Sie die Verbindung mit Ihrem Flexlore-Konto. In einfachen Worten fragen: Der Assistent antwortet aus den eigenen Schulungen Ihres Unternehmens. Sind KI-Assistenten und MCP schon verfügbar? Ja. Claude, ChatGPT und Cursor verbinden Sie in den Einstellungen der Web-App unter Integrationen. Grok kommt demnächst. Wie verbinden wir uns? Öffnen Sie in der Web-App die Einstellungen und dann Integrationen, wählen Sie den Assistenten und melden Sie sich mit Ihrem Flexlore-Konto an. Werden unsere Daten zum Training von KI-Modellen genutzt? Siehe unsere Seiten zu Datenschutz und Sicherheit, oder fragen Sie uns in der Demo.",
    "url": "https://www.flexlore.com/features/ai-agents-mcp/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "de:web",
    "locale": "de",
    "title": "Web-Panel: Ihr Team lernt am Handy. Sie steuern vom Schreibtisch.",
-   "body": "Bauen Sie die Bibliothek auf, weisen Sie Aufgaben zu und sehen Sie, wer bereit ist: nach Person, Team und Standort. Bibliothek und Zuweisungen an einem Ort. Einsatzbereitschaft nach Person, Team und Standort. Die am häufigsten verpasste Frage. Bald",
+   "body": "Bauen Sie die Bibliothek auf, weisen Sie Aufgaben zu und sehen Sie, wer bereit ist: nach Person, Team und Standort. Bibliothek und Zuweisungen an einem Ort. Einsatzbereitschaft nach Person, Team und Standort. Die am häufigsten verpasste Frage. Jetzt verfügbar",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "web",
@@ -1084,7 +1084,7 @@
    "id": "ar:faq-4",
    "locale": "ar",
    "title": "على أي أجهزة يعمل؟",
-   "body": "على iOS وAndroid لفريقك. لوحة ويب للمديرين قريبًا.",
+   "body": "على iOS وAndroid لفريقك، ويستخدم المديرون تطبيق الويب على app.flexlore.com وتطبيق Mac.",
    "url": "https://www.flexlore.com/#faq",
    "tags": [
     "faq"
@@ -1231,32 +1231,32 @@
   {
    "id": "ar:feature-web-panel",
    "locale": "ar",
-   "title": "لوحة الويب (قريبًا)",
-   "body": "لوحة ويب للمديرين: أنشئ المكتبة، وأسند المهام، وتابع الإنجاز حسب الشخص والموقع. أنشئ المكتبة: نظّم المهام في مجلدات ومساحات عمل. أسند وجدول: أرسل المهام إلى الأدوار والفرق والمواقع. تابع الاستثناءات: اعرف من لم ينجز بعد وأين يواجه الموظفون صعوبة. هل لوحة الويب متاحة اليوم؟ Flexlore Web قريبًا. احجز عرضًا توضيحيًا لتراها مبكرًا. هل تحل محل التطبيق؟ لا. تتعلم الفرق على الهاتف، ويستخدم المديرون لوحة الويب من المكتب. هل يمكن لعدة مديرين استخدامها؟ نعم، لكل منهم دوره ومواقعه.",
+   "title": "لوحة الويب",
+   "body": "لوحة ويب للمديرين: أنشئ المكتبة، وأسند المهام، وتابع الإنجاز حسب الشخص والموقع. أنشئ المكتبة: نظّم المهام في مجلدات ومساحات عمل. أسند وجدول: أرسل المهام إلى الأدوار والفرق والمواقع. تابع الاستثناءات: اعرف من لم ينجز بعد وأين يواجه الموظفون صعوبة. هل لوحة الويب متاحة اليوم؟ نعم. يسجّل المديرون الدخول على app.flexlore.com، ويتوفر أيضًا تطبيق لنظام Mac. هل تحل محل التطبيق؟ لا. تتعلم الفرق على الهاتف، ويستخدم المديرون لوحة الويب من المكتب. هل يمكن لعدة مديرين استخدامها؟ نعم، لكل منهم دوره ومواقعه.",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "ar:feature-ai-agents-mcp",
    "locale": "ar",
-   "title": "وكلاء الذكاء الاصطناعي وMCP (قريبًا)",
-   "body": "وكلاء ذكاء اصطناعي وأتمتة وخادم MCP يربط Flexlore بـ Claude وChatGPT وأدواتك الأخرى. حدد قاعدة: عند انضمام شخص إلى فريق، أسند المهام التي يحتاجها دوره. اربط مساعدك: اربط Flexlore بـ Claude أو ChatGPT أو أي مساعد ذكاء اصطناعي آخر عبر MCP. اسأل ونفّذ: اسأل عن المتأخرين، ثم أرسل التذكير من المحادثة نفسها. هل وكلاء الذكاء الاصطناعي وMCP متاحون اليوم؟ إنها ضمن خطة التطوير. أما اليوم، فيصوغ الذكاء الاصطناعي الخطوات والتعليمات والاختبارات من الفيديو. مع أي مساعدات سيعمل؟ صُمم خادم MCP لمساعدات مثل Claude وChatGPT. هل تُستخدم بياناتنا لتدريب نماذج الذكاء الاصطناعي؟ راجع صفحتي الخصوصية والأمان لدينا، أو اسألنا خلال العرض التوضيحي.",
+   "title": "مساعدات الذكاء الاصطناعي وMCP",
+   "body": "اربط Claude أو ChatGPT أو Cursor بـ Flexlore عبر MCP واحصل على إجابات من تدريبات شركتك. افتح الإعدادات: في تطبيق Flexlore على الويب، اختر Claude أو ChatGPT أو Cursor. سجّل الدخول بحساب Flexlore: اسمح بالاتصال باستخدام حسابك في Flexlore. اسأل بكلمات بسيطة: يجيب المساعد من تدريبات شركتك. هل مساعدات الذكاء الاصطناعي وMCP متاحة اليوم؟ نعم. يتصل Claude وChatGPT وCursor من إعدادات تطبيق الويب، في قسم التكاملات. Grok قريبًا. كيف نتصل؟ افتح إعدادات تطبيق الويب ثم التكاملات، واختر المساعد، وسجّل الدخول بحساب Flexlore. هل تُستخدم بياناتنا لتدريب نماذج الذكاء الاصطناعي؟ راجع صفحتي الخصوصية والأمان لدينا، أو اسألنا خلال العرض التوضيحي.",
    "url": "https://www.flexlore.com/features/ai-agents-mcp/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "ar:web",
    "locale": "ar",
    "title": "لوحة الويب: فريقك يتعلم على الهاتف. وأنت تدير من المكتب.",
-   "body": "أنشئ المكتبة، ووزّع المهام، واعرف من هو جاهز حسب الشخص والفريق والموقع. المكتبة والمهام في مكان واحد. الجاهزية حسب الشخص والفريق والموقع. السؤال الذي يُخطئ فيه الفريق أكثر. قريبًا",
+   "body": "أنشئ المكتبة، ووزّع المهام، واعرف من هو جاهز حسب الشخص والفريق والموقع. المكتبة والمهام في مكان واحد. الجاهزية حسب الشخص والفريق والموقع. السؤال الذي يُخطئ فيه الفريق أكثر. متاح الآن",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "web",
@@ -1402,7 +1402,7 @@
    "id": "es:faq-4",
    "locale": "es",
    "title": "¿En qué dispositivos funciona?",
-   "body": "iOS y Android para su equipo. Un panel web para responsables llegará pronto.",
+   "body": "iOS y Android para su equipo. Los responsables usan la aplicación web en app.flexlore.com y la app para Mac.",
    "url": "https://www.flexlore.com/#faq",
    "tags": [
     "faq"
@@ -1549,32 +1549,32 @@
   {
    "id": "es:feature-web-panel",
    "locale": "es",
-   "title": "Panel web (Próximamente)",
-   "body": "Un panel web para responsables: cree la biblioteca, asigne tareas y siga la finalización por persona y ubicación. Cree la biblioteca: Organice las tareas en carpetas y espacios de trabajo. Asigne y programe: Envíe tareas a puestos, equipos y ubicaciones. Siga las excepciones: Vea quién no ha terminado y dónde tienen dificultades. ¿Está disponible hoy el panel web? Flexlore Web estará disponible próximamente. Solicite una demo para verlo antes. ¿Sustituye a la app? No. Los equipos aprenden en el móvil; los responsables usan el panel web desde la oficina. ¿Pueden usarlo varios responsables? Sí, cada uno con su propio puesto y sus ubicaciones.",
+   "title": "Panel web",
+   "body": "Un panel web para responsables: cree la biblioteca, asigne tareas y siga la finalización por persona y ubicación. Cree la biblioteca: Organice las tareas en carpetas y espacios de trabajo. Asigne y programe: Envíe tareas a puestos, equipos y ubicaciones. Siga las excepciones: Vea quién no ha terminado y dónde tienen dificultades. ¿Está disponible hoy el panel web? Sí. Los responsables inician sesión en app.flexlore.com. También hay una app para Mac. ¿Sustituye a la app? No. Los equipos aprenden en el móvil; los responsables usan el panel web desde la oficina. ¿Pueden usarlo varios responsables? Sí, cada uno con su propio puesto y sus ubicaciones.",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "es:feature-ai-agents-mcp",
    "locale": "es",
-   "title": "Agentes de IA y MCP (Próximamente)",
-   "body": "Agentes de IA, automatizaciones y un servidor MCP que conecta Flexlore con Claude, ChatGPT y sus otras herramientas. Defina una regla: Cuando alguien se incorpora a un equipo, asigne las tareas que necesita ese puesto. Conecte su asistente: Vincule Flexlore con Claude, ChatGPT u otro asistente de IA mediante MCP. Pregunte y actúe: Pregunte quién va con retraso y envíe el recordatorio desde el mismo chat. ¿Están disponibles hoy los agentes de IA y MCP? Están en nuestra hoja de ruta. Hoy, la IA redacta pasos, instrucciones y cuestionarios a partir de un video. ¿Con qué asistentes funcionará? El servidor MCP está diseñado para asistentes como Claude y ChatGPT. ¿Se usan nuestros datos para entrenar modelos de IA? Consulte nuestras páginas de Privacidad y Seguridad, o pregúntenos en la llamada de demostración.",
+   "title": "Asistentes de IA y MCP",
+   "body": "Conecte Claude, ChatGPT o Cursor a Flexlore mediante MCP y obtenga respuestas de las formaciones de su propia empresa. Abra los ajustes: En la aplicación web de Flexlore, elija Claude, ChatGPT o Cursor. Inicie sesión con Flexlore: Autorice la conexión con su cuenta de Flexlore. Pregunte con palabras sencillas: El asistente responde a partir de las formaciones de su empresa. ¿Están disponibles hoy los asistentes de IA y MCP? Sí. Claude, ChatGPT y Cursor se conectan desde los ajustes de la aplicación web, en Integraciones. Grok llegará próximamente. ¿Cómo nos conectamos? Abra los ajustes de la aplicación web, luego Integraciones, elija el asistente e inicie sesión con su cuenta de Flexlore. ¿Se usan nuestros datos para entrenar modelos de IA? Consulte nuestras páginas de Privacidad y Seguridad, o pregúntenos en la llamada de demostración.",
    "url": "https://www.flexlore.com/features/ai-agents-mcp/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "es:web",
    "locale": "es",
    "title": "Panel web: Su equipo aprende en el móvil. Usted lo gestiona desde la oficina.",
-   "body": "Cree la biblioteca, asigne tareas y vea quién está listo, por persona, equipo y sede. Biblioteca y asignaciones en un solo lugar. Preparación por persona, equipo y sede. La pregunta que más se falla. Pronto",
+   "body": "Cree la biblioteca, asigne tareas y vea quién está listo, por persona, equipo y sede. Biblioteca y asignaciones en un solo lugar. Preparación por persona, equipo y sede. La pregunta que más se falla. Disponible ya",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "web",
@@ -1720,7 +1720,7 @@
    "id": "pt:faq-4",
    "locale": "pt",
    "title": "Em quais dispositivos funciona?",
-   "body": "iOS e Android para sua equipe. Um painel web para gestores chega em breve.",
+   "body": "iOS e Android para sua equipe. Os gestores usam o app web em app.flexlore.com e o app para Mac.",
    "url": "https://www.flexlore.com/#faq",
    "tags": [
     "faq"
@@ -1867,32 +1867,32 @@
   {
    "id": "pt:feature-web-panel",
    "locale": "pt",
-   "title": "Painel web (Em breve)",
-   "body": "Um painel web para gestores: monte a biblioteca, atribua tarefas e acompanhe a conclusão por pessoa e unidade. Monte a biblioteca: Organize tarefas em pastas e espaços de trabalho. Atribua e programe: Envie tarefas para funções, equipes e unidades. Acompanhe as exceções: Veja quem não terminou e onde as pessoas têm dificuldade. O painel web já está disponível? O Flexlore Web chega em breve. Agende uma demo para ver antes. Ele substitui o app? Não. As equipes aprendem no celular; os gestores usam o painel web no computador. Vários gestores podem usar? Sim, cada um com sua função e suas unidades.",
+   "title": "Painel web",
+   "body": "Um painel web para gestores: monte a biblioteca, atribua tarefas e acompanhe a conclusão por pessoa e unidade. Monte a biblioteca: Organize tarefas em pastas e espaços de trabalho. Atribua e programe: Envie tarefas para funções, equipes e unidades. Acompanhe as exceções: Veja quem não terminou e onde as pessoas têm dificuldade. O painel web já está disponível? Sim. Os gestores entram em app.flexlore.com. Também há um app para Mac. Ele substitui o app? Não. As equipes aprendem no celular; os gestores usam o painel web no computador. Vários gestores podem usar? Sim, cada um com sua função e suas unidades.",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "pt:feature-ai-agents-mcp",
    "locale": "pt",
-   "title": "Agentes de IA e MCP (Em breve)",
-   "body": "Agentes de IA, automações e um servidor MCP que conecta o Flexlore ao Claude, ao ChatGPT e às suas outras ferramentas. Defina uma regra: Quando alguém entrar em uma equipe, atribua as tarefas de que essa função precisa. Conecte seu assistente: Conecte o Flexlore ao Claude, ao ChatGPT ou a outro assistente de IA via MCP. Pergunte e aja: Pergunte quem está atrasado e envie o lembrete no mesmo chat. Os agentes de IA e o MCP já estão disponíveis? Estão no nosso roadmap. Hoje, a IA cria rascunhos de etapas, instruções e quizzes a partir de um vídeo. Com quais assistentes vai funcionar? O servidor MCP foi pensado para assistentes como Claude e ChatGPT. Nossos dados são usados para treinar modelos de IA? Consulte nossas páginas de Privacidade e Segurança ou pergunte na chamada de demonstração.",
+   "title": "Assistentes de IA e MCP",
+   "body": "Conecte o Claude, o ChatGPT ou o Cursor ao Flexlore via MCP e receba respostas dos treinamentos da sua própria empresa. Abra as configurações: No app web do Flexlore, escolha o Claude, o ChatGPT ou o Cursor. Entre com o Flexlore: Autorize a conexão com sua conta Flexlore. Pergunte em linguagem simples: O assistente responde com base nos treinamentos da sua empresa. Os assistentes de IA e o MCP já estão disponíveis? Sim. O Claude, o ChatGPT e o Cursor se conectam nas configurações do app web, em Integrações. O Grok chega em breve. Como conectamos? Abra as configurações do app web, depois Integrações, escolha o assistente e entre com sua conta Flexlore. Nossos dados são usados para treinar modelos de IA? Consulte nossas páginas de Privacidade e Segurança ou pergunte na chamada de demonstração.",
    "url": "https://www.flexlore.com/features/ai-agents-mcp/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "pt:web",
    "locale": "pt",
    "title": "Painel web: Sua equipe aprende no celular. Você gerencia pelo computador.",
-   "body": "Monte a biblioteca, atribua tarefas e veja quem está pronto, por pessoa, equipe e unidade. Biblioteca e atribuições em um só lugar. Prontidão por pessoa, equipe e unidade. A pergunta que as pessoas mais erram. Em breve",
+   "body": "Monte a biblioteca, atribua tarefas e veja quem está pronto, por pessoa, equipe e unidade. Biblioteca e atribuições em um só lugar. Prontidão por pessoa, equipe e unidade. A pergunta que as pessoas mais erram. Disponível agora",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "web",
@@ -2038,7 +2038,7 @@
    "id": "nl:faq-4",
    "locale": "nl",
    "title": "Op welke apparaten werkt het?",
-   "body": "iOS en Android voor uw team. Een webpaneel voor leidinggevenden komt binnenkort.",
+   "body": "iOS en Android voor uw team. Leidinggevenden gebruiken de webapp op app.flexlore.com en de Mac-app.",
    "url": "https://www.flexlore.com/#faq",
    "tags": [
     "faq"
@@ -2185,32 +2185,32 @@
   {
    "id": "nl:feature-web-panel",
    "locale": "nl",
-   "title": "Webpanel (Binnenkort)",
-   "body": "Een webpanel voor leidinggevenden: bouw de bibliotheek, wijs taken toe en volg de voortgang per persoon en locatie. Bouw de bibliotheek: Organiseer taken in mappen en workspaces. Wijs toe en plan in: Stuur taken naar rollen, teams en locaties. Volg de uitzonderingen: Zie wie nog niet klaar is en waar mensen vastlopen. Is het webpanel nu beschikbaar? Flexlore Web komt binnenkort. Boek een demo om het vroeg te zien. Vervangt het de app? Nee. Teams leren op de telefoon; leidinggevenden gebruiken het webpanel aan het bureau. Kunnen meerdere leidinggevenden het gebruiken? Ja, elk met een eigen rol en eigen locaties.",
+   "title": "Webpanel",
+   "body": "Een webpanel voor leidinggevenden: bouw de bibliotheek, wijs taken toe en volg de voortgang per persoon en locatie. Bouw de bibliotheek: Organiseer taken in mappen en workspaces. Wijs toe en plan in: Stuur taken naar rollen, teams en locaties. Volg de uitzonderingen: Zie wie nog niet klaar is en waar mensen vastlopen. Is het webpanel nu beschikbaar? Ja. Leidinggevenden loggen in op app.flexlore.com. Er is ook een Mac-app. Vervangt het de app? Nee. Teams leren op de telefoon; leidinggevenden gebruiken het webpanel aan het bureau. Kunnen meerdere leidinggevenden het gebruiken? Ja, elk met een eigen rol en eigen locaties.",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "nl:feature-ai-agents-mcp",
    "locale": "nl",
-   "title": "AI-agents en MCP (Binnenkort)",
-   "body": "AI-agents, automatiseringen en een MCP-server die Flexlore koppelt aan Claude, ChatGPT en uw andere tools. Stel een regel in: Als iemand bij een team komt, wijs dan de taken toe die die rol nodig heeft. Koppel uw assistent: Verbind Flexlore met Claude, ChatGPT of een andere AI-assistent via MCP. Vraag en handel: Vraag wie achterloopt en stuur de herinnering vanuit dezelfde chat. Zijn AI-agents en MCP nu beschikbaar? Ze staan op onze roadmap. Op dit moment stelt AI stappen, instructies en quizzen op uit een video. Met welke assistenten gaat het werken? De MCP-server is ontworpen voor assistenten zoals Claude en ChatGPT. Worden onze gegevens gebruikt om AI-modellen te trainen? Zie onze pagina's over privacy en beveiliging, of vraag het ons tijdens de demo.",
+   "title": "AI-assistenten en MCP",
+   "body": "Koppel Claude, ChatGPT of Cursor via MCP aan Flexlore en krijg antwoorden uit de eigen trainingen van uw bedrijf. Open de instellingen: Kies in de Flexlore-webapp Claude, ChatGPT of Cursor. Log in met Flexlore: Geef toestemming met uw Flexlore-account. Vraag in gewone woorden: De assistent antwoordt uit de eigen trainingen van uw bedrijf. Zijn AI-assistenten en MCP nu beschikbaar? Ja. Claude, ChatGPT en Cursor koppelt u in de instellingen van de webapp, onder Integraties. Grok komt binnenkort. Hoe koppelen we? Open in de webapp de instellingen en dan Integraties, kies de assistent en log in met uw Flexlore-account. Worden onze gegevens gebruikt om AI-modellen te trainen? Zie onze pagina's over privacy en beveiliging, of vraag het ons tijdens de demo.",
    "url": "https://www.flexlore.com/features/ai-agents-mcp/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "nl:web",
    "locale": "nl",
    "title": "Webpanel: Uw team leert op de telefoon. U stuurt het aan vanaf het bureau.",
-   "body": "Bouw de bibliotheek, wijs taken toe en zie wie er klaar voor is, per persoon, team en locatie. Bibliotheek en toewijzingen op één plek. Gereedheid per persoon, team en locatie. De vraag die het vaakst fout gaat. Binnenkort",
+   "body": "Bouw de bibliotheek, wijs taken toe en zie wie er klaar voor is, per persoon, team en locatie. Bibliotheek en toewijzingen op één plek. Gereedheid per persoon, team en locatie. De vraag die het vaakst fout gaat. Nu beschikbaar",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "web",
@@ -2356,7 +2356,7 @@
    "id": "fr:faq-4",
    "locale": "fr",
    "title": "Sur quels appareils fonctionne Flexlore?",
-   "body": "iOS et Android pour votre équipe. Un panneau web pour les managers arrive bientôt.",
+   "body": "iOS et Android pour votre équipe. Les managers utilisent l'application web sur app.flexlore.com et l'application Mac.",
    "url": "https://www.flexlore.com/#faq",
    "tags": [
     "faq"
@@ -2503,32 +2503,32 @@
   {
    "id": "fr:feature-web-panel",
    "locale": "fr",
-   "title": "Panneau web (Bientôt disponible)",
-   "body": "Un panneau web pour les managers: créez la bibliothèque, attribuez les tâches et suivez la complétion par personne et par site. Créez la bibliothèque: Organisez les tâches en dossiers et espaces de travail. Attribuez et planifiez: Envoyez les tâches aux rôles, équipes et sites. Suivez les exceptions: Voyez qui n'a pas terminé et où les difficultés apparaissent. Le panneau web est-il disponible aujourd'hui? Flexlore Web arrive bientôt. Demandez une démo pour le voir en avant-première. Remplace-t-il l'application? Non. Les équipes apprennent sur le téléphone; les managers utilisent le panneau web au bureau. Plusieurs managers peuvent-ils l'utiliser? Oui, chacun avec son rôle et ses sites.",
+   "title": "Panneau web",
+   "body": "Un panneau web pour les managers: créez la bibliothèque, attribuez les tâches et suivez la complétion par personne et par site. Créez la bibliothèque: Organisez les tâches en dossiers et espaces de travail. Attribuez et planifiez: Envoyez les tâches aux rôles, équipes et sites. Suivez les exceptions: Voyez qui n'a pas terminé et où les difficultés apparaissent. Le panneau web est-il disponible aujourd'hui? Oui. Les managers se connectent sur app.flexlore.com. Une application Mac est aussi disponible. Remplace-t-il l'application? Non. Les équipes apprennent sur le téléphone; les managers utilisent le panneau web au bureau. Plusieurs managers peuvent-ils l'utiliser? Oui, chacun avec son rôle et ses sites.",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "fr:feature-ai-agents-mcp",
    "locale": "fr",
-   "title": "Agents IA et MCP (Bientôt disponible)",
-   "body": "Agents IA, automatisations et un serveur MCP qui relie Flexlore à Claude, ChatGPT et vos autres outils. Définissez une règle: Quand une personne rejoint une équipe, attribuez les tâches dont ce rôle a besoin. Connectez votre assistant: Reliez Flexlore à Claude, ChatGPT ou un autre assistant IA via MCP. Demandez et agissez: Demandez qui est en retard, puis envoyez le rappel depuis la même conversation. Les agents IA et le MCP sont-ils disponibles aujourd'hui? Ils sont sur notre feuille de route. Aujourd'hui, l'IA rédige les étapes, les instructions et les quiz à partir d'une vidéo. Avec quels assistants cela fonctionnera-t-il? Le serveur MCP est conçu pour des assistants comme Claude et ChatGPT. Nos données servent-elles à entraîner des modèles d'IA? Consultez nos pages Confidentialité et Sécurité, ou posez-nous la question pendant la démo.",
+   "title": "Assistants IA et MCP",
+   "body": "Connectez Claude, ChatGPT ou Cursor à Flexlore via MCP et obtenez des réponses tirées des formations de votre entreprise. Ouvrez les paramètres: Dans l'application web Flexlore, choisissez Claude, ChatGPT ou Cursor. Connectez-vous avec Flexlore: Autorisez la connexion avec votre compte Flexlore. Posez votre question simplement: L'assistant répond à partir des formations de votre entreprise. Les assistants IA et MCP sont-ils disponibles aujourd'hui? Oui. Claude, ChatGPT et Cursor se connectent depuis les paramètres de l'application web, section Intégrations. Grok arrive bientôt. Comment se connecter? Ouvrez les paramètres de l'application web, puis Intégrations, choisissez l'assistant et connectez-vous avec votre compte Flexlore. Nos données servent-elles à entraîner des modèles d'IA? Consultez nos pages Confidentialité et Sécurité, ou posez-nous la question pendant la démo.",
    "url": "https://www.flexlore.com/features/ai-agents-mcp/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "fr:web",
    "locale": "fr",
    "title": "Panneau web: Votre équipe apprend sur le téléphone. Vous pilotez depuis le bureau.",
-   "body": "Créez la bibliothèque, attribuez les tâches et voyez qui est prêt, par personne, équipe et site. Bibliothèque et attributions au même endroit. Préparation par personne, équipe et site. La question la plus souvent ratée. Bientôt",
+   "body": "Créez la bibliothèque, attribuez les tâches et voyez qui est prêt, par personne, équipe et site. Bibliothèque et attributions au même endroit. Préparation par personne, équipe et site. La question la plus souvent ratée. Disponible",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "web",
@@ -2674,7 +2674,7 @@
    "id": "pl:faq-4",
    "locale": "pl",
    "title": "Na jakich urządzeniach działa Flexlore?",
-   "body": "iOS i Android dla Twojego zespołu. Panel webowy dla kierowników wkrótce.",
+   "body": "iOS i Android dla Twojego zespołu. Kierownicy korzystają z aplikacji webowej app.flexlore.com i aplikacji na Maca.",
    "url": "https://www.flexlore.com/#faq",
    "tags": [
     "faq"
@@ -2821,32 +2821,32 @@
   {
    "id": "pl:feature-web-panel",
    "locale": "pl",
-   "title": "Panel webowy (Wkrótce)",
-   "body": "Panel webowy dla kierowników: buduj bibliotekę, przypisuj zadania i śledź ukończenie według osób i lokalizacji. Zbuduj bibliotekę: Porządkuj zadania w folderach i przestrzeniach roboczych. Przypisuj i planuj: Wysyłaj zadania do ról, zespołów i lokalizacji. Śledź wyjątki: Zobacz, kto nie ukończył i gdzie ludzie mają trudności. Czy panel webowy jest już dostępny? Flexlore Web pojawi się wkrótce. Umów demo, aby zobaczyć go wcześniej. Czy zastępuje aplikację? Nie. Zespoły uczą się na telefonie, a kierownicy korzystają z panelu webowego przy biurku. Czy może z niego korzystać kilku kierowników? Tak, każdy z własną rolą i lokalizacjami.",
+   "title": "Panel webowy",
+   "body": "Panel webowy dla kierowników: buduj bibliotekę, przypisuj zadania i śledź ukończenie według osób i lokalizacji. Zbuduj bibliotekę: Porządkuj zadania w folderach i przestrzeniach roboczych. Przypisuj i planuj: Wysyłaj zadania do ról, zespołów i lokalizacji. Śledź wyjątki: Zobacz, kto nie ukończył i gdzie ludzie mają trudności. Czy panel webowy jest już dostępny? Tak. Kierownicy logują się na app.flexlore.com. Jest też aplikacja na Maca. Czy zastępuje aplikację? Nie. Zespoły uczą się na telefonie, a kierownicy korzystają z panelu webowego przy biurku. Czy może z niego korzystać kilku kierowników? Tak, każdy z własną rolą i lokalizacjami.",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "pl:feature-ai-agents-mcp",
    "locale": "pl",
-   "title": "Agenci AI i MCP (Wkrótce)",
-   "body": "Agenci AI, automatyzacje i serwer MCP, który łączy Flexlore z Claude, ChatGPT i innymi Twoimi narzędziami. Ustaw regułę: Gdy ktoś dołącza do zespołu, przypisz zadania potrzebne w tej roli. Połącz asystenta: Połącz Flexlore z Claude, ChatGPT lub innym asystentem AI przez MCP. Zapytaj i działaj: Zapytaj, kto ma zaległości, i wyślij przypomnienie z tego samego czatu. Czy agenci AI i MCP są już dostępni? Są w naszych planach. Dziś AI przygotowuje kroki, instrukcje i quizy na podstawie wideo. Z jakimi asystentami będzie to działać? Serwer MCP jest projektowany dla asystentów takich jak Claude i ChatGPT. Czy nasze dane są używane do trenowania modeli AI? Zajrzyj na strony Prywatność i Bezpieczeństwo albo zapytaj nas podczas demo.",
+   "title": "Asystenci AI i MCP",
+   "body": "Połącz Claude, ChatGPT lub Cursor z Flexlore przez MCP i otrzymuj odpowiedzi z własnych szkoleń Twojej firmy. Otwórz ustawienia: W aplikacji webowej Flexlore wybierz Claude, ChatGPT lub Cursor. Zaloguj się przez Flexlore: Zezwól na połączenie kontem Flexlore. Pytaj prostymi słowami: Asystent odpowiada na podstawie własnych szkoleń Twojej firmy. Czy asystenci AI i MCP są już dostępni? Tak. Claude, ChatGPT i Cursor łączy się w ustawieniach aplikacji webowej, w sekcji Integracje. Grok pojawi się wkrótce. Jak się połączyć? Otwórz ustawienia aplikacji webowej, potem Integracje, wybierz asystenta i zaloguj się kontem Flexlore. Czy nasze dane są używane do trenowania modeli AI? Zajrzyj na strony Prywatność i Bezpieczeństwo albo zapytaj nas podczas demo.",
    "url": "https://www.flexlore.com/features/ai-agents-mcp/",
    "tags": [
     "feature",
     "manage",
-    "soon"
+    "live"
    ]
   },
   {
    "id": "pl:web",
    "locale": "pl",
    "title": "Panel webowy: Zespół uczy się na telefonie. Ty zarządzasz zza biurka.",
-   "body": "Twórz bibliotekę, przydzielaj zadania i sprawdzaj, kto jest gotowy: według osoby, zespołu i lokalizacji. Biblioteka i przydziały w jednym miejscu. Gotowość według osoby, zespołu i lokalizacji. Pytanie, na którym ludzie mylą się najczęściej. Wkrótce",
+   "body": "Twórz bibliotekę, przydzielaj zadania i sprawdzaj, kto jest gotowy: według osoby, zespołu i lokalizacji. Biblioteka i przydziały w jednym miejscu. Gotowość według osoby, zespołu i lokalizacji. Pytanie, na którym ludzie mylą się najczęściej. Dostępne teraz",
    "url": "https://www.flexlore.com/features/web-panel/",
    "tags": [
     "web",

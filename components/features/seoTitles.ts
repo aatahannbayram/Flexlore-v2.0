@@ -11,5 +11,5 @@ export const FEATURE_TITLE: Record<string, { en: string; tr: string }> = {
   "notifications": { en: "Training Assignment Notifications | Flexlore", tr: "Eğitim Atama ve Hatırlatma Bildirimleri | Flexlore" },
   "permissions-workspaces": { en: "Roles and Workspaces for Multi-Site Training | Flexlore", tr: "Çok Şubeli Ekipler için Rol ve Yetkiler | Flexlore" },
   "web-panel": { en: "Web Panel for Training Managers | Flexlore", tr: "Eğitim Yöneticileri için Web Panel | Flexlore" },
-  "ai-agents-mcp": { en: "AI Agents and MCP Server for Training | Flexlore", tr: "Eğitim için Yapay Zekâ Ajanları ve MCP | Flexlore" },
+  "ai-agents-mcp": { en: "AI Assistants and MCP for Training | Flexlore", tr: "Eğitim için Yapay Zekâ Asistanları ve MCP | Flexlore" },
 };
