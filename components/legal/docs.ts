@@ -22,7 +22,7 @@ export const LEGAL: LegalDoc[] = [
       ["Changes to Terms and Conditions", ["We may update these Terms as Flexlore evolves. Material changes will be communicated through the platform or by email, and continued use after the effective date means you accept the updated Terms."]],
       ["Contact Us", ["If you have any questions about these Terms, please contact us at support@flexlore.com."]],
     ] },
-  { slug: "privacy", title: "Privacy Policy", nav: "Privacy", updated: UPDATED, draft: false,
+  { slug: "privacy", title: "Privacy Policy", nav: "Privacy", updated: "10 December 2026", draft: false,
     desc: "What Flexlore collects, how we use and store it, and the choices you have.",
     intro: "At Flexlore, we are committed to protecting your privacy and the security of your training data. This Privacy Policy explains what we collect, how we use and store it, and the choices you have when using our onboarding and standard work platform.",
     sections: [
@@ -32,6 +32,12 @@ export const LEGAL: LegalDoc[] = [
       ["Data Retention", ["We retain workspace content for as long as your organisation maintains an active subscription, and afterwards only as required for legal, accounting, or security purposes. Account data is deleted or anonymised once retention periods expire."]],
       ["Security", ["Data is encrypted in transit and at rest, access is restricted on a least-privilege basis, and workspace permissions are controlled by your own administrators. We monitor our systems and review our security practices regularly."]],
       ["Your Rights", ["Depending on your location, you may request access to your personal data, correction, deletion, restriction of processing, or a copy of your data. Employees should contact their organisation first, as it acts as the controller of workspace training data."]],
+      ["Flexlore Browser Extension", [
+        "The Flexlore extension for Chrome connects only to Flexlore (app.flexlore.com). It works on a website only after you allow that website; it does not ask for access to all sites when it is installed.",
+        "What it sends to Flexlore, and when: the address of the page you are on, without the query part, to show the trainings linked to that page (only after you allow it); text you select and choose to ask about; the visible names of buttons and fields on the page when Show me needs help finding the next step; and, while a manager records a task, screenshots of that browser tab. Screenshots leave the browser only when the manager saves the steps to their Flexlore workspace, and personal data on screen is covered before the picture is taken.",
+        "What stays in your browser: settings, the step you were on in a guide, and words a manager adds to hide in recordings.",
+        "The extension does not collect passwords, payment details, or browsing history beyond the page address described above. We do not sell this data, use it for advertising, or use it to determine creditworthiness. Use of information received from Google APIs adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.",
+      ]],
       ["Changes to This Privacy Policy", ["We may update this Privacy Policy to reflect product or legal changes. The latest version is always available on this page, and material changes will be announced in the platform or by email."]],
       ["Contact Information", ["For privacy questions or data requests, contact us at support@flexlore.com."]],
     ] },
